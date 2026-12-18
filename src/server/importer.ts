@@ -1,3 +1,5 @@
+import type { Genre, Mood } from "@/lib/types";
+
 /**
  * Catalogue import helpers. Pure functions so they can be unit-tested without the network.
  * The script in scripts/import-catalog.ts does the file and TMDB work.
@@ -131,3 +133,108 @@ export const TMDB_POSTER_BASE = "https://image.tmdb.org/t/p/w500";
 
 /** TMDB facts may be cached for at most six months (TMDB API terms §1.C). We refresh well before. */
 export const TMDB_MAX_AGE_DAYS = 150;
+
+// ---------------------------------------------------------------------------
+// Scripted discovery (D-015): mapping TMDB genres to Flicksy's own fields.
+// ---------------------------------------------------------------------------
+
+/** TMDB genre ids → Flicksy genres. TV movies are dropped entirely. */
+export const TMDB_GENRES: Record<number, Genre | null> = {
+  28: "action",
+  12: "adventure",
+  16: "animation",
+  35: "comedy",
+  80: "crime",
+  99: "documentary",
+  18: "drama",
+  10751: "family",
+  14: "adventure",
+  36: "drama",
+  27: "horror",
+  10402: "musical",
+  9648: "mystery",
+  10749: "romance",
+  878: "sci-fi",
+  53: "thriller",
+  10752: "action",
+  37: "adventure",
+  10770: null,
+};
+
+const GENRE_TAG: Record<Genre, string> = {
+  comedy: "Comedy",
+  drama: "Drama",
+  thriller: "Thriller",
+  horror: "Horror",
+  romance: "Romance",
+  action: "Action",
+  "sci-fi": "Sci-fi",
+  animation: "Animated",
+  crime: "Crime",
+  family: "Family",
+  documentary: "Documentary",
+  mystery: "Mystery",
+  adventure: "Adventure",
+  musical: "Music",
+  sports: "Sports",
+};
+
+const GENRE_MOODS: Partial<Record<Genre, Mood[]>> = {
+  comedy: ["laugh"],
+  thriller: ["thrill"],
+  action: ["thrill"],
+  crime: ["thrill"],
+  mystery: ["thrill", "think"],
+  horror: ["scare"],
+  family: ["feelgood"],
+  animation: ["feelgood"],
+  romance: ["feelgood"],
+  musical: ["feelgood"],
+  drama: ["think"],
+  documentary: ["think"],
+  "sci-fi": ["think"],
+};
+
+export function mapGenres(ids: number[]): { genres: Genre[]; tvMovie: boolean } {
+  const out: Genre[] = [];
+  let tvMovie = false;
+  for (const id of ids) {
+    const g = TMDB_GENRES[id];
+    if (g === null) tvMovie = true;
+    else if (g && !out.includes(g)) out.push(g);
+  }
+  return { genres: out, tvMovie };
+}
+
+/** Two short tags from the film's first genres, e.g. ["Comedy", "Romance"]. */
+export function tagsFor(genres: Genre[]): string[] {
+  const tags = genres.slice(0, 2).map((g) => GENRE_TAG[g]);
+  if (tags.length === 1) tags.push(genres[0] === "documentary" ? "True story" : "Feature film");
+  return tags;
+}
+
+export function moodsFor(genres: Genre[]): Mood[] {
+  const out: Mood[] = [];
+  for (const g of genres) for (const m of GENRE_MOODS[g] ?? []) if (!out.includes(m)) out.push(m);
+  return out.slice(0, 3);
+}
+
+/**
+ * Shortens an official synopsis to at most 160 characters: whole sentences when they fit,
+ * otherwise cut at a word boundary with an ellipsis. Returns null when there is nothing usable.
+ */
+export function shortBlurb(text: string | null | undefined, max = 160): string | null {
+  const t = (text ?? "").replace(/\s+/g, " ").trim();
+  if (t.length < 20) return null;
+  if (t.length <= max) return t;
+  const sentences = t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
+  let out = "";
+  for (const s of sentences) {
+    if ((out + s).trim().length > max) break;
+    out += s;
+  }
+  out = out.trim();
+  if (out.length >= 40) return out;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\-–—]$/, "") + "…";
+}
