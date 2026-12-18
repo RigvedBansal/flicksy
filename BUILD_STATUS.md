@@ -34,7 +34,9 @@ Works on Rigved's Mac against local Postgres. Also verified on a Vercel preview 
 | Ranking and deck logic | `src/server/ranking.ts`, `src/server/deck.ts` |
 | Headers: no-referrer everywhere, noindex on room pages and API, no-store on API | `next.config.ts` |
 
-## Milestone 2 | Usable in a hostel: DONE (local, preview pending)
+## Milestone 2 | Usable in a hostel: DONE (local and preview)
+
+PR #3. CI green. Playwright against the Vercel preview (staging database): 5 passed, 2 skipped (the two absence tests need direct database access, so they run locally and in CI only).
 
 | What | Where |
 |---|---|
