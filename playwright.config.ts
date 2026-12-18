@@ -13,12 +13,16 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL || `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
     // Lets tests reach protected Vercel preview deployments.
-    extraHTTPHeaders: process.env.VERCEL_AUTOMATION_BYPASS
-      ? {
-          "x-vercel-protection-bypass": process.env.VERCEL_AUTOMATION_BYPASS,
-          "x-vercel-set-bypass-cookie": "true",
-        }
-      : undefined,
+    extraHTTPHeaders: {
+      // Marks rooms created by tests so they never count as pilot traffic.
+      "x-flicksy-test": "1",
+      ...(process.env.VERCEL_AUTOMATION_BYPASS
+        ? {
+            "x-vercel-protection-bypass": process.env.VERCEL_AUTOMATION_BYPASS,
+            "x-vercel-set-bypass-cookie": "true",
+          }
+        : {}),
+    },
   },
   projects: [{ name: "phone", use: { ...devices["Pixel 7"] } }],
   webServer: process.env.E2E_BASE_URL

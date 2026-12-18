@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, fictional demo films) |
-| **Stage** | Milestones 1 and 2 of 4 done: complete multiplayer decision, plus the phone-ready design, filters, QR and share sheet, and handling of friends who drop out. Milestone 3 in progress: 1,500 real Hindi and English films with posters, genre and era filters. Next: the first five-phone test |
+| **Stage** | Milestones 1 and 2 of 4 done: complete multiplayer decision, plus the phone-ready design, filters, QR and share sheet, and handling of friends who drop out. Milestone 3 in progress: 1,500 real Hindi and English films with posters, genre and era filters. Milestone 4 (measurement, cleanup, rate limits) built and in review. Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), two pages for friends |
 
 ## Try it

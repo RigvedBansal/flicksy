@@ -13,6 +13,7 @@ import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } f
 import { buildDeck, describeLimit } from "./deck";
 import { rankRound, RANKING_VERSION } from "./ranking";
 import { parseSettings } from "./settings";
+import { record } from "./measure";
 import { normalizeSettings } from "@/lib/types";
 import type { Sql, Tx } from "./db";
 
@@ -79,6 +80,7 @@ interface RoundRow {
   status: "voting" | "revealed" | "no_match" | "superseded";
   result: RoundResult | null;
   excluded: string[];
+  started_at: number;
 }
 
 const dbNow = async (tx: Tx | Sql): Promise<number> => {
@@ -139,7 +141,7 @@ async function currentRound(tx: Tx | Sql, room: RoomRow): Promise<RoundRow | nul
 
 export async function createRoom(
   sql: Sql,
-  input: { label?: unknown; settings?: unknown; joinKey?: unknown },
+  input: { label?: unknown; settings?: unknown; joinKey?: unknown; testTraffic?: boolean },
 ): Promise<{ invite: string; roomId: string; credential: string }> {
   const label = cleanLabel(input.label);
   if (label === null) throw new RoomError(400, "bad_label", "Use a short nickname without links.");
@@ -151,7 +153,12 @@ export async function createRoom(
   const memberId = randomUUID();
   const invite = newToken(16);
   const credential = newToken();
-  const traffic = catalog.demo ? "demo" : process.env.FLICKSY_TRAFFIC || "internal";
+  // Demo catalogue and automated tests never count as pilot traffic.
+  const traffic = catalog.demo
+    ? "demo"
+    : input.testTraffic
+      ? "test"
+      : process.env.FLICKSY_TRAFFIC || "internal";
   const experiment = process.env.FLICKSY_EXPERIMENT || "baseline-v1";
 
   await sql.begin(async (tx) => {
@@ -164,6 +171,21 @@ export async function createRoom(
     await tx`
       INSERT INTO app.members (id, room_id, credential_digest, join_key, label, seat, status, joined_at, last_active_at)
       VALUES (${memberId}, ${roomId}, ${digest(credential)}, ${joinKey}, ${label || "Host"}, 1, 'active', ${now}, ${now})`;
+    const ev = { id: roomId, traffic, experiment, catalog_version: catalog.version };
+    await record(tx, ev, "room_created", roomId, now, {
+      memberId,
+      props: {
+        filters:
+          settings.languages.length +
+          (settings.maxRuntime ? 1 : 0) +
+          (settings.mood ? 1 : 0) +
+          settings.services.length +
+          settings.genres.length +
+          settings.avoidGenres.length +
+          settings.eras.length,
+      },
+    });
+    await record(tx, ev, "joined", memberId, now, { memberId, props: { host: true } });
   });
   return { invite, roomId, credential };
 }
@@ -214,6 +236,7 @@ export async function joinRoom(
 
     const credential = newToken();
     const reuse = existing ?? byKey; // a withdrawn member coming back keeps their seat
+    let joinedId = reuse?.id ?? "";
     if (reuse) {
       await tx`UPDATE app.members SET status = 'active', credential_digest = ${digest(credential)},
                last_active_at = ${now}, label = COALESCE(NULLIF(${label}, ''), label) WHERE id = ${reuse.id}`;
@@ -227,11 +250,13 @@ export async function joinRoom(
       );
       let finalLabel = label || `Guest ${seat}`;
       for (let n = 2; taken.has(finalLabel.toLowerCase()); n++) finalLabel = `${label || "Guest"} ${n}`;
+      joinedId = randomUUID();
       await tx`
         INSERT INTO app.members (id, room_id, credential_digest, join_key, label, seat, status, joined_at, last_active_at)
-        VALUES (${randomUUID()}, ${room.id}, ${digest(credential)}, ${joinKey}, ${finalLabel}, ${seat}, 'active',
+        VALUES (${joinedId}, ${room.id}, ${digest(credential)}, ${joinKey}, ${finalLabel}, ${seat}, 'active',
                 ${now}, ${now})`;
     }
+    await record(tx, room, "joined", joinedId, now, { memberId: joinedId, props: { host: false } });
     await bump(tx, room.id);
     return { roomId: room.id, credential };
   });
@@ -307,12 +332,30 @@ export async function startRound(sql: Sql, invite: string, getCred: CredentialRe
       );
     }
     await tx`UPDATE app.rounds SET status = 'superseded' WHERE room_id = ${room.id} AND status = 'revealed'`;
+    const roundId = randomUUID();
     await tx`
       INSERT INTO app.rounds (id, room_id, number, roster, movie_ids, movies, settings, ranking_version, started_at, status)
-      VALUES (${randomUUID()}, ${room.id}, ${number}, ${tx.json(roster)}, ${tx.json(deck.map((m) => m.id))},
+      VALUES (${roundId}, ${room.id}, ${number}, ${tx.json(roster)}, ${tx.json(deck.map((m) => m.id))},
               ${tx.json(deck as never)}, ${tx.json(room.settings as never)}, ${RANKING_VERSION}, ${now}, 'voting')`;
     await tx`UPDATE app.rooms SET phase = 'voting', current_round = ${number}, recovery_reason = NULL,
              rounds_since_filter_change = rounds_since_filter_change + 1 WHERE id = ${room.id}`;
+    await record(tx, room, "round_started", roundId, now, {
+      props: {
+        round: number,
+        deckSize: deck.length,
+        groupSize: roster.length,
+        msSinceCreated: now - room.created_at,
+      },
+    });
+    if (number > 1) {
+      await record(tx, room, "retry", `${room.id}:${number}`, now, {
+        props: {
+          round: number,
+          reason: room.recovery_reason,
+          filtersChanged: room.rounds_since_filter_change === 0,
+        },
+      });
+    }
     await bump(tx, room.id);
   });
 }
@@ -356,6 +399,14 @@ export async function react(sql: Sql, invite: string, getCred: CredentialReader,
     const submitted =
       await tx`SELECT 1 FROM app.ballots WHERE round_id = ${round.id} AND member_id = ${me.id}`;
     if (submitted.length) throw new RoomError(409, "submitted", "Your votes are already in.");
+    const [any] =
+      await tx`SELECT 1 AS x FROM app.reactions WHERE round_id = ${round.id} AND member_id = ${me.id} LIMIT 1`;
+    if (!any) {
+      await record(tx, room, "first_vote", `${round.id}:${me.id}`, now, {
+        memberId: me.id,
+        props: { round: round.number, msSinceRoundStart: now - round.started_at },
+      });
+    }
     await tx`
       INSERT INTO app.reactions (round_id, member_id, movie_id, choice, client_seq, client_action_id, updated_at)
       VALUES (${round.id}, ${me.id}, ${input.movieId}, ${choice}, ${seq}, ${actionId}, ${now})
@@ -410,6 +461,15 @@ export async function submitBallot(
       throw new RoomError(409, "incomplete", `Vote on every film first (${missing.length} left).`);
     await tx`INSERT INTO app.ballots (round_id, member_id, submitted_at) VALUES (${round.id}, ${me.id}, ${now})`;
     await tx`UPDATE app.members SET last_active_at = ${now} WHERE id = ${me.id}`;
+    await record(tx, room, "ballot_submitted", `${round.id}:${me.id}`, now, {
+      memberId: me.id,
+      props: {
+        round: round.number,
+        groupSize: round.roster.length - round.excluded.length,
+        deckSize: round.movie_ids.length,
+        msSinceRoundStart: now - round.started_at,
+      },
+    });
     await maybeReveal(tx, room, round, now);
     await bump(tx, room.id);
   });
@@ -434,6 +494,16 @@ async function maybeReveal(tx: Tx, room: RoomRow, round: RoundRow, now: number) 
            revealed_at = ${now} WHERE id = ${round.id}`;
   await tx`UPDATE app.rooms SET phase = ${noMatch ? "recovery" : "reveal"},
            recovery_reason = ${noMatch ? "no_match" : null} WHERE id = ${room.id}`;
+  await record(tx, room, noMatch ? "no_match" : "reveal", round.id, now, {
+    props: {
+      round: round.number,
+      groupSize: roster.length,
+      deckSize: round.movie_ids.length,
+      eligible: result.ranked.length,
+      topEveryoneOpen: result.ranked[0]?.everyoneOpen ?? null,
+      msSinceRoundStart: now - round.started_at,
+    },
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -469,6 +539,15 @@ export async function confirmMovie(
       VALUES (${room.id}, ${round.id}, ${pick.movieId}, ${tx.json(movie as never)}, ${host.id}, ${now}, ${pick.want},
               ${pick.fine}, ${rosterSize}, ${pick.everyoneOpen})`;
     await tx`UPDATE app.rooms SET phase = 'decided' WHERE id = ${room.id}`;
+    await record(tx, room, "confirmed", room.id, now, {
+      props: {
+        round: round.number,
+        rank: round.result!.ranked.findIndex((r) => r.movieId === pick.movieId) + 1,
+        everyoneOpen: pick.everyoneOpen,
+        groupSize: rosterSize,
+        msSinceCreated: now - room.created_at,
+      },
+    });
     await bump(tx, room.id);
   });
 }
@@ -543,8 +622,24 @@ export async function excludeMember(
     await tx`DELETE FROM app.reactions WHERE round_id = ${round.id} AND member_id = ${targetId}`;
     await tx`UPDATE app.rounds SET excluded = ${tx.json(excluded)} WHERE id = ${round.id}`;
     await tx`UPDATE app.members SET status = 'removed' WHERE id = ${targetId}`;
+    await record(tx, room, "guest_excluded", `${round.id}:${targetId}`, now, {
+      memberId: targetId,
+      props: { round: round.number, remaining },
+    });
     await maybeReveal(tx, room, { ...round, excluded }, now);
     await bump(tx, room.id);
+  });
+}
+
+/** A tap on a verified provider link. Not proof of playback. */
+export async function recordProviderClick(sql: Sql, invite: string, getCred: CredentialReader) {
+  await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite, "share");
+    const now = await dbNow(tx);
+    assertOpen(room, now);
+    const me = await requireMember(tx, room, getCred);
+    if (room.phase !== "decided") throw new RoomError(409, "wrong_phase", "Nothing has been confirmed yet.");
+    await record(tx, room, "provider_click", `${room.id}:${me.id}`, now, { memberId: me.id });
   });
 }
 
@@ -571,6 +666,9 @@ export async function recordFollowup(
     if (room.phase !== "decided") throw new RoomError(409, "wrong_phase", "Nothing has been confirmed yet.");
     await tx`UPDATE app.decisions SET followup = ${answer}, followup_reason = ${reason}, followup_at = ${now}
              WHERE room_id = ${room.id}`;
+    await record(tx, room, "playback_response", `${room.id}:${answer}:${reason ?? ""}`, now, {
+      props: { answer, reason },
+    });
     await bump(tx, room.id);
   });
 }

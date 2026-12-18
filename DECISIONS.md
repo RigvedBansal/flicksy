@@ -110,3 +110,18 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Why** A 10-card deck drawn from 10,000 films is mostly titles nobody in the group knows, which means more "Seen it" and "No" and slower decisions. 103 films ran dry under common filters (Hindi, up to 2 hours, no horror left 3). ~1,500 well-known films fix the filters without filling decks with obscure titles.
 **Changes CLAUDE.md's rule** CLAUDE.md asked for original descriptions. For scripted films that is impossible at this scale, so they use TMDB's synopsis with attribution. Synopses can contain mild spoilers. Hand-picked films keep original blurbs.
 **Revisit** After pilot data: whether vote-count order matches what Indian groups recognise. Consider weighting decks toward hand-picked films.
+
+### D-016 · Measurement, cleanup and rate limits (Milestone 4)
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision**
+- Thirteen event types are written to `app.events` inside the same transaction as the action. Ids are deterministic hashes, so retries count once.
+- Room and member references are one-way hashes of internal ids, and those ids are deleted with the room.
+- Events never contain names, invite tokens, credentials, addresses or anyone's votes. A unit test checks this.
+- Traffic classes: `demo` (fictional catalogue), `test` (automated tests send `x-flicksy-test: 1`), `internal` (default, including Rigved's five-phone test) and `pilot` (set `FLICKSY_TRAFFIC=pilot` on Vercel when the campus pilot starts).
+- `npm run report` prints every share with its numerator and denominator.
+- Activation is counted once per person per room and labelled approximate. **No cross-room browser id yet**: that stays an open question for Rigved, and if added it needs a notice and a reset option first.
+- Daily cleanup (Vercel Cron, 03:00 India time) records `expired` with an abandoned flag. It deletes rooms 24 h after expiry, with their members, rounds, ballots, votes and decision.
+- Rate limits are per hashed address in Postgres: 40 rooms, 150 joins and 3,000 writes per 10 minutes. They are generous because a whole hostel can share one address. Reads aren't limited, so polling stays cheap.
+**Why** CLAUDE.md Milestone 4. Keeping it in our own database avoids a third-party tracker (PostHog deferred, D-006).
+**Needs Rigved** A `CRON_SECRET` on Vercel (any random string) so only Vercel can trigger the cleanup. Without it, the endpoint refuses to run.

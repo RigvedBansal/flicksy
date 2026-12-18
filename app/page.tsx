@@ -31,6 +31,10 @@ export default function Home() {
           app or signup.
         </p>
         <p>For 2 to 6 people. Rooms close after two hours.</p>
+        <p className="credit">
+          Privacy: no accounts and no tracking across rooms. Names and votes are deleted a day after a room
+          closes. We keep anonymous counts (like how long groups take to decide) to improve Flicksy.
+        </p>
         {!catalog.demo && (
           <p className="credit">
             Film details and posters from{" "}

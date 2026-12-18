@@ -66,6 +66,18 @@ Production since 18 Dec 2026 15:28 UTC (PR #4): 103 real films, verified (home s
 
 Refresh TMDB data before 150 days (by mid-May 2027): `npm run catalog:discover` then `npm run catalog:import -- catalog/real/selection.csv --tmdb`.
 
+## Milestone 4 | Instrument, test and hand over: BUILT (branch `feat/milestone-4`)
+
+| What | Where |
+|---|---|
+| 13 events (room created, join, round start, first vote, ballot, exclusion, reveal, no match, retry, confirm, provider click, playback answer, expiry), deduplicated, no personal data | `src/server/measure.ts`, calls in `rooms.ts` |
+| Report with numerators and denominators: `npm run report -- --days 7 --traffic internal,pilot` | `src/server/report.ts`, `scripts/report.ts` |
+| Daily cleanup: deletes room data 24 h after expiry, keeps anonymous events. `npm run db:cleanup` by hand, Vercel Cron in production | `src/server/maintenance.ts`, `app/api/cron/cleanup`, `vercel.json` |
+| Rate limits on create, join and writes (hashed address, generous for campus NAT) | `src/server/ratelimit.ts`, migration `0002` |
+| Privacy line on the home page | `app/page.tsx` |
+
+Tests: 58 unit, including a known sequence with a retry, a returning user and an abandoned room checked against the report, plus a privacy check on stored events, cleanup on expired data and rate limits. 7 browser tests pass. Not yet: a `CRON_SECRET` on Vercel (needs Rigved's OK), and an opt-in cross-room id (open question).
+
 ## Test results (18 Dec 2026, all run, all passing)
 
 - Milestone 2 additions: `npm test` 36 passed (new: continue without a quiet guest, cannot below two, host-away fresh room and single next room, follow-up rules). `npm run test:e2e` 7 tests, run twice = 14/14: filters on create, QR renders, no sideways scroll at 320 / 390 / 1280 px, keyboard-only voting with reduced motion, vote buttons inside a 360×740 screen, continue without a guest end to end, removed guest's explanation, follow-up, group moves to a fresh room.

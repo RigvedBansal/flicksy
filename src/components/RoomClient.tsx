@@ -611,7 +611,13 @@ function Decided({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: 
         <p className="reason">{describeResult(d)}</p>
       </div>
       {d.watchLink ? (
-        <a className="btn primary" href={d.watchLink.url} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn primary"
+          href={d.watchLink.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => void postJson(`/api/rooms/${invite}/provider`, {})}
+        >
           Open on {SERVICES[d.watchLink.service as keyof typeof SERVICES] ?? d.watchLink.service}
         </a>
       ) : (
