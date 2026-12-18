@@ -4,7 +4,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Branch `feat/real-catalogue`: real films and more filters are built and tested with fictional data. Waiting on Rigved's TMDB key (`sh scripts/set-tmdb-token.sh`), then run `npm run catalog:import -- catalog/real/selection.csv --tmdb` for runtimes and posters, review `catalog/real/import-report.md`, preview, PR.
+Rigved reviews PR for `feat/real-catalogue` (check posters match titles on the preview) and merges. Then grow the catalogue to ~1,500 well-known Hindi and English films with a scripted TMDB import (Rigved's choice, 18 Dec 2026, over 10,000).
 
 ## Deployment (18 Dec 2026)
 
@@ -56,9 +56,9 @@ PR #3. CI green. Playwright against the Vercel preview (staging database): 5 pas
 |---|---|---|
 | 103 curated films (51 Hindi, 52 English), original blurbs, tags, moods, franchises | `catalog/real/selection.csv` | Done, all rows valid |
 | CSV/JSON importer, template, validation report, TMDB matching (language + year ±1), 150-day refresh, pin with `tmdb_id` | `scripts/import-catalog.ts`, `src/server/importer.ts`, `catalog/template.csv` | Done, tested offline |
-| TMDB runtime and posters | `catalog/real/tmdb-facts.json` | **Waiting for the key** |
+| TMDB runtime and posters | `catalog/real/tmdb-facts.json` | Done: 103/103 matched, nothing to review. Preview serves real films; Playwright on preview 5 passed, 2 skipped (local-only) |
 | App uses the real catalogue by default, TMDB credit on home | `src/server/catalog.ts`, `app/page.tsx` | Done |
-| Genre include/rule-out, release era, live "N films match" count | `src/components/Filters.tsx`, `src/server/deck.ts`, `app/api/deck-count` | Done. 50 unit tests, 7 browser tests pass |
+| Genre include/rule-out, release era, live "N films match" count | `src/components/Filters.tsx`, `src/server/deck.ts`, `app/api/deck-count` | Done. 51 unit tests, 7 browser tests pass |
 
 ## Test results (18 Dec 2026, all run, all passing)
 

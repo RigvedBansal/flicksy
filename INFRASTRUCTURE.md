@@ -150,3 +150,7 @@ Sources: [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), 
 | TMDB     | to create when curating real films       | none                         |
 | PostHog  | deferred                                 | none                         |
 | Sentry   | deferred                                 | none                         |
+
+## Catalogue setting (18 Dec 2026)
+
+`FLICKSY_CATALOG` is no longer set on Vercel (removed from Preview and Production with Rigved's approval), so deployments use the real catalogue `catalog/real/catalog.json`. Tests set `FLICKSY_CATALOG=demo` themselves. The TMDB credential lives only in `~/.config/flicksy/secrets.env` on Rigved's Mac. The app never calls TMDB at runtime; posters load from image.tmdb.org.
