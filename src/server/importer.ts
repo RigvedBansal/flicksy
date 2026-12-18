@@ -79,6 +79,7 @@ export interface TmdbCandidate {
   original_title: string;
   original_language: string;
   release_date: string;
+  vote_count?: number;
 }
 
 export type MatchResult =
@@ -115,6 +116,14 @@ export function pickMatch(row: CuratedRow, results: TmdbCandidate[]): MatchResul
   if (pool.length === 1) return { status: "matched", tmdbId: pool[0].id };
   const exactYear = pool.filter((c) => yearOf(c) === row.year);
   if (exactYear.length === 1) return { status: "matched", tmdbId: exactYear[0].id };
+  // Same title and year (sequels, shorts, remakes): accept the clearly best-known one, else ask a person.
+  const ranked = [...(exactYear.length ? exactYear : pool)].sort(
+    (a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0),
+  );
+  const [first, second] = ranked;
+  if ((first.vote_count ?? 0) >= 50 && (first.vote_count ?? 0) >= 5 * Math.max(1, second?.vote_count ?? 0)) {
+    return { status: "matched", tmdbId: first.id };
+  }
   return { status: "ambiguous", count: pool.length };
 }
 

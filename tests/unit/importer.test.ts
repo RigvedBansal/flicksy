@@ -55,6 +55,17 @@ describe("TMDB matching", () => {
       pickMatch(row, [c(1, "Drishyam", "hi", "2015-01-01"), c(2, "Drishyam", "hi", "2015-06-01")]),
     ).toEqual({ status: "ambiguous", count: 2 });
   });
+  it("breaks same-title ties only when one film is clearly the well-known one", () => {
+    const a = { ...c(5, "Drishyam", "hi", "2015-01-01"), vote_count: 900 };
+    const b = { ...c(6, "Drishyam", "hi", "2015-06-01"), vote_count: 12 };
+    expect(pickMatch(row, [b, a])).toEqual({ status: "matched", tmdbId: 5 });
+    expect(
+      pickMatch(row, [
+        { ...a, vote_count: 100 },
+        { ...b, vote_count: 60 },
+      ]).status,
+    ).toBe("ambiguous");
+  });
   it("accepts a one-year difference and prefers an exact title", () => {
     expect(
       pickMatch(row, [c(3, "Drishyam Returns", "hi", "2016-01-01"), c(4, "Drishyam", "hi", "2014-12-30")]),
