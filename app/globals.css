@@ -1,0 +1,53 @@
+/* Milestone 1: deliberately plain. Visual design arrives in Milestone 2. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #17171a;
+  color: #f4f1ea;
+}
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+input {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px;
+  width: 100%;
+}
+a {
+  color: #c8f560;
+}
+.card {
+  border: 1px solid #444;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.muted {
+  color: #aaa;
+}
+.error {
+  color: #ff9a8a;
+}
+.demo {
+  background: #333;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}

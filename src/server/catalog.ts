@@ -1,0 +1,217 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { GENRES, MOODS, SERVICES, type Availability, type Movie } from "@/lib/types";
+import demoCatalog from "../../catalog/demo-catalog.json";
+
+export interface Catalog {
+  version: string;
+  demo: boolean;
+  source: string;
+  movies: Movie[];
+  byId: Map<string, Movie>;
+}
+
+export const SUPPORTED_LANGUAGES = ["hi", "en", "ta", "te", "ml", "kn", "bn", "mr", "pa", "gu"];
+
+/** Outbound links must be https and on a known provider host. */
+export const ALLOWED_LINK_HOSTS: Record<string, string[]> = {
+  netflix: ["www.netflix.com", "netflix.com"],
+  prime: ["www.primevideo.com", "primevideo.com", "www.amazon.in"],
+  jiohotstar: ["www.hotstar.com", "hotstar.com", "www.jiohotstar.com", "jiohotstar.com"],
+  sonyliv: ["www.sonyliv.com", "sonyliv.com"],
+  zee5: ["www.zee5.com", "zee5.com"],
+};
+
+export const PROVIDER_FRESH_DAYS = 7;
+
+export function isSafeProviderLink(service: string, url: string): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "https:") return false;
+  if (parsed.username || parsed.password) return false;
+  return (ALLOWED_LINK_HOSTS[service] ?? []).includes(parsed.hostname.toLowerCase());
+}
+
+/**
+ * Provider facts older than seven days are treated as unknown. Fictional demo
+ * data ("demo") counts as fresh because it is clearly labelled as fake.
+ */
+export function isAvailabilityFresh(a: Availability, now: number): boolean {
+  if (a.checkedAt === "demo") return true;
+  const t = Date.parse(a.checkedAt);
+  if (Number.isNaN(t)) return false;
+  return now - t <= PROVIDER_FRESH_DAYS * 24 * 60 * 60 * 1000 && t <= now + 24 * 60 * 60 * 1000;
+}
+
+export interface ValidationIssue {
+  row: number;
+  id: string | null;
+  field: string;
+  problem: string;
+}
+
+/** Validates raw movie-like objects; returns clean movies plus a report of problems. */
+export function validateMovies(raw: unknown[]): { movies: Movie[]; issues: ValidationIssue[] } {
+  const issues: ValidationIssue[] = [];
+  const movies: Movie[] = [];
+  const seenIds = new Set<string>();
+  const seenTitles = new Map<string, string>();
+  const thisYear = new Date().getFullYear();
+
+  raw.forEach((r, i) => {
+    const row = i + 1;
+    const o = (r ?? {}) as Record<string, unknown>;
+    const id = typeof o.id === "string" ? o.id.trim() : "";
+    const add = (field: string, problem: string) => issues.push({ row, id: id || null, field, problem });
+    let ok = true;
+
+    if (!id || !/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(id)) {
+      add("id", "missing or invalid id (letters, numbers, - and _ only)");
+      ok = false;
+    } else if (seenIds.has(id)) {
+      add("id", "duplicate id");
+      ok = false;
+    }
+    const title = typeof o.title === "string" ? o.title.trim() : "";
+    if (!title || title.length > 120) {
+      add("title", "missing or too long");
+      ok = false;
+    }
+    const year = o.year === null || o.year === undefined || o.year === "" ? null : Number(o.year);
+    if (year !== null && (!Number.isInteger(year) || year < 1900 || year > thisYear + 1)) {
+      add("year", "invalid year");
+      ok = false;
+    }
+    const titleKey = `${title.toLowerCase()}|${year ?? ""}`;
+    if (title && seenTitles.has(titleKey)) add("title", `possible duplicate of ${seenTitles.get(titleKey)}`);
+
+    const language =
+      typeof o.language === "string" && o.language.trim() ? o.language.trim().toLowerCase() : null;
+    if (language !== null && !SUPPORTED_LANGUAGES.includes(language)) {
+      add("language", `unsupported language "${language}"`);
+      ok = false;
+    }
+    const runtime =
+      o.runtime === null || o.runtime === undefined || o.runtime === "" ? null : Number(o.runtime);
+    if (runtime !== null && (!Number.isInteger(runtime) || runtime < 40 || runtime > 300)) {
+      add("runtime", "invalid runtime (expected whole minutes between 40 and 300)");
+      ok = false;
+    }
+    const genres = Array.isArray(o.genres) ? o.genres.map(String) : [];
+    for (const g of genres) {
+      if (!(GENRES as readonly string[]).includes(g)) {
+        add("genres", `unsupported genre "${g}"`);
+        ok = false;
+      }
+    }
+    const moods = Array.isArray(o.moods) ? o.moods.map(String) : [];
+    for (const m of moods) {
+      if (!(m in MOODS)) {
+        add("moods", `unsupported mood "${m}"`);
+        ok = false;
+      }
+    }
+    const tags = Array.isArray(o.tags) ? o.tags.map((t) => String(t).trim()).filter(Boolean) : [];
+    if (tags.some((t) => t.length > 24)) {
+      add("tags", "tag longer than 24 characters");
+      ok = false;
+    }
+    const blurb = typeof o.blurb === "string" ? o.blurb.trim() : "";
+    if (!blurb || blurb.length > 160) {
+      add("blurb", "missing or longer than 160 characters");
+      ok = false;
+    }
+    const poster = typeof o.poster === "string" && o.poster.trim() ? o.poster.trim() : null;
+    if (poster && !(poster.startsWith("/posters/") || poster.startsWith("https://"))) {
+      add("poster", "poster must be a local /posters/ path or an https URL you have rights to use");
+      ok = false;
+    }
+    const availability: Availability[] = [];
+    if (Array.isArray(o.availability)) {
+      for (const a of o.availability as Record<string, unknown>[]) {
+        const service = String(a?.service ?? "");
+        const kind = String(a?.kind ?? "");
+        const checkedAt = String(a?.checkedAt ?? "");
+        const url = typeof a?.url === "string" && a.url ? a.url : undefined;
+        if (!(service in SERVICES)) {
+          add("availability", `unsupported service "${service}"`);
+          ok = false;
+          continue;
+        }
+        if (kind !== "subscription" && kind !== "rent") {
+          add("availability", `kind must be subscription or rent, got "${kind}"`);
+          ok = false;
+          continue;
+        }
+        if (checkedAt !== "demo" && Number.isNaN(Date.parse(checkedAt))) {
+          add("availability", "checkedAt must be an ISO date");
+          ok = false;
+          continue;
+        }
+        if (url && !isSafeProviderLink(service, url)) {
+          add("availability", `unsafe or unrecognised link for ${service}: ${url}`);
+          ok = false;
+          continue;
+        }
+        availability.push({
+          service: service as Availability["service"],
+          kind,
+          checkedAt,
+          ...(url ? { url } : {}),
+        });
+      }
+    }
+    if (!ok) return;
+    seenIds.add(id);
+    seenTitles.set(titleKey, id);
+    movies.push({
+      id,
+      title,
+      year,
+      language,
+      runtime,
+      genres: genres as Movie["genres"],
+      tags: tags.slice(0, 2),
+      moods: moods as Movie["moods"],
+      blurb,
+      franchise:
+        typeof o.franchise === "string" && o.franchise.trim() ? o.franchise.trim().toLowerCase() : null,
+      poster,
+      availability,
+    });
+  });
+  return { movies, issues };
+}
+
+function build(data: { version: string; demo: boolean; source: string; movies: unknown[] }): Catalog {
+  const { movies, issues } = validateMovies(data.movies);
+  if (issues.some((i) => i.problem !== "" && !i.problem.startsWith("possible duplicate"))) {
+    throw new Error(`Catalogue ${data.version} failed validation: ${JSON.stringify(issues.slice(0, 5))}`);
+  }
+  return {
+    version: data.version,
+    demo: data.demo,
+    source: data.source,
+    movies,
+    byId: new Map(movies.map((m) => [m.id, m])),
+  };
+}
+
+let cached: Catalog | null = null;
+
+export function getCatalog(): Catalog {
+  if (cached) return cached;
+  const choice = process.env.FLICKSY_CATALOG || "demo";
+  if (choice === "demo") {
+    cached = build(demoCatalog as never);
+  } else {
+    const file = path.resolve(process.cwd(), choice);
+    const data = JSON.parse(readFileSync(file, "utf8"));
+    cached = build({ ...data, demo: false });
+  }
+  return cached;
+}

@@ -1,0 +1,767 @@
+{
+  "version": "demo-2026-12-18",
+  "demo": true,
+  "source": "Fictional titles written for Flicksy testing. Not real films.",
+  "movies": [
+    {
+      "id": "d01",
+      "title": "The Last Chai Stall",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 112,
+      "genres": ["comedy", "drama"],
+      "tags": ["Small town", "Warm"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "A stubborn tea seller refuses to let a highway bypass kill his roadside stall.",
+      "franchise": null,
+      "poster": "/posters/d01.svg",
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "title": "Monsoon Protocol",
+      "year": 2022,
+      "language": "en",
+      "runtime": 128,
+      "genres": ["thriller", "action"],
+      "tags": ["Heist", "Rain-soaked"],
+      "moods": ["thrill"],
+      "blurb": "A disgraced engineer has one wet night to stop a dam from being sold off.",
+      "franchise": null,
+      "poster": "/posters/d02.svg",
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "title": "Hostel Room 404",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 96,
+      "genres": ["comedy"],
+      "tags": ["College", "Chaotic"],
+      "moods": ["laugh"],
+      "blurb": "Four roommates invent a fake fifth roommate to dodge a fee, until he gets elected.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "title": "Paper Moons",
+      "year": 2017,
+      "language": "en",
+      "runtime": 104,
+      "genres": ["romance", "drama"],
+      "tags": ["Letters", "Slow burn"],
+      "moods": ["feelgood", "think"],
+      "blurb": "Two strangers keep swapping notes through a library book neither will return.",
+      "franchise": null,
+      "poster": "/posters/d04.svg",
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        },
+        {
+          "service": "prime",
+          "kind": "rent",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "title": "The Quiet Floor",
+      "year": 2023,
+      "language": "en",
+      "runtime": 99,
+      "genres": ["horror", "mystery"],
+      "tags": ["Office", "Creepy"],
+      "moods": ["scare", "thrill"],
+      "blurb": "Night-shift coders notice the building has one more floor than the lift shows.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "title": "Dabba Express",
+      "year": 2016,
+      "language": "hi",
+      "runtime": 134,
+      "genres": ["comedy", "family"],
+      "tags": ["Mumbai", "Food"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "A lunchbox mix-up turns a grumpy accountant into the city's most wanted cook.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "zee5",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "title": "Orbit of Small Things",
+      "year": 2020,
+      "language": "en",
+      "runtime": 141,
+      "genres": ["sci-fi", "drama"],
+      "tags": ["Space", "Big ideas"],
+      "moods": ["think"],
+      "blurb": "A repair drone on a dying station starts keeping a diary nobody asked for.",
+      "franchise": null,
+      "poster": "/posters/d07.svg",
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "title": "Gully Grandmaster",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 118,
+      "genres": ["sports", "drama"],
+      "tags": ["Chess", "Underdog"],
+      "moods": ["feelgood"],
+      "blurb": "A street-smart kid hustles chess games outside a railway station toward a national final.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "sonyliv",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "title": "Ten Minutes to Midnight",
+      "year": 2015,
+      "language": "en",
+      "runtime": 92,
+      "genres": ["thriller", "crime"],
+      "tags": ["Real time", "Tense"],
+      "moods": ["thrill"],
+      "blurb": "A cab driver realises his passenger is counting down to something.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        },
+        {
+          "service": "netflix",
+          "kind": "rent",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "title": "Haveli of Whispers",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 126,
+      "genres": ["horror"],
+      "tags": ["Rajasthan", "Haunted"],
+      "moods": ["scare"],
+      "blurb": "An inheritance comes with a mansion that rearranges itself every night.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "title": "Pixel Pets",
+      "year": 2021,
+      "language": "en",
+      "runtime": 88,
+      "genres": ["animation", "family", "comedy"],
+      "tags": ["Animated", "Light"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "Abandoned virtual pets escape their app and try to find their original owners.",
+      "franchise": null,
+      "poster": "/posters/d11.svg",
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "title": "The Accountant of Rain",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 147,
+      "genres": ["drama"],
+      "tags": ["Character study", "Rural"],
+      "moods": ["think"],
+      "blurb": "A clerk tasked with measuring rainfall decides his village deserves better numbers.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "zee5",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "title": "Chai Chronicles",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 121,
+      "genres": ["comedy", "romance"],
+      "tags": ["Franchise", "Rom-com"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "A college canteen becomes the battleground for a very slow romance.",
+      "franchise": "chai",
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "title": "Chai Chronicles 2",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 127,
+      "genres": ["comedy", "romance"],
+      "tags": ["Franchise", "Sequel"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "The canteen couple try to plan a wedding without either family noticing.",
+      "franchise": "chai",
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d15",
+      "title": "Chai Chronicles 3",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 133,
+      "genres": ["comedy", "romance"],
+      "tags": ["Franchise", "Sequel"],
+      "moods": ["laugh"],
+      "blurb": "Years later the canteen is closing, and everyone wants one last order.",
+      "franchise": "chai",
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d16",
+      "title": "Signal Lost",
+      "year": 2024,
+      "language": "en",
+      "runtime": 109,
+      "genres": ["sci-fi", "thriller"],
+      "tags": ["Mystery", "Tech"],
+      "moods": ["thrill", "think"],
+      "blurb": "A radio hobbyist picks up a broadcast from her own apartment, dated next week.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d17",
+      "title": "Kabaddi Kings",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 139,
+      "genres": ["sports", "action"],
+      "tags": ["Team", "Rousing"],
+      "moods": ["feelgood", "thrill"],
+      "blurb": "A village team of misfits gets one shot at the state tournament.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "sonyliv",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d18",
+      "title": "The Lighthouse Keeper's Recipe",
+      "year": 2013,
+      "language": "en",
+      "runtime": 101,
+      "genres": ["drama", "family"],
+      "tags": ["Coastal", "Gentle"],
+      "moods": ["feelgood"],
+      "blurb": "A retired keeper teaches his granddaughter to cook from a logbook of storms.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d19",
+      "title": "Bhoot Busters Inc.",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 115,
+      "genres": ["comedy", "horror"],
+      "tags": ["Horror comedy", "Friends"],
+      "moods": ["laugh", "scare"],
+      "blurb": "Three unemployed friends start a ghost removal startup with zero ghosts.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        },
+        {
+          "service": "prime",
+          "kind": "rent",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d20",
+      "title": "Northbound Sleeper",
+      "year": 2016,
+      "language": "en",
+      "runtime": 97,
+      "genres": ["mystery", "crime"],
+      "tags": ["Train", "Whodunit"],
+      "moods": ["thrill", "think"],
+      "blurb": "A detective on leave must solve a theft before the overnight train reaches the hills.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d21",
+      "title": "Mango Season",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 108,
+      "genres": ["romance", "family"],
+      "tags": ["Summer", "Sweet"],
+      "moods": ["feelgood"],
+      "blurb": "A summer at the grandparents' orchard reunites two rival cousins and an old crush.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d22",
+      "title": "Code Red Diwali",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 124,
+      "genres": ["action", "comedy"],
+      "tags": ["Festival", "Masala"],
+      "moods": ["laugh", "thrill"],
+      "blurb": "A security guard has to stop a robbery during the loudest night of the year.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d23",
+      "title": "The Clockmaker's Daughter",
+      "year": 2011,
+      "language": "en",
+      "runtime": 132,
+      "genres": ["drama", "mystery"],
+      "tags": ["Period", "Puzzle"],
+      "moods": ["think"],
+      "blurb": "Every clock in town stops the night a famous clockmaker vanishes.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "sonyliv",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d24",
+      "title": "Rooftop Republic",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 102,
+      "genres": ["comedy", "drama"],
+      "tags": ["Neighbours", "Satire"],
+      "moods": ["laugh", "think"],
+      "blurb": "Residents of a crumbling building declare their rooftop an independent nation.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "zee5",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        },
+        {
+          "service": "netflix",
+          "kind": "rent",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d25",
+      "title": "Deep Blue Static",
+      "year": 2018,
+      "language": "en",
+      "runtime": 155,
+      "genres": ["sci-fi", "adventure"],
+      "tags": ["Ocean", "Epic"],
+      "moods": ["thrill", "think"],
+      "blurb": "A submarine crew answers a distress call from a vessel lost fifty years ago.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d26",
+      "title": "Masterji",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 144,
+      "genres": ["drama"],
+      "tags": ["School", "Inspiring"],
+      "moods": ["feelgood", "think"],
+      "blurb": "A tired government school teacher bets his pension that his class can top the district.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d27",
+      "title": "Late Checkout",
+      "year": 2022,
+      "language": "en",
+      "runtime": 94,
+      "genres": ["comedy", "romance"],
+      "tags": ["Hotel", "Witty"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "Two people double-booked into one hotel room refuse to give it up.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d28",
+      "title": "Smoke Over Shimla",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 131,
+      "genres": ["thriller", "crime"],
+      "tags": ["Hill station", "Noir"],
+      "moods": ["thrill"],
+      "blurb": "A small-town inspector chases a forger who leaves paintings at every crime scene.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "sonyliv",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d29",
+      "title": "The Untitled Band",
+      "year": 2021,
+      "language": "en",
+      "runtime": 112,
+      "genres": ["musical", "comedy"],
+      "tags": ["Music", "Road trip"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "A college band with no name and one song tours every wedding on the highway.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d30",
+      "title": "Nine Lives of Nani",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 98,
+      "genres": ["comedy", "family"],
+      "tags": ["Grandma", "Heist"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "A grandmother plans the perfect heist to recover her stolen pickle recipe.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "zee5",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d31",
+      "title": "Glass Monsoon",
+      "year": 2016,
+      "language": "en",
+      "runtime": 118,
+      "genres": ["drama", "romance"],
+      "tags": ["City", "Bittersweet"],
+      "moods": ["think"],
+      "blurb": "An architect and a street photographer document a city flooding in slow motion.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d32",
+      "title": "Jungle Radio",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 90,
+      "genres": ["documentary"],
+      "tags": ["Nature", "Fictional doc"],
+      "moods": ["think", "feelgood"],
+      "blurb": "A made-up documentary about forest rangers who run a radio station for elephants.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d33",
+      "title": "The Ninth Floor Murders",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 137,
+      "genres": ["mystery", "thriller"],
+      "tags": ["Whodunit", "Twisty"],
+      "moods": ["thrill", "think"],
+      "blurb": "Every resident of one corridor has an alibi, and every alibi is the same.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d34",
+      "title": "Saturday Static",
+      "year": 2018,
+      "language": "en",
+      "runtime": 86,
+      "genres": ["horror"],
+      "tags": ["Found footage", "Short"],
+      "moods": ["scare"],
+      "blurb": "A podcast recorded in an abandoned radio tower keeps uploading new episodes.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d35",
+      "title": "Kite Over Karachi Road",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 165,
+      "genres": ["drama", "adventure"],
+      "tags": ["Epic", "Friendship"],
+      "moods": ["think", "feelgood"],
+      "blurb": "Two boys chase a runaway kite across a city and into a lifelong friendship.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "zee5",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d36",
+      "title": "Untimed Wonders",
+      "year": 2021,
+      "language": "en",
+      "runtime": null,
+      "genres": ["documentary", "adventure"],
+      "tags": ["Fixture", "Unknown runtime"],
+      "moods": ["think"],
+      "blurb": "Test fixture: a fictional travel film whose runtime is deliberately unknown.",
+      "franchise": null,
+      "poster": null,
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d37",
+      "title": "Missing Poster Mystery",
+      "year": 2020,
+      "language": "en",
+      "runtime": 107,
+      "genres": ["mystery", "comedy"],
+      "tags": ["Fixture", "Broken image"],
+      "moods": ["laugh", "think"],
+      "blurb": "Test fixture: its poster link is broken on purpose, so the text card must show.",
+      "franchise": null,
+      "poster": "/posters/does-not-exist.svg",
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    }
+  ]
+}

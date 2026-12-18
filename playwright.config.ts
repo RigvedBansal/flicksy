@@ -1,0 +1,28 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const PORT = 3100;
+const DB = process.env.E2E_DATABASE_URL || "postgres://localhost:5432/flicksy_e2e";
+
+export default defineConfig({
+  testDir: "tests/e2e",
+  timeout: 60_000,
+  fullyParallel: false,
+  workers: 1,
+  reporter: [["list"]],
+  use: { baseURL: process.env.E2E_BASE_URL || `http://127.0.0.1:${PORT}`, trace: "retain-on-failure" },
+  projects: [{ name: "phone", use: { ...devices["Pixel 7"] } }],
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: `npx tsx scripts/migrate.ts --reset && npx next start -H 127.0.0.1 -p ${PORT}`,
+        url: `http://127.0.0.1:${PORT}`,
+        reuseExistingServer: false,
+        timeout: 60_000,
+        env: {
+          DATABASE_URL: DB,
+          DATABASE_URL_UNPOOLED: DB,
+          FLICKSY_CATALOG: "demo",
+          FLICKSY_PUBLIC_ORIGIN: "",
+        },
+      },
+});

@@ -1,0 +1,71 @@
+# Flicksy | Decision log
+
+One entry per significant decision. Newest at the bottom. Each entry records what was decided, why, what was rejected and when to revisit. Do not rewrite old entries; add a new one that supersedes them.
+
+---
+
+### D-001 · Strict veto, shared ten-title deck, host confirms
+
+**Date** 18 Dec 2026 · **By** Rigved (VISION.md initial decision log)
+**Decision** Everyone votes on the same deck. Any No or Seen excludes a film. The host confirms one result.
+**Why** Every recommendation is explainable and nobody is forced into a film they refused.
+**Rejected** Scores or match percentages, which feel precise but cannot be verified by the group.
+**Revisit** If larger groups hit no-match too often in the first 20 rooms.
+
+### D-002 · One Next.js TypeScript app, no separate backend, no AI service
+
+**Date** 18 Dec 2026 · **By** Claude, consistent with CLAUDE.md
+**Decision** Pages and API routes in one Next.js app. Pure functions for ranking and deck building with unit tests.
+**Why** Smallest thing that can be deployed to Vercel and tested end to end by one person.
+**Rejected** Separate API server, message broker, language-model features.
+
+### D-003 · Supabase Postgres from the start, replacing SQLite
+
+**Date** 18 Dec 2026 · **By** Rigved (infrastructure choice), implemented by Claude
+**Decision** Use Postgres everywhere: Homebrew Postgres locally and in tests, Supabase Postgres for preview and production. The SQLite draft written earlier on 18 Dec is dropped before any data existed.
+**Why** Vercel functions have no durable disk, so SQLite cannot hold rooms in production. Running one database engine everywhere avoids a second code path and bugs that only appear after deploy.
+**Rejected** SQLite locally plus Postgres in production (two dialects to test). Supabase local stack in Docker for development (heavier on a MacBook Air; plain Postgres gives the same SQL). Supabase JS client in the browser (would expose tables to the public internet through the Data API).
+**Consequence** Local work needs Postgres running, but still needs no external account or key.
+
+### D-004 · Plain SQL migrations with our own small runner
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** Numbered `.sql` files in `db/migrations`, applied by `npm run db:migrate` using `DATABASE_URL_UNPOOLED`.
+**Why** Works the same on the Mac, in CI and on Vercel without depending on the Supabase CLI or an ORM.
+**Rejected** Prisma or Drizzle (extra abstraction for about seven tables). Supabase CLI migrations (ties CI to their tooling).
+
+### D-005 · Release gate is the pull request merge
+
+**Date** 18 Dec 2026 · **By** Claude, implementing Rigved's "approve before production"
+**Decision** Claude never pushes to `main`. Every change ships as a branch with a Vercel preview. Rigved approving and merging the pull request is the production release.
+**Why** Vercel's GitHub integration already deploys previews per branch and production on `main`, so no custom pipeline is needed.
+**Rejected** Manual `vercel promote` after each deploy (more steps, easy to forget).
+**Gap** Without GitHub Pro, `main` is not technically protected on a private repo. GitHub Pro is free with the Student Developer Pack.
+
+### D-006 · Keep measurement in our own database. Defer PostHog
+
+**Date** 18 Dec 2026 · **By** Claude, **disagreeing with** Rigved's proposed PostHog setup, pending his decision
+**Decision (proposed)** Build the measurement contract as an `events` table plus a local report script, as CLAUDE.md requires. Add PostHog later only as a server-side mirror of those sanitised events, if and when dashboards are actually needed.
+**Why** The pilot is about 20 rooms. A SQL report answers every VISION.md metric exactly, including the dedupe and activation rules that are awkward to express in a generic analytics tool. PostHog's browser snippet by default captures page URLs (which contain invite tokens), autocaptures clicks and can record sessions, which CLAUDE.md forbids. Adding it now adds a consent surface and a data-transfer question under India's DPDP Act for no new insight.
+**Rejected** PostHog browser snippet with autocapture or session replay.
+**Revisit** After 20 real rooms, or when Rigved wants self-serve dashboards.
+
+### D-007 · Sentry only from the first preview deploy, with URL scrubbing
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** Add Sentry (free developer plan) when the app first runs on Vercel. Strip `/r/<token>` paths and request bodies from error reports.
+**Why** Locally, the terminal shows errors. On Vercel, errors from friends' phones are otherwise invisible.
+
+### D-008 · TMDB is a curation aid, not a live dependency
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** The app reads only the reviewed catalogue file. An offline import script may fetch facts and posters from TMDB to speed up curation, with TMDB attribution and, for streaming data, JustWatch attribution. India availability is checked by a human against the screen being used, recorded with a check date, and treated as unknown after seven days.
+**Why** TMDB's free licence is non-commercial and requires attribution. Its watch-provider data comes from JustWatch, refreshes daily and has no deep links. CLAUDE.md forbids inventing availability. A live API dependency would also mean a TMDB outage breaks a movie night.
+**Note** TMDB's API terms restrict using TMDB content with a chatbot or large language model. The import script therefore fetches and writes data directly, without passing TMDB content through Claude. Confirm the current terms before the first import.
+**Revisit** Before any revenue: a commercial TMDB agreement is required.
+
+### D-009 · Functions and database pinned to Mumbai
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** Vercel function region `bom1`, Supabase region `ap-south-1`.
+**Why** Users are in India. Vercel defaults to a US region, which would add a long round trip to every vote.

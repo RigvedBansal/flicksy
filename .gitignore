@@ -1,0 +1,14 @@
+node_modules
+.next
+data/*.db
+data/*.db-*
+data/reports
+test-results
+playwright-report
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.claude/settings.local.json
+.vercel

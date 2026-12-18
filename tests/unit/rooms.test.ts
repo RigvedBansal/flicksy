@@ -1,0 +1,307 @@
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { connect } from "@/server/db";
+import * as rooms from "@/server/rooms";
+import type { Choice, RoomSnapshot } from "@/lib/types";
+
+const URL = process.env.DATABASE_URL!;
+let sql = connect(URL);
+afterAll(() => sql.end());
+
+/** A simulated browser: holds its own cookies, like a separate browser context. */
+class Browser {
+  jar = new Map<string, string>();
+  cred: rooms.CredentialReader = (roomId) => this.jar.get(roomId);
+  joinKey = crypto.randomUUID();
+}
+
+async function newRoom(label = "Host") {
+  const host = new Browser();
+  const { invite, roomId, credential } = await rooms.createRoom(sql, { label, joinKey: host.joinKey });
+  host.jar.set(roomId, credential);
+  return { host, invite, roomId };
+}
+
+async function join(b: Browser, invite: string, label = "") {
+  const r = await rooms.joinRoom(sql, invite, b.cred, { label, joinKey: b.joinKey });
+  if (r.credential) b.jar.set(r.roomId, r.credential);
+  return r;
+}
+
+const snap = (b: Browser, invite: string) => rooms.getSnapshot(sql, invite, b.cred, "http://test");
+
+async function voteAll(b: Browser, invite: string, pick: (movieId: string, i: number) => Choice) {
+  const s = await snap(b, invite);
+  let seq = 1;
+  for (const [i, m] of s.round!.movies.entries()) {
+    await rooms.react(sql, invite, b.cred, {
+      round: s.round!.number,
+      movieId: m.id,
+      choice: pick(m.id, i),
+      seq: seq++,
+      actionId: crypto.randomUUID(),
+    });
+  }
+  await rooms.submitBallot(sql, invite, b.cred, { round: s.round!.number });
+}
+
+const expectRoomError = async (p: Promise<unknown>, status: number, code?: string) => {
+  const e = await p.then(
+    () => null,
+    (err) => err,
+  );
+  expect(e).toBeInstanceOf(rooms.RoomError);
+  expect(e.status).toBe(status);
+  if (code) expect(e.code).toBe(code);
+};
+
+beforeEach(async () => {
+  await sql`TRUNCATE app.rooms CASCADE`;
+});
+
+describe("full decision on two devices", () => {
+  it("host and guest reach the same confirmed film, and it survives refresh and restart", async () => {
+    const { host, invite } = await newRoom("Rigved");
+    const guest = new Browser();
+    await join(guest, invite, "Aman");
+    await rooms.startRound(sql, invite, host.cred);
+
+    // Host wants the 3rd film; guest is fine with everything except vetoing the 1st.
+    await voteAll(host, invite, (_, i) => (i === 2 ? "want" : "fine"));
+    expect((await snap(host, invite)).phase).toBe("voting");
+    await voteAll(guest, invite, (_, i) => (i === 0 ? "no" : "fine"));
+
+    const hs = await snap(host, invite);
+    const gs = await snap(guest, invite);
+    expect(hs.phase).toBe("reveal");
+    expect(hs.result!.ranked[0].movieId).toBe(hs.round!.movies[2].id);
+    expect(gs.result).toEqual(hs.result);
+
+    await expectRoomError(
+      rooms.confirmMovie(sql, invite, guest.cred, { round: 1, movieId: hs.result!.ranked[0].movieId }),
+      403,
+      "not_host",
+    );
+    await rooms.confirmMovie(sql, invite, host.cred, { round: 1, movieId: hs.result!.ranked[0].movieId });
+
+    const after = await snap(guest, invite);
+    expect(after.phase).toBe("decided");
+    expect(after.decision!.movie.id).toBe(hs.round!.movies[2].id);
+
+    // Simulated process restart: drop every connection and reconnect.
+    await sql.end();
+    sql = connect(URL);
+    const reloaded = await snap(guest, invite);
+    expect(reloaded.decision!.movie.id).toBe(after.decision!.movie.id);
+    expect(reloaded.phase).toBe("decided");
+  });
+});
+
+describe("joining", () => {
+  it("refreshing or retrying a join never creates a second member", async () => {
+    const { invite } = await newRoom();
+    const g = new Browser();
+    await join(g, invite, "A");
+    await join(g, invite, "A"); // same cookie
+    const lostCookie = new Browser();
+    lostCookie.joinKey = g.joinKey; // response lost, retried with the same join key
+    await join(lostCookie, invite, "A");
+    const s = await snap(g, invite);
+    expect(s.members).toHaveLength(2);
+  });
+
+  it("two people racing for seat six: exactly one gets in", async () => {
+    const { invite } = await newRoom();
+    for (let i = 0; i < 4; i++) await join(new Browser(), invite);
+    const results = await Promise.allSettled([join(new Browser(), invite), join(new Browser(), invite)]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const rejected = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
+    expect(rejected.reason.code).toBe("full");
+    const [{ count }] = await sql`SELECT count(*)::int AS count FROM app.members WHERE status = 'active'`;
+    expect(count).toBe(6);
+  });
+
+  it("late arrivals cannot join after voting starts, existing members can resume", async () => {
+    const { host, invite } = await newRoom();
+    const g = new Browser();
+    await join(g, invite);
+    await rooms.startRound(sql, invite, host.cred);
+    await expectRoomError(join(new Browser(), invite), 409, "started");
+    const outsider = await snap(new Browser(), invite);
+    expect(outsider.joinBlocked).toBe("started");
+    expect(outsider.round).toBeNull();
+    await join(g, invite); // resumes
+    expect((await snap(g, invite)).round).not.toBeNull();
+  });
+
+  it("a forwarded link never grants host powers", async () => {
+    const { invite } = await newRoom();
+    const g = new Browser();
+    await join(g, invite);
+    await expectRoomError(rooms.startRound(sql, invite, g.cred), 403, "not_host");
+    await expectRoomError(
+      rooms.updateSettings(sql, invite, g.cred, {
+        languages: ["hi"],
+        maxRuntime: null,
+        mood: null,
+        services: [],
+      }),
+      403,
+      "not_host",
+    );
+    await expectRoomError(rooms.startRound(sql, invite, new Browser().cred), 403, "not_member");
+  });
+
+  it("rejects bad nicknames and unknown rooms", async () => {
+    const { invite } = await newRoom();
+    await expectRoomError(join(new Browser(), invite, "www.spam.com"), 400, "bad_label");
+    await expectRoomError(join(new Browser(), "doesnotexist123"), 404);
+  });
+});
+
+describe("voting integrity", () => {
+  async function started() {
+    const r = await newRoom();
+    const g = new Browser();
+    await join(g, r.invite);
+    await rooms.startRound(sql, r.invite, r.host.cred);
+    const s = await snap(g, r.invite);
+    return { ...r, g, round: s.round!, movie: s.round!.movies[0].id };
+  }
+
+  it("duplicate and out-of-order deliveries keep the newest choice", async () => {
+    const { invite, g, movie } = await started();
+    const send = (choice: Choice | null, seq: number, actionId = crypto.randomUUID()) =>
+      rooms.react(sql, invite, g.cred, { round: 1, movieId: movie, choice, seq, actionId });
+    await send("want", 10, "a1");
+    await send("want", 10, "a1"); // duplicate delivery
+    await send("no", 5); // older tap arriving late
+    expect((await snap(g, invite)).round!.myChoices[movie]).toBe("want");
+    expect(await send("no", 6)).toMatchObject({ choice: "want", seq: 10 });
+    await send(null, 11); // undo
+    expect((await snap(g, invite)).round!.myChoices[movie]).toBeUndefined();
+    const [{ count }] = await sql`SELECT count(*)::int AS count FROM app.reactions`;
+    expect(count).toBe(1);
+  });
+
+  it("an old round's delayed vote cannot touch the new round", async () => {
+    const { host, invite, g } = await started();
+    await voteAll(host, invite, () => "no");
+    await voteAll(g, invite, () => "no");
+    expect((await snap(host, invite)).phase).toBe("recovery");
+    await rooms.startRound(sql, invite, host.cred);
+    const s2 = await snap(g, invite);
+    expect(s2.round!.number).toBe(2);
+    await expectRoomError(
+      rooms.react(sql, invite, g.cred, {
+        round: 1,
+        movieId: s2.round!.movies[0].id,
+        choice: "want",
+        seq: 99,
+        actionId: "late",
+      }),
+      409,
+      "stale_round",
+    );
+  });
+
+  it("cannot submit an incomplete ballot, and cannot change votes after submitting", async () => {
+    const { invite, g, round, movie } = await started();
+    await rooms.react(sql, invite, g.cred, {
+      round: 1,
+      movieId: movie,
+      choice: "fine",
+      seq: 1,
+      actionId: "x",
+    });
+    await expectRoomError(rooms.submitBallot(sql, invite, g.cred, { round: 1 }), 409, "incomplete");
+    await voteAll(g, invite, () => "fine");
+    await rooms.submitBallot(sql, invite, g.cred, { round: round.number }); // duplicate submit is harmless
+    await expectRoomError(
+      rooms.react(sql, invite, g.cred, { round: 1, movieId: movie, choice: "no", seq: 999, actionId: "y" }),
+      409,
+      "submitted",
+    );
+  });
+
+  it("guests never see anyone else's votes or credentials", async () => {
+    const { host, invite, g } = await started();
+    await voteAll(host, invite, (_, i) => (i % 2 ? "want" : "no"));
+    const s: RoomSnapshot = await snap(g, invite);
+    const text = JSON.stringify(s);
+    expect(s.round!.myChoices).toEqual({});
+    expect(text).not.toMatch(/credential|digest|join_key/i);
+    const hostRow = await sql`SELECT credential_digest FROM app.members WHERE label = 'Host'`;
+    expect(text).not.toContain(hostRow[0].credential_digest);
+    expect(s.members.find((m) => m.isHost)!.progress).toBe("done");
+  });
+});
+
+describe("decisions and recovery", () => {
+  async function revealed() {
+    const r = await newRoom();
+    const g = new Browser();
+    await join(g, r.invite);
+    await rooms.startRound(sql, r.invite, r.host.cred);
+    await voteAll(r.host, r.invite, () => "fine");
+    await voteAll(g, r.invite, () => "fine");
+    const s = await snap(r.host, r.invite);
+    return { ...r, g, s };
+  }
+
+  it("all-Fine results are flagged as open, not enthusiastic", async () => {
+    const { s } = await revealed();
+    expect(s.result!.ranked).toHaveLength(3);
+    expect(s.result!.ranked.every((t) => t.everyoneOpen)).toBe(true);
+  });
+
+  it("two host tabs cannot confirm different films", async () => {
+    const { host, invite, s } = await revealed();
+    const [a, b] = s.result!.ranked;
+    const results = await Promise.allSettled([
+      rooms.confirmMovie(sql, invite, host.cred, { round: 1, movieId: a.movieId }),
+      rooms.confirmMovie(sql, invite, host.cred, { round: 1, movieId: b.movieId }),
+    ]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    const [{ count }] = await sql`SELECT count(*)::int AS count FROM app.decisions`;
+    expect(count).toBe(1);
+    // After deciding, further edits are rejected.
+    await expectRoomError(rooms.rejectResults(sql, invite, host.cred), 409);
+  });
+
+  it("cannot confirm a film that wasn't eligible", async () => {
+    const { host, invite, s } = await revealed();
+    const ineligible = s.round!.movies.find((m) => !s.result!.ranked.some((r) => r.movieId === m.id))!;
+    await expectRoomError(
+      rooms.confirmMovie(sql, invite, host.cred, { round: 1, movieId: ineligible.id }),
+      400,
+    );
+  });
+
+  it("None of these leads to a fresh deck without any previously shown film, then asks for new filters", async () => {
+    const { host, invite, g, s } = await revealed();
+    await rooms.rejectResults(sql, invite, host.cred);
+    const rec = await snap(g, invite);
+    expect(rec.phase).toBe("recovery");
+    expect(rec.recovery!.reason).toBe("host_rejected");
+    await rooms.startRound(sql, invite, host.cred);
+    const s2 = await snap(g, invite);
+    const first = new Set(s.round!.movies.map((m) => m.id));
+    expect(s2.round!.movies.some((m) => first.has(m.id))).toBe(false);
+    await voteAll(host, invite, () => "no");
+    await voteAll(g, invite, () => "seen");
+    const r2 = await snap(host, invite);
+    expect(r2.recovery).toMatchObject({ reason: "no_match", freshDeckAvailable: false, vetoedCount: 10 });
+    await expectRoomError(rooms.startRound(sql, invite, host.cred), 409, "change_filters");
+  });
+});
+
+describe("expiry", () => {
+  it("closes writes and shows the closed state even before cleanup runs", async () => {
+    const { host, invite, roomId } = await newRoom();
+    const g = new Browser();
+    await sql`UPDATE app.rooms SET expires_at = 0 WHERE id = ${roomId}`;
+    expect((await snap(host, invite)).phase).toBe("expired");
+    await expectRoomError(join(g, invite), 410, "expired");
+    await expectRoomError(rooms.startRound(sql, invite, host.cred), 410, "expired");
+  });
+});
