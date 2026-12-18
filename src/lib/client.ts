@@ -30,3 +30,26 @@ export async function postJson<T>(url: string, body: unknown): Promise<Result<T>
     };
   }
 }
+
+/** Fire-and-forget measurement signal. Never blocks or breaks the page. */
+export function track(type: string, extra: { props?: Record<string, string>; invite?: string } = {}) {
+  try {
+    void fetch("/api/m", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ type, ...extra }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Short vibration on phones that support it (Android). A no-op elsewhere. */
+export function buzz(pattern: number | number[] = 8) {
+  try {
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(pattern);
+  } catch {
+    /* ignore */
+  }
+}

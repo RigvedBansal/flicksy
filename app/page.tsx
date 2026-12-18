@@ -1,51 +1,115 @@
 import CreateRoom from "@/components/CreateRoom";
-import { getCatalog, hasServiceData } from "@/server/catalog";
+import { Avatar, Fan } from "@/components/ui";
+import { featuredFilms, getCatalog } from "@/server/catalog";
 
 export const dynamic = "force-dynamic";
 
-function servicesFilterAvailable() {
-  return hasServiceData(getCatalog(), Date.now());
+function today() {
+  return Date.now();
 }
 
 export default function Home() {
   const catalog = getCatalog();
-  const servicesAvailable = servicesFilterAvailable();
+  const films = featuredFilms(catalog, 5, today());
   return (
-    <main>
+    <main className="wide">
       <div className="topbar">
         <span className="wordmark">
           flicksy<span>.</span>
         </span>
         {catalog.demo && <span className="badge">Demo films</span>}
       </div>
-      <section className="hero">
-        <h1>What are we watching tonight?</h1>
-        <p>
-          Share one link. Everyone votes privately on the same few films. Flicksy picks one nobody refused.
-        </p>
-      </section>
-      <CreateRoom servicesAvailable={servicesAvailable} />
-      <footer className="home-foot">
-        <p>
-          <strong style={{ color: "var(--paper-dim)" }}>Got a link from a friend?</strong> Just open it. No
-          app or signup.
-        </p>
-        <p>For 2 to 6 people. Rooms close after two hours.</p>
-        <p className="credit">
-          Privacy: no accounts and no tracking across rooms. Names and votes are deleted a day after a room
-          closes. We keep anonymous counts (like how long groups take to decide) to improve Flicksy.
-        </p>
-        {!catalog.demo && (
-          <p className="credit">
-            Film details and posters from{" "}
-            <a href="https://www.themoviedb.org" rel="noopener noreferrer" target="_blank">
-              TMDB
-            </a>
-            . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB. We
-            haven&apos;t checked where films are streaming.
+
+      <div className="home">
+        <section className="home-hero">
+          <div className="home-visual" aria-hidden="true">
+            {films.length >= 3 && (
+              <Fan films={films}>
+                <span className="friend" style={{ left: "4%", top: "6%", ["--delay" as string]: "500ms" }}>
+                  <Avatar label="A" seat={3} /> <span className="r-want">Want this</span>
+                </span>
+                <span className="friend" style={{ right: "3%", top: "22%", ["--delay" as string]: "700ms" }}>
+                  <Avatar label="P" seat={2} /> <span className="r-want">Want this</span>
+                </span>
+                <span
+                  className="friend"
+                  style={{ left: "1%", bottom: "26%", ["--delay" as string]: "850ms" }}
+                >
+                  <Avatar label="R" seat={1} /> <span className="r-fine">Fine by me</span>
+                </span>
+                <span className="match-ticket">
+                  <span className="ticket stub">It&apos;s a match</span>
+                </span>
+              </Fan>
+            )}
+          </div>
+
+          <div className="copy">
+            <p className="eyebrow lime">What are we watching tonight?</p>
+            <h1>
+              Less scrolling. <em>More watching.</em>
+            </h1>
+            <p className="lede">
+              Send one link to the group. Everyone swipes the same ten films on their own phone. Flicksy picks
+              the one nobody vetoed.
+            </p>
+            <div className="cta">
+              <CreateRoom />
+              <p className="assure">
+                <span>No signup</span>
+                <span>No app</span>
+                <span>2 to 6 friends</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="how" aria-labelledby="how-title">
+          <h2 id="how-title" className="eyebrow">
+            How it works
+          </h2>
+          <ol className="steps">
+            <li>
+              <div>
+                <strong>Start a room</strong>
+                <span>One tap. Set language, length or mood while friends join.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Drop the link in the group</strong>
+                <span>Or let everyone scan the QR on the laptop. They tap Join, no account.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Swipe, then press play</strong>
+                <span>Ten quick votes each. One pick, and the reason everyone can live with it.</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <footer className="home-foot">
+          <p>
+            <strong>Got a link from a friend?</strong> Just open it. Rooms close after two hours.
           </p>
-        )}
-      </footer>
+          <p>
+            Privacy: no accounts and no tracking across rooms. Names and votes are deleted a day after a room
+            closes. We keep anonymous counts (like how long groups take to decide) to improve Flicksy.
+          </p>
+          {!catalog.demo && (
+            <p>
+              Film details and posters from{" "}
+              <a href="https://www.themoviedb.org" rel="noopener noreferrer" target="_blank">
+                TMDB
+              </a>
+              . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
+              We haven&apos;t checked where films are streaming.
+            </p>
+          )}
+        </footer>
+      </div>
     </main>
   );
 }

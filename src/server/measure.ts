@@ -26,7 +26,22 @@ export const EVENT_TYPES = [
   "provider_click",
   "playback_response",
   "expired",
+  // Light client signals (POST /api/m). Counts only, no identifiers beyond the hashed room.
+  "home_view",
+  "invite_view",
+  "invite_share",
+  "result_share",
+  "host_cta",
 ] as const;
+
+/** Client-reported events and the only props each may carry. */
+export const CLIENT_EVENTS: Partial<Record<EventType, Record<string, readonly string[]>>> = {
+  home_view: { from: ["guest", "share", "direct"] },
+  invite_view: {},
+  invite_share: { method: ["whatsapp", "share", "copy"] },
+  result_share: { method: ["share", "copy"] },
+  host_cta: {},
+};
 export type EventType = (typeof EVENT_TYPES)[number];
 
 type Tx = postgres.TransactionSql | postgres.Sql;
@@ -51,7 +66,7 @@ export async function record(
 ) {
   await tx`
     INSERT INTO app.events (id, type, at, room_ref, member_ref, browser_ref, traffic, experiment, catalog_version, props)
-    VALUES (${`${type}:${ref(key)}`}, ${type}, ${at}, ${ref(room.id)}, ${opts.memberId ? ref(opts.memberId) : null}, NULL,
+    VALUES (${`${type}:${ref(key)}`}, ${type}, ${at}, ${room.id ? ref(room.id) : null}, ${opts.memberId ? ref(opts.memberId) : null}, NULL,
             ${room.traffic}, ${room.experiment}, ${room.catalog_version}, ${tx.json((opts.props ?? {}) as never)})
     ON CONFLICT (id) DO NOTHING`;
 }

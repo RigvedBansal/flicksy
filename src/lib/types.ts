@@ -7,12 +7,20 @@ export const LANGUAGES = {
 export type LanguageCode = keyof typeof LANGUAGES | (string & {});
 
 export const MOODS = {
-  laugh: "Something funny",
-  thrill: "Edge of my seat",
+  laugh: "Something hilarious",
+  thrill: "Keep me on edge",
   feelgood: "Feel-good",
-  think: "Something to think about",
-  scare: "Scary",
+  think: "Make me think",
+  scare: "Scare me",
 } as const;
+
+export const MOOD_GLYPHS: Record<keyof typeof MOODS, string> = {
+  laugh: "😂",
+  thrill: "😬",
+  feelgood: "🥹",
+  think: "🤔",
+  scare: "😱",
+};
 export type Mood = keyof typeof MOODS;
 
 export const SERVICES = {
@@ -153,6 +161,8 @@ export interface RoundResult {
 export interface MemberView {
   id: string;
   label: string;
+  /** Seat number in join order; only used for the avatar colour. */
+  seat: number;
   isHost: boolean;
   isMe: boolean;
   /** lobby: joined; voting: voting | done */
