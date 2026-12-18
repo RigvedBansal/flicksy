@@ -2,6 +2,8 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 
 // Flicksy-Next.md §1, §5 and §7. Separate browser contexts stand in for separate phones.
 const SHOTS = process.env.SHOTS_DIR;
+// Exact counts below come from the fictional demo catalogue the local server uses.
+const demoCatalog = !process.env.E2E_BASE_URL;
 const shot = async (page: Page, name: string) => {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: false });
 };
@@ -60,6 +62,7 @@ for (const size of [
 }
 
 test("nine films: counts agree everywhere and the invite promises 'up to 10'", async ({ browser }) => {
+  test.skip(!demoCatalog, "exact counts depend on the demo catalogue");
   const { page } = await hostRoom(browser);
   await page.getByRole("button", { name: /Tonight's deck/ }).click();
   const sheet = page.getByRole("dialog", { name: "Tonight's deck" });
@@ -74,6 +77,7 @@ test("nine films: counts agree everywhere and the invite promises 'up to 10'", a
 });
 
 test("too few films: no dead-end save, one-tap preview of the smallest change", async ({ browser }) => {
+  test.skip(!demoCatalog, "exact counts depend on the demo catalogue");
   const { page } = await hostRoom(browser);
   await page.getByRole("button", { name: /Tonight's deck/ }).click();
   const sheet = page.getByRole("dialog", { name: "Tonight's deck" });
