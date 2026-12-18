@@ -8,7 +8,7 @@ import {
   type RoomSnapshot,
   type RoundResult,
 } from "@/lib/types";
-import { cleanLabel } from "@/lib/labels";
+import { cleanLabel, pickSeatName } from "@/lib/labels";
 import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
 import { buildDeck, describeLimit } from "./deck";
 import { rankRound, RANKING_VERSION } from "./ranking";
@@ -141,7 +141,7 @@ async function currentRound(tx: Tx | Sql, room: RoomRow): Promise<RoundRow | nul
 
 export async function createRoom(
   sql: Sql,
-  input: { label?: unknown; settings?: unknown; joinKey?: unknown; testTraffic?: boolean },
+  input: { label?: unknown; settings?: unknown; joinKey?: unknown; testTraffic?: boolean; from?: unknown },
 ): Promise<{ invite: string; roomId: string; credential: string }> {
   const label = cleanLabel(input.label);
   if (label === null) throw new RoomError(400, "bad_label", "Use a short nickname without links.");
@@ -183,6 +183,8 @@ export async function createRoom(
           settings.genres.length +
           settings.avoidGenres.length +
           settings.eras.length,
+        // How the host arrived: a guest who saw "Host your own" after a decision, or a fresh room.
+        from: input.from === "guest" || input.from === "share" ? input.from : null,
       },
     });
     await record(tx, ev, "joined", memberId, now, { memberId, props: { host: true } });
@@ -248,8 +250,8 @@ export async function joinRoom(
           (r.label as string).toLowerCase(),
         ),
       );
-      let finalLabel = label || `Guest ${seat}`;
-      for (let n = 2; taken.has(finalLabel.toLowerCase()); n++) finalLabel = `${label || "Guest"} ${n}`;
+      let finalLabel = label || pickSeatName(taken, Number(seat) - 1);
+      for (let n = 2; taken.has(finalLabel.toLowerCase()); n++) finalLabel = `${label} ${n}`;
       joinedId = randomUUID();
       await tx`
         INSERT INTO app.members (id, room_id, credential_digest, join_key, label, seat, status, joined_at, last_active_at)
@@ -259,6 +261,34 @@ export async function joinRoom(
     await record(tx, room, "joined", joinedId, now, { memberId: joinedId, props: { host: false } });
     await bump(tx, room.id);
     return { roomId: room.id, credential };
+  });
+}
+
+/** Anyone in the room can change their own name until the room ends. */
+export async function renameMember(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  input: { label?: unknown },
+) {
+  const label = cleanLabel(input.label);
+  if (label === null) throw new RoomError(400, "bad_label", "Use a short nickname without links.");
+  if (label === "") throw new RoomError(400, "bad_label", "Type a name first.");
+  await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite);
+    const now = await dbNow(tx);
+    assertOpen(room, now);
+    if (room.phase === "decided") throw new RoomError(409, "wrong_phase", "This room already finished.");
+    const me = await requireMember(tx, room, getCred);
+    const taken = new Set(
+      (await tx`SELECT label FROM app.members WHERE room_id = ${room.id} AND id <> ${me.id}`).map((r) =>
+        (r.label as string).toLowerCase(),
+      ),
+    );
+    let finalLabel = label;
+    for (let n = 2; taken.has(finalLabel.toLowerCase()); n++) finalLabel = `${label} ${n}`;
+    await tx`UPDATE app.members SET label = ${finalLabel}, last_active_at = ${now} WHERE id = ${me.id}`;
+    await bump(tx, room.id);
   });
 }
 
@@ -435,12 +465,27 @@ async function myChoices(tx: Tx | Sql, roundId: string, memberId: string): Promi
 }
 
 /** Locks in a ballot. When the last roster member submits, results are calculated exactly once. */
+/**
+ * How a ballot was cast (counts only: swipes, buttons, keys, undos). Never which film got which vote.
+ * Anything malformed is dropped rather than rejected, because it is only measurement.
+ */
+function ballotStats(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object") return {};
+  const out: Record<string, number> = {};
+  for (const k of ["swipes", "taps", "keys", "undos"]) {
+    const v = (raw as Record<string, unknown>)[k];
+    if (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 500) out[k] = v;
+  }
+  return out;
+}
+
 export async function submitBallot(
   sql: Sql,
   invite: string,
   getCred: CredentialReader,
-  input: { round?: unknown },
+  input: { round?: unknown; stats?: unknown },
 ) {
+  const stats = ballotStats(input.stats);
   await sql.begin(async (tx) => {
     const room = await lockRoom(tx, invite);
     const now = await dbNow(tx);
@@ -468,6 +513,7 @@ export async function submitBallot(
         groupSize: round.roster.length - round.excluded.length,
         deckSize: round.movie_ids.length,
         msSinceRoundStart: now - round.started_at,
+        ...stats,
       },
     });
     await maybeReveal(tx, room, round, now);
@@ -752,6 +798,7 @@ export async function getSnapshot(
     .map((m) => ({
       id: m.id,
       label: m.label,
+      seat: Number(m.seat),
       isHost: m.id === room.host_member_id,
       isMe: m.id === me?.id,
       progress: inVoting ? (ballots.has(m.id) ? "done" : "voting") : "joined",

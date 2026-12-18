@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 750" width="500" height="750">
+<rect width="500" height="750" fill="#14213d"/><polygon points="250,104.34430587105453 463.6596967931837,540 37.93940150178969,540" fill="#fca311"/><circle cx="277.6479115244001" cy="212.13070381432772" r="31.136855731718242" fill="#e5e5e5"/>
+<rect y="470" width="500" height="280" fill="url(#f)"/>
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d" stop-opacity="0"/><stop offset="0.6" stop-color="#14213d"/></linearGradient></defs>
+<text x="40" y="640" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#e5e5e5" letter-spacing="1">MANGO SEASON</text>
+<text x="40" y="700" font-family="Menlo, monospace" font-size="16" fill="#e5e5e5" opacity="0.7" letter-spacing="4">A FLICKSY DEMO FILM · 2020</text>
+</svg>

@@ -14,10 +14,14 @@ test("host and guest in separate browsers reach the same confirmed film", async 
   const guest = await guestCtx.newPage();
 
   await host.goto("/");
-  await expect(host.getByRole("heading", { name: "What are we watching tonight?" })).toBeVisible();
-  await host.getByLabel("Your name (optional)").fill("Rigved");
+  await expect(host.getByRole("heading", { name: /Less scrolling/ })).toBeVisible();
   await host.getByRole("button", { name: "Start a movie night" }).click();
   await expect(host.getByRole("heading", { name: "Who's watching?" })).toBeVisible();
+  // Name is optional and set in the lobby, not before the first tap.
+  await host.getByRole("button", { name: "Add your name" }).click();
+  await host.getByLabel("Your name").fill("Rigved");
+  await host.getByRole("button", { name: "Save" }).click();
+  await expect(host.getByText("Change name")).toBeVisible();
   const invite = await host.getByLabel("Invite link").inputValue();
   expect(invite).toMatch(/\/r\/[A-Za-z0-9_-]+$/);
 
@@ -51,10 +55,11 @@ test("host and guest in separate browsers reach the same confirmed film", async 
   await host.getByRole("button", { name: "Finish voting" }).click();
 
   // Both want card 7, so it must lead for both people.
-  await expect(host.getByText("Tonight's pick")).toBeVisible();
-  const pick = (await host.locator("h1").first().textContent())!;
+  await expect(host.getByText("Tonight's pick", { exact: true })).toBeVisible();
+  const pick = (await host.locator(".reveal-hero .title").textContent())!;
   await expect(host.getByText("Both of you want this.")).toBeVisible();
-  await expect(guest.getByRole("heading", { level: 1 })).toHaveText(pick, { timeout: 10_000 });
+  await expect(host.getByRole("heading", { level: 1 })).toHaveText("Everyone's in.");
+  await expect(guest.locator(".reveal-hero .title")).toHaveText(pick, { timeout: 10_000 });
   await expect(guest.getByText("Waiting for the host to confirm.")).toBeVisible();
   await expect(guest.getByRole("button", { name: "We're watching this" })).toHaveCount(0);
 

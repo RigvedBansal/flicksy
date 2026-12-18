@@ -1,26 +1,41 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { DEFAULT_SETTINGS, type RoomSettings } from "@/lib/types";
-import { postJson } from "@/lib/client";
-import Filters, { summarise } from "./Filters";
+import { useEffect, useState } from "react";
+import { DEFAULT_SETTINGS } from "@/lib/types";
+import { postJson, track } from "@/lib/client";
+import { Icon } from "./ui";
 
-export default function CreateRoom({ servicesAvailable }: { servicesAvailable: boolean }) {
+/** Where this visit came from, for guest-to-host measurement. Read from ?from=, nothing else. */
+function origin(): "guest" | "share" | "direct" {
+  const f = new URLSearchParams(window.location.search).get("from");
+  return f === "guest" || f === "share" ? f : "direct";
+}
+
+/**
+ * One tap creates a room with defaults. Name and filters live in the lobby, where they can be changed
+ * while friends are joining, instead of standing between a visitor and the first tap.
+ */
+export default function CreateRoom({ label = "Start a movie night" }: { label?: string }) {
   const router = useRouter();
-  const [label, setLabel] = useState("");
-  const [settings, setSettings] = useState<RoomSettings>(DEFAULT_SETTINGS);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function create(e: React.FormEvent) {
-    e.preventDefault();
+  useEffect(() => {
+    if (sessionStorage.getItem("fk_hv")) return;
+    sessionStorage.setItem("fk_hv", "1");
+    track("home_view", { props: { from: origin() } });
+  }, []);
+
+  async function create() {
     setBusy(true);
     setError(null);
+    const from = origin();
     const r = await postJson<{ invite: string }>("/api/rooms", {
-      label,
-      settings,
+      label: "",
+      settings: DEFAULT_SETTINGS,
       joinKey: crypto.randomUUID(),
+      from: from === "direct" ? undefined : from,
     });
     if (r.ok) router.push(`/r/${r.data.invite}`);
     else {
@@ -30,34 +45,16 @@ export default function CreateRoom({ servicesAvailable }: { servicesAvailable: b
   }
 
   return (
-    <form className="stack" onSubmit={create}>
-      <div className="field">
-        <label htmlFor="host-name">Your name (optional)</label>
-        <input
-          id="host-name"
-          type="text"
-          value={label}
-          maxLength={20}
-          autoComplete="nickname"
-          placeholder="So friends know it's you"
-          onChange={(e) => setLabel(e.target.value)}
-        />
-      </div>
-      <details className="panel">
-        <summary>
-          <span>Filters</span>
-          <span className="sum">{summarise(settings)}</span>
-        </summary>
-        <Filters value={settings} onChange={setSettings} servicesAvailable={servicesAvailable} />
-      </details>
-      <button className="btn primary" type="submit" disabled={busy}>
-        {busy ? "Starting…" : "Start a movie night"}
+    <div className="stack">
+      <button className="btn primary" type="button" onClick={create} disabled={busy}>
+        {busy ? "Setting up your room…" : label}
+        {!busy && <Icon name="arrow" />}
       </button>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
-    </form>
+    </div>
   );
 }

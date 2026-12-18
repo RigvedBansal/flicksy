@@ -226,3 +226,37 @@ export function hasServiceData(catalog: Catalog, now: number): boolean {
     m.availability.some((a) => a.kind === "subscription" && isAvailabilityFresh(a, now)),
   );
 }
+
+export interface FeaturedFilm {
+  id: string;
+  title: string;
+  year: number | null;
+  poster: string;
+}
+
+/**
+ * A handful of posters for the home page. Hand-picked films only (the ones we reviewed and wrote
+ * blurbs for), alternating Hindi and English, rotating daily so returning visitors see new art.
+ */
+export function featuredFilms(catalog: Catalog, n: number, now: number): FeaturedFilm[] {
+  const withPoster = catalog.movies.filter(
+    (m) => m.poster && !m.id.startsWith("tmdb-") && !m.poster.includes("does-not-exist"),
+  );
+  const day = Math.floor(now / 86_400_000);
+  const byLang = new Map<string, typeof withPoster>();
+  for (const m of withPoster) {
+    const k = m.language ?? "other";
+    byLang.set(k, [...(byLang.get(k) ?? []), m]);
+  }
+  const lists = [...byLang.values()].map((l) => {
+    const start = (day * 7) % Math.max(1, l.length);
+    return [...l.slice(start), ...l.slice(0, start)];
+  });
+  const out: FeaturedFilm[] = [];
+  for (let i = 0; out.length < n && lists.some((l) => i < l.length); i++) {
+    for (const l of lists)
+      if (l[i] && out.length < n)
+        out.push({ id: l[i].id, title: l[i].title, year: l[i].year, poster: l[i].poster! });
+  }
+  return out;
+}

@@ -24,6 +24,7 @@ type Handler = (
 const ACTIONS: Record<string, Handler> = {
   join: (s, i, c, b) => rooms.joinRoom(s, i, c, b),
   leave: (s, i, c) => rooms.leaveRoom(s, i, c),
+  rename: (s, i, c, b) => rooms.renameMember(s, i, c, b),
   settings: (s, i, c, b) => rooms.updateSettings(s, i, c, b.settings),
   start: (s, i, c) => rooms.startRound(s, i, c),
   react: (s, i, c, b) => rooms.react(s, i, c, b as unknown as rooms.ReactInput),

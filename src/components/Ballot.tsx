@@ -1,22 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { LANGUAGES, type Choice, type RoomSnapshot } from "@/lib/types";
-import { postJson } from "@/lib/client";
+import { LANGUAGES, type Choice, type Movie, type RoomSnapshot } from "@/lib/types";
+import { buzz, postJson } from "@/lib/client";
+import { Icon, Poster, Thumb, posterUrl } from "./ui";
 
 type Round = NonNullable<RoomSnapshot["round"]>;
 type Pending = { choice: Choice | null; seq: number; actionId: string; failed: boolean };
+type Via = "swipes" | "taps" | "keys";
+export type BallotStats = { swipes: number; taps: number; keys: number; undos: number };
 
-const LABELS: Record<Choice, string> = {
-  no: "No",
-  fine: "Fine by me",
-  want: "Want this",
-  seen: "Seen it, skip",
-};
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * One card at a time. Every tap is saved immediately and bound to the movie on screen, so fast
- * taps can't land on the wrong film. Unsaved taps survive a reload and can be retried.
+ * One poster card at a time. Swipe right for Want, left for No, or use the buttons or arrow keys.
+ * Every vote is saved immediately and bound to the film on screen, so fast taps can't land on the
+ * wrong film. Unsaved votes survive a reload and can be retried.
  */
 export default function Ballot({
   invite,
@@ -25,7 +27,7 @@ export default function Ballot({
 }: {
   invite: string;
   round: Round;
-  onSubmit: () => Promise<{ ok: boolean; message?: string }>;
+  onSubmit: (stats: BallotStats) => Promise<{ ok: boolean; message?: string }>;
 }) {
   const storeKey = `fk_pending_${invite}_${round.number}`;
   // Per-film acknowledgements from our own taps, newest sequence wins. They override the snapshot.
@@ -47,7 +49,10 @@ export default function Ballot({
   const [cursor, setCursor] = useState<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState<{ movie: Movie; choice: Choice; key: number } | null>(null);
+  const [open, setOpen] = useState(false);
   const lastSeq = useRef(0);
+  const stats = useRef<BallotStats>({ swipes: 0, taps: 0, keys: 0, undos: 0 });
   const movies = round.movies;
 
   useEffect(() => {
@@ -71,13 +76,7 @@ export default function Ballot({
     async (movieId: string, p: Pending) => {
       const r = await postJson<{ movieId: string; choice: Choice | null; seq: number }>(
         `/api/rooms/${invite}/react`,
-        {
-          round: round.number,
-          movieId,
-          choice: p.choice,
-          seq: p.seq,
-          actionId: p.actionId,
-        },
+        { round: round.number, movieId, choice: p.choice, seq: p.seq, actionId: p.actionId },
       );
       if (r.ok) {
         const { choice, seq } = r.data;
@@ -127,17 +126,23 @@ export default function Ballot({
     void send(movieId, p);
   }
 
-  function choose(choice: Choice) {
+  const choose = (choice: Choice, via: Via) => {
     const movie = movies[index];
     if (!movie) return;
+    stats.current[via]++;
     record(movie.id, choice);
+    buzz(choice === "want" ? [6, 40, 10] : 8);
+    if (!prefersReducedMotion()) setLeaving({ movie, choice, key: Date.now() });
+    setOpen(false);
     setCursor(index + 1 >= movies.length ? movies.length : null);
-  }
+  };
 
   function undo() {
     const prev = Math.min(index, movies.length) - 1;
     if (prev < 0) return;
+    stats.current.undos++;
     record(movies[prev].id, null);
+    setLeaving(null);
     setCursor(prev);
   }
 
@@ -151,107 +156,152 @@ export default function Ballot({
 
   async function finish() {
     setSubmitting(true);
-    const r = await onSubmit();
+    const r = await onSubmit({ ...stats.current });
     if (!r.ok) setError(r.message ?? "Couldn't submit. Try again.");
     setSubmitting(false);
   }
 
+  // Leaving card animation clean-up.
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => setLeaving(null), 320);
+    return () => clearTimeout(t);
+  }, [leaving]);
+
+  // Keyboard: ← No, → Want, ↓ Fine, S Seen, Z / Backspace Undo.
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    keyRef.current = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const map: Record<string, Choice> = {
+        ArrowLeft: "no",
+        ArrowRight: "want",
+        ArrowDown: "fine",
+        s: "seen",
+        S: "seen",
+      };
+      if (map[e.key] && index < movies.length) {
+        e.preventDefault();
+        choose(map[e.key], "keys");
+      } else if (e.key === "z" || e.key === "Z" || e.key === "Backspace") {
+        e.preventDefault();
+        undo();
+      }
+    };
+  });
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => keyRef.current(e);
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
+
   const movie = movies[index];
+  const next = movies[index + 1];
+  const afterNext = movies[index + 2];
   const allDone = answered === movies.length && Object.keys(pending).length === 0;
-  const nextPoster = movies[index + 1]?.poster;
+  const total = movies.length;
+  const word = NUM[total] ?? String(total);
 
   return (
     <section className="ballot" aria-label="Your private ballot">
-      {/* Preload only the next poster; a slow image never blocks a vote. */}
-      {nextPoster && <link rel="preload" as="image" href={nextPoster} />}
-      <div className="progress">
-        <span>
-          <strong>
-            {Math.min(index + 1, movies.length)} of {movies.length}
+      {afterNext?.poster && <link rel="preload" as="image" href={posterUrl(afterNext.poster)!} />}
+      <div className="ballot-top">
+        <div className="spread meta">
+          <strong style={{ color: "var(--paper)" }}>
+            {Math.min(index + 1, total)} of {total}
           </strong>
-        </span>
-        <span>Your votes are hidden</span>
-      </div>
-      <div className="bar" aria-hidden="true">
-        <i style={{ width: `${(answered / movies.length) * 100}%` }} />
-      </div>
-      {failedCount > 0 && (
-        <div className="notice" role="alert">
-          <span className="error">
-            {failedCount} vote{failedCount === 1 ? "" : "s"} didn&apos;t save.
-          </span>
-          <button className="btn small" onClick={retryAll}>
-            Retry
-          </button>
+          {failedCount > 0 ? (
+            <button className="btn link error" onClick={retryAll} style={{ minHeight: 28 }}>
+              {failedCount} not saved · Retry
+            </button>
+          ) : (
+            <span className={`save-state ${sendingCount > 0 ? "saving" : ""}`}>
+              {sendingCount > 0 ? "Saving" : answered > 0 ? "Saved · votes hidden" : "Your votes are hidden"}
+            </span>
+          )}
         </div>
-      )}
+        <div className="ticks" aria-hidden="true">
+          {movies.map((m, i) => (
+            <i key={m.id} className={effective[m.id] ? "on" : i === index ? "here" : ""} />
+          ))}
+        </div>
+      </div>
+
       {movie ? (
         <>
-          <article className="film" key={movie.id} aria-label={movie.title}>
-            <Poster title={movie.title} src={movie.poster} year={movie.year} />
-            <div>
-              <h2>{movie.title}</h2>
-              <p className="meta">
-                {[
-                  movie.year,
-                  movie.language
-                    ? (LANGUAGES[movie.language as keyof typeof LANGUAGES] ?? movie.language)
-                    : null,
-                  movie.runtime ? `${movie.runtime} min` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            </div>
-            <div className="tags">
-              {movie.tags.slice(0, 2).map((t) => (
-                <span className="tag" key={t}>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <p className="blurb">{movie.blurb}</p>
-          </article>
+          <div className="deck">
+            {next && <Card movie={next} className="behind" />}
+            <SwipeCard
+              key={movie.id}
+              movie={movie}
+              open={open}
+              onToggle={() => setOpen((o) => !o)}
+              onSwipe={(c) => choose(c, "swipes")}
+            />
+            {leaving && (
+              <Card key={leaving.key} movie={leaving.movie} className={`leaving out-${leaving.choice}`} />
+            )}
+          </div>
           <div className="votes">
             {index === 0 && (
               <p className="explain">
-                No means you won&apos;t watch it. Happy to rewatch? Pick Fine or Want.
+                <b>No</b> is a veto. Seen it but happy to rewatch? Pick Fine or Want.
               </p>
             )}
             <div className="vote3" role="group" aria-label={`Your vote for ${movie.title}`}>
-              <button className="vote no" onClick={() => choose("no")}>
-                {LABELS.no}
+              <button className="vote no" onClick={() => choose("no", "taps")}>
+                <span className="g" aria-hidden="true">
+                  ✕
+                </span>
+                No
               </button>
-              <button className="vote fine" onClick={() => choose("fine")}>
-                {LABELS.fine}
+              <button className="vote fine" onClick={() => choose("fine", "taps")}>
+                <span className="g" aria-hidden="true">
+                  ✓
+                </span>
+                Fine by me
               </button>
-              <button className="vote want" onClick={() => choose("want")}>
-                {LABELS.want}
+              <button className="vote want" onClick={() => choose("want", "taps")}>
+                <span className="g" aria-hidden="true">
+                  ♥
+                </span>
+                Want this
               </button>
             </div>
             <div className="vote-sub">
               <button className="btn link" onClick={undo} disabled={index === 0}>
-                Undo
+                <Icon name="undo" /> Undo
               </button>
-              <button className="btn small ghost" onClick={() => choose("seen")}>
-                {LABELS.seen}
+              <p className="keys" aria-hidden="true">
+                <span>
+                  <kbd>←</kbd>No
+                </span>
+                <span>
+                  <kbd>↓</kbd>Fine
+                </span>
+                <span>
+                  <kbd>→</kbd>Want
+                </span>
+              </p>
+              <button className="btn link" onClick={() => choose("seen", "taps")}>
+                <Icon name="eye" /> Seen it, skip
               </button>
             </div>
           </div>
         </>
       ) : (
-        <div className="votes">
-          <div className="notice">
-            <h2>That&apos;s all {movies.length}.</h2>
-            <p className="meta">Change your mind? Use Undo. Once you finish, your votes are locked.</p>
-          </div>
-          <button className="btn primary" onClick={finish} disabled={!allDone || submitting}>
-            {submitting ? "Sending…" : sendingCount > 0 ? "Saving…" : "Finish voting"}
-          </button>
-          <button className="btn link" onClick={undo}>
-            Undo
-          </button>
-        </div>
+        <DoneDeck
+          movies={movies}
+          choices={effective}
+          word={word}
+          busy={submitting}
+          sending={sendingCount > 0}
+          canFinish={allDone}
+          onFinish={finish}
+          onUndo={undo}
+        />
       )}
       {error && (
         <p className="error" role="alert">
@@ -262,17 +312,195 @@ export default function Ballot({
   );
 }
 
-/** Poster when we have one; an intentional text card when we don't or it fails to load. */
-function Poster({ title, src, year }: { title: string; src: string | null; year: number | null }) {
-  const [failed, setFailed] = useState(false);
-  if (src && !failed) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img className="poster" src={src} alt="" onError={() => setFailed(true)} decoding="async" />;
-  }
+function Facts({ movie }: { movie: Movie }) {
+  const lang = movie.language
+    ? (LANGUAGES[movie.language as keyof typeof LANGUAGES] ?? movie.language)
+    : null;
+  const rt = movie.runtime ? `${Math.floor(movie.runtime / 60)} h ${movie.runtime % 60} min` : null;
   return (
-    <div className="textcard" aria-hidden="true">
-      <span className="label">{year ?? "Film"}</span>
-      <span className="big">{title}</span>
+    <p className="facts">
+      {[movie.year, lang, rt].filter(Boolean).map((x) => (
+        <span key={String(x)}>{x}</span>
+      ))}
+    </p>
+  );
+}
+
+function CardBody({ movie, open, onToggle }: { movie: Movie; open?: boolean; onToggle?: () => void }) {
+  return (
+    <>
+      <div className="art">
+        <Poster src={movie.poster} title={movie.title} year={movie.year} eager />
+      </div>
+      <div className="shade" />
+      <div className="info">
+        <h2>{movie.title}</h2>
+        <Facts movie={movie} />
+        {movie.tags.length > 0 && (
+          <div className="tags">
+            {movie.tags.slice(0, 2).map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        )}
+        {onToggle ? (
+          <button className="blurb" onClick={onToggle} aria-expanded={open} data-noswipe>
+            {movie.blurb}
+          </button>
+        ) : (
+          <p className="blurb">{movie.blurb}</p>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Card({ movie, className }: { movie: Movie; className: string }) {
+  return (
+    <div className={`card ${className}`} aria-hidden="true">
+      <CardBody movie={movie} />
+    </div>
+  );
+}
+
+/**
+ * The top card follows a horizontal drag. Vertical movement is left to the page (touch-action: pan-y),
+ * and a vote needs a clear, deliberate swipe, so a scroll or a wobble never votes by accident.
+ */
+function SwipeCard({
+  movie,
+  open,
+  onToggle,
+  onSwipe,
+}: {
+  movie: Movie;
+  open: boolean;
+  onToggle: () => void;
+  onSwipe: (c: Choice) => void;
+}) {
+  const el = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; t: number; id: number; active: boolean } | null>(null);
+
+  const paint = (dx: number) => {
+    const n = el.current;
+    if (!n) return;
+    n.style.transform = dx ? `translateX(${dx}px) rotate(${dx / 18}deg)` : "";
+    const w = n.offsetWidth || 360;
+    const p = Math.min(1, Math.abs(dx) / (w * 0.28));
+    n.querySelector<HTMLElement>(".stamp.want")!.style.opacity = dx > 0 ? String(p) : "0";
+    n.querySelector<HTMLElement>(".stamp.no")!.style.opacity = dx < 0 ? String(p) : "0";
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest("[data-noswipe]")) return;
+    drag.current = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, active: false };
+    el.current?.classList.remove("settle");
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.active) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+        drag.current = null; // a scroll, not a swipe
+        return;
+      }
+      if (Math.abs(dx) < 10) return;
+      d.active = true;
+      el.current?.setPointerCapture(e.pointerId);
+      el.current?.classList.add("dragging");
+    }
+    paint(dx);
+  };
+  const onUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || !d.active) return;
+    el.current?.classList.remove("dragging");
+    const dx = e.clientX - d.x;
+    const w = el.current?.offsetWidth || 360;
+    const v = Math.abs(dx) / Math.max(1, performance.now() - d.t);
+    const far = Math.abs(dx) > Math.min(120, w * 0.3);
+    const flick = Math.abs(dx) > 60 && v > 0.6;
+    if (e.type !== "pointercancel" && (far || flick)) {
+      paint(0);
+      onSwipe(dx > 0 ? "want" : "no");
+    } else {
+      el.current?.classList.add("settle");
+      paint(0);
+    }
+  };
+
+  return (
+    <div
+      ref={el}
+      className={`card current ${open ? "open" : ""}`}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+      role="article"
+      aria-label={movie.title}
+    >
+      <span className="stamp want" aria-hidden="true">
+        Want
+      </span>
+      <span className="stamp no" aria-hidden="true">
+        No
+      </span>
+      <CardBody movie={movie} open={open} onToggle={onToggle} />
+    </div>
+  );
+}
+
+function DoneDeck({
+  movies,
+  choices,
+  word,
+  busy,
+  sending,
+  canFinish,
+  onFinish,
+  onUndo,
+}: {
+  movies: Movie[];
+  choices: Record<string, Choice | null>;
+  word: string;
+  busy: boolean;
+  sending: boolean;
+  canFinish: boolean;
+  onFinish: () => void;
+  onUndo: () => void;
+}) {
+  const wants = movies.filter((m) => choices[m.id] === "want");
+  const count = (c: Choice) => movies.filter((m) => choices[m.id] === c).length;
+  return (
+    <div className="done-deck">
+      <div className="screen-head">
+        <p className="eyebrow lime">Only you can see this</p>
+        <h2>That&apos;s all {word}.</h2>
+        <p className="meta">
+          {count("want")} want · {count("fine")} fine · {count("no")} no
+          {count("seen") ? ` · ${count("seen")} seen` : ""}
+        </p>
+      </div>
+      {wants.length > 0 && (
+        <div className="thumbs" aria-label="Films you want">
+          {wants.map((m) => (
+            <Thumb key={m.id} src={m.poster} title={m.title} />
+          ))}
+        </div>
+      )}
+      <div className="stack">
+        <button className="btn primary" onClick={onFinish} disabled={!canFinish || busy}>
+          {busy ? "Sending…" : sending ? "Saving…" : "Finish voting"}
+        </button>
+        <p className="hint center">Once you finish, your votes are locked. Nobody sees who voted what.</p>
+        <button className="btn link" onClick={onUndo} style={{ justifySelf: "center" }}>
+          <Icon name="undo" /> Undo last vote
+        </button>
+      </div>
     </div>
   );
 }

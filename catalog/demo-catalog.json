@@ -54,7 +54,7 @@
       "moods": ["laugh"],
       "blurb": "Four roommates invent a fake fifth roommate to dodge a fee, until he gets elected.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d03.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -99,7 +99,7 @@
       "moods": ["scare", "thrill"],
       "blurb": "Night-shift coders notice the building has one more floor than the lift shows.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d05.svg",
       "availability": [
         {
           "service": "prime",
@@ -119,7 +119,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "A lunchbox mix-up turns a grumpy accountant into the city's most wanted cook.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d06.svg",
       "availability": [
         {
           "service": "zee5",
@@ -159,7 +159,7 @@
       "moods": ["feelgood"],
       "blurb": "A street-smart kid hustles chess games outside a railway station toward a national final.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d08.svg",
       "availability": [
         {
           "service": "sonyliv",
@@ -179,7 +179,7 @@
       "moods": ["thrill"],
       "blurb": "A cab driver realises his passenger is counting down to something.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d09.svg",
       "availability": [
         {
           "service": "prime",
@@ -204,7 +204,7 @@
       "moods": ["scare"],
       "blurb": "An inheritance comes with a mansion that rearranges itself every night.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d10.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -244,7 +244,7 @@
       "moods": ["think"],
       "blurb": "A clerk tasked with measuring rainfall decides his village deserves better numbers.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d12.svg",
       "availability": [
         {
           "service": "zee5",
@@ -264,7 +264,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "A college canteen becomes the battleground for a very slow romance.",
       "franchise": "chai",
-      "poster": null,
+      "poster": "/posters/d13.svg",
       "availability": [
         {
           "service": "prime",
@@ -284,7 +284,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "The canteen couple try to plan a wedding without either family noticing.",
       "franchise": "chai",
-      "poster": null,
+      "poster": "/posters/d14.svg",
       "availability": [
         {
           "service": "prime",
@@ -304,7 +304,7 @@
       "moods": ["laugh"],
       "blurb": "Years later the canteen is closing, and everyone wants one last order.",
       "franchise": "chai",
-      "poster": null,
+      "poster": "/posters/d15.svg",
       "availability": [
         {
           "service": "prime",
@@ -324,7 +324,7 @@
       "moods": ["thrill", "think"],
       "blurb": "A radio hobbyist picks up a broadcast from her own apartment, dated next week.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d16.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -344,7 +344,7 @@
       "moods": ["feelgood", "thrill"],
       "blurb": "A village team of misfits gets one shot at the state tournament.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d17.svg",
       "availability": [
         {
           "service": "sonyliv",
@@ -364,7 +364,7 @@
       "moods": ["feelgood"],
       "blurb": "A retired keeper teaches his granddaughter to cook from a logbook of storms.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d18.svg",
       "availability": [
         {
           "service": "netflix",
@@ -384,7 +384,7 @@
       "moods": ["laugh", "scare"],
       "blurb": "Three unemployed friends start a ghost removal startup with zero ghosts.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d19.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -409,7 +409,7 @@
       "moods": ["thrill", "think"],
       "blurb": "A detective on leave must solve a theft before the overnight train reaches the hills.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d20.svg",
       "availability": [
         {
           "service": "prime",
@@ -429,7 +429,7 @@
       "moods": ["feelgood"],
       "blurb": "A summer at the grandparents' orchard reunites two rival cousins and an old crush.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d21.svg",
       "availability": [
         {
           "service": "netflix",
@@ -449,7 +449,7 @@
       "moods": ["laugh", "thrill"],
       "blurb": "A security guard has to stop a robbery during the loudest night of the year.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d22.svg",
       "availability": [
         {
           "service": "prime",
@@ -469,7 +469,7 @@
       "moods": ["think"],
       "blurb": "Every clock in town stops the night a famous clockmaker vanishes.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d23.svg",
       "availability": [
         {
           "service": "sonyliv",
@@ -489,7 +489,7 @@
       "moods": ["laugh", "think"],
       "blurb": "Residents of a crumbling building declare their rooftop an independent nation.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d24.svg",
       "availability": [
         {
           "service": "zee5",
@@ -514,7 +514,7 @@
       "moods": ["thrill", "think"],
       "blurb": "A submarine crew answers a distress call from a vessel lost fifty years ago.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d25.svg",
       "availability": [
         {
           "service": "netflix",
@@ -534,7 +534,7 @@
       "moods": ["feelgood", "think"],
       "blurb": "A tired government school teacher bets his pension that his class can top the district.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d26.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -554,7 +554,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "Two people double-booked into one hotel room refuse to give it up.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d27.svg",
       "availability": [
         {
           "service": "prime",
@@ -574,7 +574,7 @@
       "moods": ["thrill"],
       "blurb": "A small-town inspector chases a forger who leaves paintings at every crime scene.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d28.svg",
       "availability": [
         {
           "service": "sonyliv",
@@ -594,7 +594,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "A college band with no name and one song tours every wedding on the highway.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d29.svg",
       "availability": [
         {
           "service": "netflix",
@@ -614,7 +614,7 @@
       "moods": ["laugh", "feelgood"],
       "blurb": "A grandmother plans the perfect heist to recover her stolen pickle recipe.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d30.svg",
       "availability": [
         {
           "service": "zee5",
@@ -634,7 +634,7 @@
       "moods": ["think"],
       "blurb": "An architect and a street photographer document a city flooding in slow motion.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d31.svg",
       "availability": [
         {
           "service": "prime",
@@ -654,7 +654,7 @@
       "moods": ["think", "feelgood"],
       "blurb": "A made-up documentary about forest rangers who run a radio station for elephants.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d32.svg",
       "availability": [
         {
           "service": "netflix",
@@ -674,7 +674,7 @@
       "moods": ["thrill", "think"],
       "blurb": "Every resident of one corridor has an alibi, and every alibi is the same.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d33.svg",
       "availability": [
         {
           "service": "jiohotstar",
@@ -694,7 +694,7 @@
       "moods": ["scare"],
       "blurb": "A podcast recorded in an abandoned radio tower keeps uploading new episodes.",
       "franchise": null,
-      "poster": null,
+      "poster": "/posters/d34.svg",
       "availability": [
         {
           "service": "prime",

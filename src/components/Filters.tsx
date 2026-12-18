@@ -5,6 +5,7 @@ import {
   ERAS,
   GENRE_LABELS,
   LANGUAGES,
+  MOOD_GLYPHS,
   MOODS,
   RUNTIME_OPTIONS,
   SERVICES,
@@ -18,8 +19,11 @@ import {
 } from "@/lib/types";
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-
 const genreName = (g: Genre) => GENRE_LABELS[g] ?? g;
+const runtimeName = (m: number) => (m === 150 ? "Under 2½ h" : m === 120 ? "Under 2 h" : "Under 1 h 40");
+
+/** Genres most often ruled out, shown first in "Not tonight". */
+const AVOID_FIRST: Genre[] = ["horror", "romance", "musical", "animation", "sports", "family"];
 
 export function summarise(raw: RoomSettings): string {
   const s = normalizeSettings(raw);
@@ -27,19 +31,18 @@ export function summarise(raw: RoomSettings): string {
     s.languages.length
       ? s.languages.map((l) => LANGUAGES[l as keyof typeof LANGUAGES] ?? l).join(" or ")
       : "Any language",
-    s.maxRuntime ? `Up to ${s.maxRuntime} min` : "Any length",
+    s.maxRuntime ? runtimeName(s.maxRuntime) : "Any length",
   ];
-  if (s.mood) parts.push(MOODS[s.mood]);
-  if (s.genres.length) parts.push(s.genres.map(genreName).join(" or "));
   if (s.avoidGenres.length) parts.push(`No ${s.avoidGenres.map(genreName).join(", ").toLowerCase()}`);
+  if (s.genres.length) parts.push(`Only ${s.genres.map(genreName).join(" or ").toLowerCase()}`);
   if (s.eras.length) parts.push(s.eras.map((e) => ERAS[e].label).join(" or "));
   if (s.services.length) parts.push(s.services.map((x) => SERVICES[x]).join(" or "));
+  parts.push(s.mood ? MOODS[s.mood] : "Surprise us");
   return parts.join(" · ");
 }
 
-/** Optional filters. Language, runtime and services are hard limits; mood is a soft preference. */
 /** Live count of films the draft filters allow (debounced). */
-function useDeckCount(s: RoomSettings) {
+export function useDeckCount(s: RoomSettings) {
   const [limit, setLimit] = useState<DeckLimit | null>(null);
   const key = JSON.stringify(s);
   useEffect(() => {
@@ -51,7 +54,7 @@ function useDeckCount(s: RoomSettings) {
       } catch {
         /* the count is a convenience; the server checks again on start */
       }
-    }, 200);
+    }, 180);
     return () => {
       clearTimeout(t);
       ctrl.abort();
@@ -60,6 +63,26 @@ function useDeckCount(s: RoomSettings) {
   return limit;
 }
 
+export function MatchCount({ limit }: { limit: DeckLimit | null }) {
+  if (!limit) return <p className="match-count">&nbsp;</p>;
+  const low = limit.eligibleCount < 5;
+  return (
+    <p className={`match-count ${low ? "low" : ""}`} aria-live="polite">
+      {low ? (
+        limit.message
+      ) : (
+        <>
+          <strong>{limit.eligibleCount.toLocaleString("en-IN")}</strong> films fit. We&apos;ll deal ten.
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
+ * Tonight's deck. Must-haves are hard limits that remove films; the mood is only a nudge.
+ * Every control is a plain on/off button with its state in its name: no tap-twice tricks.
+ */
 export default function Filters({
   value: raw,
   onChange,
@@ -73,15 +96,53 @@ export default function Filters({
 }) {
   const value = normalizeSettings(raw);
   const set = (patch: Partial<RoomSettings>) => onChange({ ...value, ...patch });
-  const limit = useDeckCount(value);
-  const genres = Object.keys(GENRE_LABELS) as Genre[];
+  const allGenres = Object.keys(GENRE_LABELS) as Genre[];
+  const avoidOrder = [...AVOID_FIRST, ...allGenres.filter((g) => !AVOID_FIRST.includes(g))];
+  const moreCount = value.genres.length + value.eras.length + value.services.length;
+
   return (
-    <div className="filters">
-      <p className={`count ${limit && limit.eligibleCount < 5 ? "error" : ""}`} aria-live="polite">
-        {limit ? (limit.eligibleCount >= 5 ? `${limit.eligibleCount} films match` : limit.message) : "\u00a0"}
-      </p>
-      <fieldset disabled={disabled}>
-        <legend>Original language</legend>
+    <div className="sheet-body">
+      <fieldset className="filter-group" disabled={disabled}>
+        <legend>
+          Tonight&apos;s mood <span className="rule soft">Nudge</span>
+        </legend>
+        <p className="hint">We lean the deck this way, but still mix it up.</p>
+        <div className="moods">
+          <button
+            type="button"
+            className="mood"
+            aria-pressed={value.mood === null}
+            onClick={() => set({ mood: null })}
+          >
+            <span className="glyph" aria-hidden="true">
+              🎲
+            </span>
+            Surprise us
+          </button>
+          {(Object.entries(MOODS) as [Mood, string][]).map(([k, name]) => (
+            <button
+              type="button"
+              key={k}
+              className="mood"
+              aria-pressed={value.mood === k}
+              onClick={() => set({ mood: value.mood === k ? null : k })}
+            >
+              <span className="glyph" aria-hidden="true">
+                {MOOD_GLYPHS[k]}
+              </span>
+              {name}
+            </button>
+          ))}
+        </div>
+        {value.mood === "scare" && value.avoidGenres.includes("horror") && (
+          <p className="hint">Heads up: horror is ruled out, so “Scare me” will lean on thrillers.</p>
+        )}
+      </fieldset>
+
+      <fieldset className="filter-group" disabled={disabled}>
+        <legend>
+          Language <span className="rule must">Must</span>
+        </legend>
         <div className="chips">
           {Object.entries(LANGUAGES).map(([code, name]) => (
             <button
@@ -95,11 +156,13 @@ export default function Filters({
             </button>
           ))}
         </div>
-        <p className="hint">Pick none for any. Dubbed versions don&apos;t count.</p>
+        <p className="hint">Original language. Leave both off for a mix.</p>
       </fieldset>
 
-      <fieldset disabled={disabled}>
-        <legend>Longest we&apos;ll watch</legend>
+      <fieldset className="filter-group" disabled={disabled}>
+        <legend>
+          How long? <span className="rule must">Must</span>
+        </legend>
         <div className="chips">
           <button
             type="button"
@@ -117,121 +180,111 @@ export default function Filters({
               aria-pressed={value.maxRuntime === m}
               onClick={() => set({ maxRuntime: m })}
             >
-              {m === 150 ? "2½ h" : m === 120 ? "2 h" : `${m} min`}
+              {runtimeName(m)}
             </button>
           ))}
         </div>
       </fieldset>
 
-      <fieldset disabled={disabled}>
-        <legend>Mood (a nudge, not a rule)</legend>
+      <fieldset className="filter-group" disabled={disabled}>
+        <legend>
+          Not tonight <span className="rule must">Must</span>
+        </legend>
+        <p className="hint">Any film with these genres is left out.</p>
         <div className="chips">
-          {(Object.entries(MOODS) as [Mood, string][]).map(([k, name]) => (
-            <button
-              type="button"
-              key={k}
-              className="chip"
-              aria-pressed={value.mood === k}
-              onClick={() => set({ mood: value.mood === k ? null : k })}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset disabled={disabled}>
-        <legend>Genres</legend>
-        <p className="hint" style={{ marginTop: 0, marginBottom: 10 }}>
-          Tap once for <strong>only these</strong>, twice to <strong>rule out</strong>, again to clear.
-        </p>
-        <div className="chips">
-          {genres.map((g) => {
-            const state = value.genres.includes(g) ? "in" : value.avoidGenres.includes(g) ? "out" : "any";
-            const next = () => {
-              const genresNext = value.genres.filter((x) => x !== g);
-              const avoidNext = value.avoidGenres.filter((x) => x !== g);
-              if (state === "any") genresNext.push(g);
-              if (state === "in") avoidNext.push(g);
-              set({ genres: genresNext, avoidGenres: avoidNext });
-            };
+          {avoidOrder.map((g) => {
+            const on = value.avoidGenres.includes(g);
             return (
               <button
                 type="button"
                 key={g}
-                className={`chip ${state === "out" ? "ruled-out" : ""}`}
-                aria-pressed={state === "in"}
-                aria-label={
-                  state === "in"
-                    ? `${genreName(g)}: included. Tap to rule out.`
-                    : state === "out"
-                      ? `${genreName(g)}: ruled out. Tap to clear.`
-                      : `${genreName(g)}. Tap to include.`
+                className="chip avoid"
+                aria-pressed={on}
+                aria-label={`No ${genreName(g).toLowerCase()}`}
+                onClick={() =>
+                  set({
+                    avoidGenres: toggle(value.avoidGenres, g),
+                    genres: value.genres.filter((x) => x !== g),
+                  })
                 }
-                onClick={next}
               >
+                {on && <span aria-hidden="true">✕</span>}
                 {genreName(g)}
               </button>
             );
           })}
         </div>
-        <p className="hint">
-          Included genres are alternatives: a film needs one of them. A ruled-out genre removes every film
-          that has it, even partly.
-        </p>
       </fieldset>
 
-      <fieldset disabled={disabled}>
-        <legend>Released</legend>
-        <div className="chips">
-          {(Object.keys(ERAS) as Era[]).map((e) => (
-            <button
-              type="button"
-              key={e}
-              className="chip"
-              aria-pressed={value.eras.includes(e)}
-              onClick={() => set({ eras: toggle(value.eras, e) })}
-            >
-              {ERAS[e].label}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset disabled={disabled}>
-        <legend>Services on the big screen</legend>
-        {servicesAvailable ? (
-          <>
+      <details className="more" open={moreCount > 0}>
+        <summary>More options{moreCount > 0 ? ` (${moreCount} on)` : ""}</summary>
+        <div>
+          <fieldset className="filter-group" disabled={disabled}>
+            <legend>
+              Only these genres <span className="rule must">Must</span>
+            </legend>
+            <p className="hint">A film needs at least one of them.</p>
             <div className="chips">
-              <button
-                type="button"
-                className="chip"
-                aria-pressed={value.services.length === 0}
-                onClick={() => set({ services: [] })}
-              >
-                Any service
-              </button>
-              {(Object.entries(SERVICES) as [Service, string][]).map(([k, name]) => (
+              {allGenres
+                .filter((g) => !value.avoidGenres.includes(g))
+                .map((g) => (
+                  <button
+                    type="button"
+                    key={g}
+                    className="chip"
+                    aria-pressed={value.genres.includes(g)}
+                    onClick={() => set({ genres: toggle(value.genres, g) })}
+                  >
+                    {genreName(g)}
+                  </button>
+                ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="filter-group" disabled={disabled}>
+            <legend>
+              Released <span className="rule must">Must</span>
+            </legend>
+            <div className="chips">
+              {(Object.keys(ERAS) as Era[]).map((e) => (
                 <button
                   type="button"
-                  key={k}
+                  key={e}
                   className="chip"
-                  aria-pressed={value.services.includes(k)}
-                  onClick={() => set({ services: toggle(value.services, k) })}
+                  aria-pressed={value.eras.includes(e)}
+                  onClick={() => set({ eras: toggle(value.eras, e) })}
                 >
-                  {name}
+                  {ERAS[e].label}
                 </button>
               ))}
             </div>
-            <p className="hint">
-              Only films we checked on a subscription in the last week. Rentals don&apos;t count. We never ask
-              for logins.
-            </p>
-          </>
-        ) : (
-          <p className="hint">We don&apos;t have up-to-date streaming info yet, so every film is included.</p>
-        )}
-      </fieldset>
+          </fieldset>
+
+          {servicesAvailable && (
+            <fieldset className="filter-group" disabled={disabled}>
+              <legend>
+                On the big screen <span className="rule must">Must</span>
+              </legend>
+              <div className="chips">
+                {(Object.entries(SERVICES) as [Service, string][]).map(([k, name]) => (
+                  <button
+                    type="button"
+                    key={k}
+                    className="chip"
+                    aria-pressed={value.services.includes(k)}
+                    onClick={() => set({ services: toggle(value.services, k) })}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <p className="hint">
+                Only films we checked on a subscription this week. We never ask for logins.
+              </p>
+            </fieldset>
+          )}
+        </div>
+      </details>
     </div>
   );
 }
