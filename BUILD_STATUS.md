@@ -4,7 +4,23 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Production has 1,500 real films (PR #5 merged 18 Dec 2026 15:35 UTC; verified: 1,500 served, Playwright 5 passed, 2 skipped). Next: Rigved runs the five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)) and brings the notes back. Then Milestone 4 (measurement, cleanup, rate limits).
+Discovery sprint (branch `feat/discovery`, 19 Dec 2026) is in review on a preview: policy B decks, the Seen rescue round, one count rule, the fixed deck control and Return to room. Report: [docs/discovery/REPORT.md](docs/discovery/REPORT.md). Next: (1) Rigved does the blinded review (`npm run decks:blind`) and decides whether to deepen the English catalogue; (2) the five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)) on the preview or after merge; (3) `CRON_SECRET` on Vercel (needs Rigved's OK).
+
+## Discovery sprint (19 Dec 2026, `feat/discovery`)
+
+| What | Where | Evidence |
+|---|---|---|
+| Root cause: the catalogue is all top-voted films; A already samples uniformly | `docs/discovery/REPORT.md` | Counts from `catalog/real/signals.json` |
+| Offline exposure and quality signals | `scripts/catalog-signals.ts`, `src/server/signals.ts` | 1,500/1,500 films have signals |
+| Deck policies A / B / C behind `FLICKSY_DECK` (default b), recorded per round | `src/server/deck.ts`, migration `0003` | `npm run decks:compare` → `docs/discovery/compare.md` |
+| C: offline semantic index and fallback | `scripts/semantic-build.ts`, `src/server/semantic.ts` | Fixture tests only. **Untested with the real model** (needs a ~120 MB download) |
+| Seen classification, rescue round of five, private near-miss seeds | `src/server/ranking.ts`, `rooms.ts`, `RoomClient.tsx` (Recovery) | Regression fixture 2/1/1/1/1 passes |
+| One count rule, smallest-change preview, no dead-end saves, "up to 10" copy, inclusive runtime labels | `describeLimit`, `Filters.tsx`, `RoomClient.tsx` | Unit + browser tests |
+| Deck control icon bug (SVG had no size outside `.btn`) | `app/globals.css` `.icon` | Geometry test at 1363, 1440, 768, 390, 320 px |
+| Lobby next action, "Start with N", Return to room | `RoomClient.tsx`, `app/page.tsx`, `app/return` | Browser tests |
+| Blinded human review pack | `scripts/blind-decks.ts` → `reports/` | Generated; not yet reviewed |
+
+Checks run 19 Dec 2026 on Rigved's Mac: format, lint, types clean; `npm test` 83 passed (25 new); `npm run test:e2e` 19 passed (12 new: deck control at five widths, nine-film counts, too-few suggestion, lobby action, Return to room, all-Seen rescue for host and guest, all-No recovery, five-person decision); production build OK. All browser tests are simulated (headless Chromium), not physical phones.
 
 ## Deployment (18 Dec 2026)
 

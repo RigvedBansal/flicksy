@@ -125,3 +125,23 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 - Rate limits are per hashed address in Postgres: 40 rooms, 150 joins and 3,000 writes per 10 minutes. They are generous because a whole hostel can share one address. Reads aren't limited, so polling stays cheap.
 **Why** CLAUDE.md Milestone 4. Keeping it in our own database avoids a third-party tracker (PostHog deferred, D-006).
 **Needs Rigved** A `CRON_SECRET` on Vercel (any random string) so only Vercel can trigger the cleanup. Without it, the endpoint refuses to run.
+
+### D-017 · Redesign "Late show"
+
+**Date** 18 Dec 2026 · **By** Rigved asked for a full product and design overhaul; Claude chose the direction
+**Decision** Poster-led home with one-tap start, names and filters moved to the lobby, swipe ballot with the same three buttons, cinematic reveal. Shipped as PR #8. Audit and rejected directions in [docs/redesign/AUDIT.md](docs/redesign/AUDIT.md).
+
+### D-018 · Discovery deck (policy B), Seen rescue, one count rule
+
+**Date** 19 Dec 2026 · **By** Claude, from Rigved's sprint brief (Flicksy-Next.md) after he found decks full of films the group had seen
+**Finding** The deck selector wasn't the cause. It samples uniformly from the eligible pool, and the pool *is* the 500 Hindi and 1,000 English most-voted films on TMDB (D-015). Even 102 of the 103 hand-picked films are in that top set. Policy A already deals hits at their share of the pool (~10%). Every card is "well-known" by construction.
+**Decision**
+- Offline signals (`npm run catalog:signals`, `catalog/real/signals.json`): TMDB vote count, average and popularity, never sent to browsers. Exposure is a percentile of 0.75 × votes + 0.25 × popularity within language and broad era, over the whole catalogue before room filters (eras under 40 films fall back to the language). Quality is a shrunk rating with prior weight m = the cohort's median vote count. m = ¼ median gave nearly identical decks, so the simpler standard stays.
+- Policy B (`src/server/deck.ts`): same hard filters and franchise cap. Relevance = mood + quality as a floor (stops counting above the 75th percentile, because top-rated ≈ most-seen) − 0.5 × exposure + seeded jitter. At most two films from the top exposure decile, about two well-supported less familiar films, none of the hits in the first three cards. Backfill reasons are traced in development (`FLICKSY_DECK_TRACE=1`).
+- One server setting, `FLICKSY_DECK=a|b|c`, default `b`. Each round records its policy (`rounds.deck_policy`, migration 0003). **Rollback: set `FLICKSY_DECK=a` on Vercel and redeploy.**
+- Policy C (offline semantic, `npm run semantic:build`) is built but **untested**: running the model needs a one-time ~120 MB download, which needs Rigved's OK. TMDB synopses may not be embedded (D-014), so for 1,397 of 1,500 films the descriptor is only our genre/mood/tag fields. C therefore can't add much on this catalogue. Without an index, C runs as B and says so.
+- Seen rescue: every reveal classifies each dealt film once (Seen only / No only / both / all Fine / eligible with a Want), stored as aggregate counts only. If at least half the deck had a Seen skip, recovery offers **Same mood, less obvious picks**: five films, no hits, discovery-weighted. Films that someone wanted, nobody vetoed and someone had seen become private, room-only near-miss seeds for the next round, capped, never sent to any browser. A declined result is never a seed.
+- One count rule (`describeLimit`): eligible, playable (0 below five, exact for 5–9, ten above) and ready, used by the editor, lobby, start and retry. Drafts that can't make a deck can't be saved. The smallest single change is offered as a one-tap preview ("Try Up to 2 h · 8 choices"). Public text says "up to 10". Runtime labels say "Up to 1 h 40" because the limit is inclusive.
+- Return to room: the home page checks the browser's existing room cookies and links to `/return`, which redirects. No new identifier and no token on the page.
+**Why not more** B alone moves familiarity only a few points on narrow filters, because there is nothing unfamiliar to deal. The real lever is the catalogue: about 1,700 well-rated English films (≥ 50 votes, ≥ 6.5) sit just outside it, against only 52 Hindi ones. That reverses part of D-015, so it is Rigved's call (see docs/discovery/REPORT.md).
+**Revisit** After the five-phone test and the blinded review (`npm run decks:blind`).
