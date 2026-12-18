@@ -9,7 +9,17 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [["list"]],
-  use: { baseURL: process.env.E2E_BASE_URL || `http://127.0.0.1:${PORT}`, trace: "retain-on-failure" },
+  use: {
+    baseURL: process.env.E2E_BASE_URL || `http://127.0.0.1:${PORT}`,
+    trace: "retain-on-failure",
+    // Lets tests reach protected Vercel preview deployments.
+    extraHTTPHeaders: process.env.VERCEL_AUTOMATION_BYPASS
+      ? {
+          "x-vercel-protection-bypass": process.env.VERCEL_AUTOMATION_BYPASS,
+          "x-vercel-set-bypass-cookie": "true",
+        }
+      : undefined,
+  },
   projects: [{ name: "phone", use: { ...devices["Pixel 7"] } }],
   webServer: process.env.E2E_BASE_URL
     ? undefined

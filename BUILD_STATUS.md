@@ -4,11 +4,25 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Milestone 2 (usable in a hostel): real visual design, filters panel, QR and share sheet, inactive-guest handling, host-away fresh room, playback follow-up. In parallel, when Rigved approves: create the private GitHub repo, Supabase `flicksy-staging` and `flicksy-prod` (Mumbai), the Vercel project and CI, then the first preview deploy.
+1. Rigved reviews and merges pull request #1 (https://github.com/RigvedBansal/flicksy/pull/1). That is the first production release. Then Claude runs the browser tests against production.
+2. Milestone 2 (usable in a hostel) on a new branch: visual design, filters panel, QR and share sheet, inactive-guest handling, host-away fresh room, playback follow-up.
+
+## Deployment (18 Dec 2026)
+
+| Piece | State |
+|---|---|
+| GitHub | Private repo `RigvedBansal/flicksy`. `main` = Milestone 1 bootstrap. PR #1 open with deployment setup |
+| Supabase | `flicksy-staging` and `flicksy-prod` in Mumbai, migrated, Data API can't see the `app` schema (verified) |
+| Vercel | Project `flicksy`, connected to GitHub, Mumbai region, env vars per environment. Preview of PR #1 is READY, served from `bom1` |
+| Preview verification | Playwright against the preview: 6/6 passed. Test rooms landed in staging; prod has 0 rooms. ~65 ms per database-backed request from Pilani |
+| Production | Nothing deployed yet. Waiting for PR #1 merge |
+| CI | GitHub Actions (checks + gitleaks) runs on every PR |
+
+Deployment issue found and fixed: Vercel blocked the first build because commits were authored as the Mac's hostname. This repo now commits as Rigved's GitHub noreply address.
 
 ## Milestone 1 | A complete decision on two devices: DONE (local)
 
-Works on Rigved's Mac against local Postgres. Not deployed anywhere.
+Works on Rigved's Mac against local Postgres. Also verified on a Vercel preview (see above).
 
 | What | Where |
 |---|---|
@@ -39,11 +53,11 @@ Works on Rigved's Mac against local Postgres. Not deployed anywhere.
 - No filters UI, QR, share sheet, inactive-guest exclusion, host-away fresh room or playback question yet (Milestone 2). The service has no exclusion endpoint yet.
 - Demo catalogue only (fictional, labelled DEMO). No importer yet (Milestone 3).
 - No measurement events, cleanup job or rate limiting yet (Milestone 4). The `events` table exists but nothing writes to it.
-- Phones can't reach `localhost`. Same-Wi-Fi testing needs `FLICKSY_PUBLIC_ORIGIN` and binding to the LAN address, not yet scripted. Not deployed.
+- Phones can't reach `localhost`, and previews need a Vercel login, so the five-phone test happens on production after PR #1 merges.
 
 ## Open questions for Rigved
 
 1. PostHog: Claude recommends deferring it (DECISIONS.md D-006). Agree or override?
 2. Optional anonymous browser ID for measurement: opt-in (Claude's default) or opt-out with notice?
 3. GitHub Student Developer Pack: claim it so `main` can be protected on the private repo?
-4. Go-ahead to create the private GitHub repo `flicksy`, the two free Supabase projects in Mumbai and the Vercel project.
+4. Merge PR #1 to make the first production release?
