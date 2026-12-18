@@ -102,3 +102,11 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 
 **Date** 18 Dec 2026 · **By** Claude, at Rigved's request for real films
 **Decision** `catalog/real/selection.csv` holds 103 hand-picked Hindi and English films with blurbs written by Claude. `npm run catalog:import -- catalog/real/selection.csv --tmdb` adds only TMDB id, runtime and poster path and writes `catalog/real/catalog.json`, which the app uses unless `FLICKSY_CATALOG=demo` (all tests). TMDB terms checked 18 Dec 2026 (last updated 20 Oct 2023): at most six months of caching (we refresh at 150 days), attribution with the terms' wording, no use with AI systems. So the importer writes TMDB data straight to disk and prints only counts. Posters load from image.tmdb.org. Streaming availability stays unknown.
+
+### D-015 · About 1,500 well-known films, added by script
+
+**Date** 18 Dec 2026 · **By** Rigved asked for at least 10,000 films. Claude recommended ~1,500 well-known ones, and Rigved chose that
+**Decision** `npm run catalog:discover -- --hi 500 --en 1000` takes the most-rated released feature films per original language on TMDB and fetches runtime, genres, collection and synopsis. The 103 hand-picked films keep their own descriptions and always win. Discovered films get tags and moods derived from their genres, and TMDB's official synopsis shortened to 160 characters on sentence boundaries, credited to TMDB. TV films, films without a runtime between 60 and 300 minutes, and films without a synopsis are dropped. Franchises use TMDB collections, so the two-per-franchise cap still works.
+**Why** A 10-card deck drawn from 10,000 films is mostly titles nobody in the group knows, which means more "Seen it" and "No" and slower decisions. 103 films ran dry under common filters (Hindi, up to 2 hours, no horror left 3). ~1,500 well-known films fix the filters without filling decks with obscure titles.
+**Changes CLAUDE.md's rule** CLAUDE.md asked for original descriptions. For scripted films that is impossible at this scale, so they use TMDB's synopsis with attribution. Synopses can contain mild spoilers. Hand-picked films keep original blurbs.
+**Revisit** After pilot data: whether vote-count order matches what Indian groups recognise. Consider weighting decks toward hand-picked films.

@@ -172,7 +172,7 @@ async function main() {
     writeFileSync(factsFile, JSON.stringify(facts, null, 2) + "\n");
   }
 
-  const movies = rows.map(({ row }) => {
+  const movies: Record<string, unknown>[] = rows.map(({ row }) => {
     const f = facts[row.id];
     const fresh = f && !stale({ ...f, match: "matched" }) && f.match === "matched";
     return {
@@ -182,6 +182,54 @@ async function main() {
       availability: [],
     };
   });
+  // Scripted discovery (D-015): add well-known films not already hand-picked. Hand-picked rows win.
+  const discoveredFile = path.join(outDir, "discovered.json");
+  let discoveredAdded = 0;
+  let discoveredStale = false;
+  if (existsSync(discoveredFile)) {
+    const disc = JSON.parse(readFileSync(discoveredFile, "utf8")) as {
+      fetchedAt: string;
+      films: {
+        tmdbId: number;
+        title: string;
+        year: number | null;
+        language: string;
+        runtime: number;
+        genres: string[];
+        tags: string[];
+        moods: string[];
+        blurb: string;
+        franchise: string | null;
+        posterPath: string | null;
+      }[];
+    };
+    discoveredStale = Date.now() - Date.parse(disc.fetchedAt) > maxAge;
+    if (!discoveredStale) {
+      const curatedTmdb = new Set(Object.values(facts).map((f) => f.tmdbId));
+      // Curated rows name franchises in their own words; reuse them for the same TMDB collection is not
+      // possible without TMDB data, so discovered films keep their collection id as the franchise key.
+      for (const f of disc.films) {
+        if (curatedTmdb.has(f.tmdbId)) continue;
+        curatedTmdb.add(f.tmdbId); // TMDB paging can return a film twice
+
+        movies.push({
+          id: `tmdb-${f.tmdbId}`,
+          title: f.title,
+          year: f.year,
+          language: f.language,
+          runtime: f.runtime,
+          genres: f.genres,
+          moods: f.moods,
+          tags: f.tags,
+          blurb: f.blurb,
+          franchise: f.franchise,
+          poster: f.posterPath ? `${TMDB_POSTER_BASE}${f.posterPath}` : null,
+          availability: [],
+        });
+        discoveredAdded++;
+      }
+    }
+  }
   const { movies: valid, issues } = validateMovies(movies);
 
   const today = new Date().toISOString().slice(0, 10);
@@ -218,6 +266,7 @@ async function main() {
     `| | Count |`,
     `|---|---|`,
     `| Curated rows | ${rows.length} |`,
+    `| Added from scripted discovery | ${discoveredAdded}${discoveredStale ? " (discovered.json is older than 150 days: rerun catalog:discover)" : ""} |`,
     `| Valid films written to catalog.json | ${valid.length} |`,
     `| By original language | ${Object.entries(byLang)
       .map(([k, v]) => `${k}: ${v}`)
@@ -242,7 +291,7 @@ async function main() {
   writeFileSync(reportFile, lines.join("\n"));
   // Print counts only (no TMDB content).
   console.log(
-    `${valid.length}/${rows.length} valid · matched ${rows.length - unmatched.length} · needs review ${unmatched.length + issues.length} · report: ${path.relative(process.cwd(), reportFile)}`,
+    `${valid.length}/${movies.length} valid · matched ${rows.length - unmatched.length} · needs review ${unmatched.length + issues.length} · report: ${path.relative(process.cwd(), reportFile)}`,
   );
   if (issues.some((i) => !i.problem.startsWith("possible duplicate"))) process.exitCode = 1;
 }

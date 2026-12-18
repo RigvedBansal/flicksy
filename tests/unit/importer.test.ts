@@ -87,3 +87,35 @@ describe("curated real selection", () => {
     expect(validateMovies(rows.map((r) => ({ ...r, poster: null, availability: [] }))).issues).toEqual([]);
   });
 });
+
+import { mapGenres, moodsFor, shortBlurb, tagsFor } from "@/server/importer";
+
+describe("scripted discovery mapping", () => {
+  it("maps TMDB genres, merges duplicates and flags TV films", () => {
+    expect(mapGenres([35, 10749, 14, 12])).toEqual({
+      genres: ["comedy", "romance", "adventure"],
+      tvMovie: false,
+    });
+    expect(mapGenres([18, 10770]).tvMovie).toBe(true);
+    expect(mapGenres([99999]).genres).toEqual([]);
+  });
+  it("derives two tags and up to three moods", () => {
+    expect(tagsFor(["comedy", "romance", "drama"])).toEqual(["Comedy", "Romance"]);
+    expect(tagsFor(["horror"])).toHaveLength(2);
+    expect(moodsFor(["mystery", "comedy", "horror", "family"])).toEqual(["thrill", "think", "laugh"]);
+  });
+  it("keeps descriptions within 160 characters on sentence or word boundaries", () => {
+    expect(shortBlurb("Too short.")).toBeNull();
+    expect(shortBlurb(null)).toBeNull();
+    const two =
+      "A cook loses her restaurant in one night. She starts again in a food truck. " + "x ".repeat(80);
+    expect(shortBlurb(two)).toBe(
+      "A cook loses her restaurant in one night. She starts again in a food truck.",
+    );
+    const long = "word ".repeat(60);
+    const b = shortBlurb(long)!;
+    expect(b.length).toBeLessThanOrEqual(160);
+    expect(b.endsWith("…")).toBe(true);
+    expect(b).not.toMatch(/ …$/);
+  });
+});

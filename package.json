@@ -16,7 +16,8 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:reset": "tsx --env-file-if-exists=.env.local scripts/migrate.ts --reset",
-    "catalog:import": "tsx scripts/import-catalog.ts"
+    "catalog:import": "tsx scripts/import-catalog.ts",
+    "catalog:discover": "tsx scripts/discover-catalog.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
