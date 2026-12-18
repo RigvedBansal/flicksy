@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { GENRES, MOODS, SERVICES, type Availability, type Movie } from "@/lib/types";
 import demoCatalog from "../../catalog/demo-catalog.json";
+import realCatalog from "../../catalog/real/catalog.json";
 
 export interface Catalog {
   version: string;
@@ -205,9 +206,12 @@ let cached: Catalog | null = null;
 
 export function getCatalog(): Catalog {
   if (cached) return cached;
-  const choice = process.env.FLICKSY_CATALOG || "demo";
+  // Default is the reviewed real catalogue. Tests pin "demo" (fictional films, labelled as such).
+  const choice = process.env.FLICKSY_CATALOG || "real";
   if (choice === "demo") {
     cached = build(demoCatalog as never);
+  } else if (choice === "real") {
+    cached = build({ ...(realCatalog as never as Parameters<typeof build>[0]), demo: false });
   } else {
     const file = path.resolve(process.cwd(), choice);
     const data = JSON.parse(readFileSync(file, "utf8"));

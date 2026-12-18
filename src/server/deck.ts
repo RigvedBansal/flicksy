@@ -1,4 +1,4 @@
-import type { DeckLimit, Movie, RoomSettings } from "@/lib/types";
+import { ERAS, normalizeSettings, type DeckLimit, type Movie, type RoomSettings } from "@/lib/types";
 import { isAvailabilityFresh } from "./catalog";
 
 export const DECK_SIZE = 10;
@@ -21,16 +21,27 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-type FilterKey = "languages" | "maxRuntime" | "services" | "previous";
+type FilterKey = "languages" | "maxRuntime" | "services" | "genres" | "avoidGenres" | "eras" | "previous";
 
 /** Hard filters. Unknown values never pass a filter that is switched on. */
-function passes(m: Movie, s: RoomSettings, exclude: Set<string>, now: number, skip?: FilterKey): boolean {
+function passes(m: Movie, raw: RoomSettings, exclude: Set<string>, now: number, skip?: FilterKey): boolean {
+  const s = normalizeSettings(raw);
   if (skip !== "previous" && exclude.has(m.id)) return false;
   if (skip !== "languages" && s.languages.length > 0) {
     if (!m.language || !s.languages.includes(m.language)) return false;
   }
   if (skip !== "maxRuntime" && s.maxRuntime !== null) {
     if (m.runtime === null || m.runtime > s.maxRuntime) return false;
+  }
+  if (skip !== "genres" && s.genres.length > 0) {
+    if (!m.genres.some((g) => s.genres.includes(g))) return false;
+  }
+  if (skip !== "avoidGenres" && s.avoidGenres.length > 0) {
+    if (m.genres.some((g) => s.avoidGenres.includes(g))) return false;
+  }
+  if (skip !== "eras" && s.eras.length > 0) {
+    const y = m.year;
+    if (y === null || !s.eras.some((e) => y >= ERAS[e].from && y <= ERAS[e].to)) return false;
   }
   if (skip !== "services" && s.services.length > 0) {
     const ok = m.availability.some(
@@ -55,6 +66,9 @@ const FILTER_WORDS: Record<FilterKey, string> = {
   languages: "language",
   maxRuntime: "maximum runtime",
   services: "streaming services",
+  genres: "the genres you picked",
+  avoidGenres: "the genres you ruled out",
+  eras: "release years",
   previous: "films you already rated in this room",
 };
 
@@ -78,6 +92,10 @@ export function describeLimit(
   if (s.languages.length) active.push("languages");
   if (s.maxRuntime !== null) active.push("maxRuntime");
   if (s.services.length) active.push("services");
+  const n = normalizeSettings(s);
+  if (n.genres.length) active.push("genres");
+  if (n.avoidGenres.length) active.push("avoidGenres");
+  if (n.eras.length) active.push("eras");
   if (exclude.size) active.push("previous");
   let best: { filter: FilterKey; count: number } | null = null;
   for (const f of active) {

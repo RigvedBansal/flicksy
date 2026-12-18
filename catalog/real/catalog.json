@@ -1,0 +1,2353 @@
+{
+  "version": "real-2026-12-18",
+  "demo": false,
+  "source": "Curated by the Flicksy team. Runtime and posters from TMDB (themoviedb.org); this product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability not checked.",
+  "tmdbFetchedBefore": "2026-12-18T15:22:01.663Z",
+  "movies": [
+    {
+      "id": "hi-3-idiots",
+      "title": "3 Idiots",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 171,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "College",
+        "Friendship"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood",
+        "think"
+      ],
+      "blurb": "Three engineering students take on a rigid college system and a director who measures life in ranks.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/66A9MqXOyVFCssoloscw79z8Tew.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-dil-chahta-hai",
+      "title": "Dil Chahta Hai",
+      "year": 2001,
+      "language": "hi",
+      "runtime": 183,
+      "genres": [
+        "comedy",
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Friendship",
+        "Coming of age"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Three inseparable college friends drift apart as love and adulthood pull them in different directions.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/c6Cicaf2FFmfcInfsbPTxMLk5CS.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-znmd",
+      "title": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "language": "hi",
+      "runtime": 154,
+      "genres": [
+        "comedy",
+        "drama",
+        "adventure"
+      ],
+      "tags": [
+        "Road trip",
+        "Friendship"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Three old friends take a bachelor trip through Spain where each has to face one fear.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hKO9O715wYxjkQSEv47giCYcyO8.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-andhadhun",
+      "title": "Andhadhun",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 139,
+      "genres": [
+        "thriller",
+        "crime",
+        "comedy"
+      ],
+      "tags": [
+        "Dark comedy",
+        "Twisty"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A pianist who pretends to be blind walks into a crime he was never supposed to see.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cAtK4YBeVxObK9mZqQfNaVWAFAM.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-kahaani",
+      "title": "Kahaani",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 122,
+      "genres": [
+        "thriller",
+        "mystery"
+      ],
+      "tags": [
+        "Kolkata",
+        "Missing person"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A pregnant woman searches Kolkata during Durga Puja for a husband nobody remembers.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/eJpl0LdFTSA3wcPYtUUgbsBxPbe.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-drishyam",
+      "title": "Drishyam",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 163,
+      "genres": [
+        "thriller",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Family",
+        "Cat and mouse"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A cable operator who learned everything from movies must shield his family from a police inquiry.",
+      "franchise": "drishyam",
+      "poster": "https://image.tmdb.org/t/p/w500/gIClWRv5OSe8rl5Koi0AeUcCZ9Z.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-drishyam-2",
+      "title": "Drishyam 2",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 140,
+      "genres": [
+        "thriller",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Sequel",
+        "Cat and mouse"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Years later the case is reopened and a quiet family man is pulled back under suspicion.",
+      "franchise": "drishyam",
+      "poster": "https://image.tmdb.org/t/p/w500/sACyr4aoAiOr97HvevgcxDmOYVL.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-queen",
+      "title": "Queen",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Solo trip",
+        "Self-discovery"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Dumped days before her wedding, a Delhi woman goes on her honeymoon alone.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vKLp0X2RQOuA31R3AdaYtDdKIPK.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-piku",
+      "title": "Piku",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Family",
+        "Road trip"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "An architect drives her cranky father from Delhi to Kolkata with a reluctant taxi owner.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yo7EZWiLpLGhqs3YnlDGDBPjfTb.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-chak-de",
+      "title": "Chak De! India",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 148,
+      "genres": [
+        "sports",
+        "drama"
+      ],
+      "tags": [
+        "Hockey",
+        "Underdog"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A disgraced coach shapes a squabbling women's hockey team into a side that can win.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/mmFMgEsTRCAGAtwffGpuo3mJsxN.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-dangal",
+      "title": "Dangal",
+      "year": 2016,
+      "language": "hi",
+      "runtime": 161,
+      "genres": [
+        "sports",
+        "drama"
+      ],
+      "tags": [
+        "Wrestling",
+        "Family"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A former wrestler trains his daughters for the sport against the wishes of his village.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cJRPOLEexI7qp2DKtFfCh7YaaUG.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-lagaan",
+      "title": "Lagaan",
+      "year": 2001,
+      "language": "hi",
+      "runtime": 233,
+      "genres": [
+        "sports",
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Cricket",
+        "Period"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "Villagers bet their taxes on a cricket match against their colonial rulers.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yNX9lFRAFeNLNRIXdqZK9gYrYKa.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-swades",
+      "title": "Swades",
+      "year": 2004,
+      "language": "hi",
+      "runtime": 195,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Homecoming",
+        "Village"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A NASA scientist returns to India to find his old nanny and finds a village that needs him.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/jAu4UhlBWVcpWVUgZvxvn67Hh42.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-taare-zameen-par",
+      "title": "Taare Zameen Par",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 162,
+      "genres": [
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Childhood",
+        "Teacher"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "An art teacher realises a struggling eight-year-old is not lazy but dyslexic.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/puHRt6Raovm5ujGCdwLWvRv4NHU.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-munna-bhai",
+      "title": "Munna Bhai M.B.B.S.",
+      "year": 2003,
+      "language": "hi",
+      "runtime": 156,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Hospital",
+        "Gangster"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A lovable Mumbai don enrols in medical college to keep a promise to his father.",
+      "franchise": "munna-bhai",
+      "poster": "https://image.tmdb.org/t/p/w500/OjJ2eZFMr0InHxjYCQXwxDoo4v.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-lage-raho",
+      "title": "Lage Raho Munna Bhai",
+      "year": 2006,
+      "language": "hi",
+      "runtime": 144,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Gandhigiri",
+        "Gangster"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "Munna starts seeing Gandhi and tries solving everyone's problems with non-violence.",
+      "franchise": "munna-bhai",
+      "poster": "https://image.tmdb.org/t/p/w500/lgSn1tXDstMXSHJYkSibKkHqW8y.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-hera-pheri",
+      "title": "Hera Pheri",
+      "year": 2000,
+      "language": "hi",
+      "runtime": 156,
+      "genres": [
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Broke trio",
+        "Kidnap call"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Three broke men intercept a ransom call and decide they deserve the money.",
+      "franchise": "hera-pheri",
+      "poster": "https://image.tmdb.org/t/p/w500/23MKGUPT5laTStim4TaGhfgSltu.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-phir-hera-pheri",
+      "title": "Phir Hera Pheri",
+      "year": 2006,
+      "language": "hi",
+      "runtime": 155,
+      "genres": [
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Sequel",
+        "Get-rich scheme"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "The trio gets rich then loses everything chasing a deal that is too good to be true.",
+      "franchise": "hera-pheri",
+      "poster": "https://image.tmdb.org/t/p/w500/c1Mvyd983ZyrU5Vf2aKEe6WncSq.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-andaz-apna-apna",
+      "title": "Andaz Apna Apna",
+      "year": 1994,
+      "language": "hi",
+      "runtime": 160,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Cult classic",
+        "Rivals"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Two slackers compete to marry an heiress and stumble into a kidnapping plot.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/a0GV2V3yif2DbsMCSBrivvSHUWQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-jab-we-met",
+      "title": "Jab We Met",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Train journey",
+        "Opposites"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "A heartbroken businessman follows a chatty stranger off a train and into her life.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/sQ7A7jyTbkK90vjd8yCRuoyL9CK.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-yjhd",
+      "title": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 160,
+      "genres": [
+        "romance",
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Trek",
+        "Friendship"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A trek in the mountains ties a wanderer and a studious doctor together for years.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/em39H81XLCDgXsI7V4IcBZseEO6.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-ddlj",
+      "title": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "language": "hi",
+      "runtime": 190,
+      "genres": [
+        "romance",
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Classic",
+        "Wedding"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "Two young travellers fall in love in Europe but her father has already promised her elsewhere.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/lfRkUr7DYdHldAqi3PwdQGBRBPM.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-kkhh",
+      "title": "Kuch Kuch Hota Hai",
+      "year": 1998,
+      "language": "hi",
+      "runtime": 185,
+      "genres": [
+        "romance",
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "College",
+        "Love triangle"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A girl reads her late mother's letters and sets out to reunite her father with an old friend.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5FmtHHDGPofW5Zjns1EM1D8503c.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-gangs-wasseypur",
+      "title": "Gangs of Wasseypur - Part 1",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 160,
+      "genres": [
+        "crime",
+        "drama",
+        "action"
+      ],
+      "tags": [
+        "Revenge saga",
+        "Coal town"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A blood feud over three generations in a coal mining town in Jharkhand.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xAy208Znkingmfnb5ZbULwLyIwW.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-tumbbad",
+      "title": "Tumbbad",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 113,
+      "genres": [
+        "horror",
+        "mystery"
+      ],
+      "tags": [
+        "Folk horror",
+        "Greed"
+      ],
+      "moods": [
+        "scare"
+      ],
+      "blurb": "A man returns again and again to a cursed family treasure guarded by something hungry.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/z1xOCxw780WFJC5uCTMfCkQ4Agi.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-stree",
+      "title": "Stree",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 128,
+      "genres": [
+        "horror",
+        "comedy"
+      ],
+      "tags": [
+        "Small town",
+        "Ghost"
+      ],
+      "moods": [
+        "laugh",
+        "scare"
+      ],
+      "blurb": "A town's men hide indoors at night from a ghost who calls them by name.",
+      "franchise": "stree",
+      "poster": "https://image.tmdb.org/t/p/w500/euhgW6hpDYw7nxFDjqHn0eKvQPX.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-stree-2",
+      "title": "Stree 2",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 143,
+      "genres": [
+        "horror",
+        "comedy"
+      ],
+      "tags": [
+        "Sequel",
+        "Ghost"
+      ],
+      "moods": [
+        "laugh",
+        "scare"
+      ],
+      "blurb": "Chanderi faces a new headless terror and the old gang reunites to fight it.",
+      "franchise": "stree",
+      "poster": "https://image.tmdb.org/t/p/w500/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-bhool-bhulaiyaa",
+      "title": "Bhool Bhulaiyaa",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 158,
+      "genres": [
+        "horror",
+        "comedy",
+        "mystery"
+      ],
+      "tags": [
+        "Haunted palace",
+        "Psychiatrist"
+      ],
+      "moods": [
+        "laugh",
+        "scare"
+      ],
+      "blurb": "A family moves into a palace with a locked room and a psychiatrist gets curious.",
+      "franchise": "bhool-bhulaiyaa",
+      "poster": "https://image.tmdb.org/t/p/w500/r5p19XzY9g3j3whIXHGL1NKRTJf.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-badhaai-ho",
+      "title": "Badhaai Ho",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 125,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Family",
+        "Awkward news"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A grown man is mortified to learn his middle-aged mother is pregnant.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1RCzZkjxnL9MiAOP4oQQm63Ku0p.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-vicky-donor",
+      "title": "Vicky Donor",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 122,
+      "genres": [
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Delhi",
+        "Unusual job"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "A carefree Delhi man becomes a star sperm donor and has to hide it from his new wife.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/u8AO7DgcVYkVSXeU7oQdlhMFwcN.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-pk",
+      "title": "PK",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 153,
+      "genres": [
+        "comedy",
+        "drama",
+        "sci-fi"
+      ],
+      "tags": [
+        "Alien",
+        "Satire"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "A stranded alien asks awkward questions about religion while searching for his lost remote.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/z2x2Y4tncefsIU7h82gmUM5vnBJ.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-barfi",
+      "title": "Barfi!",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 151,
+      "genres": [
+        "romance",
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Darjeeling",
+        "Silent hero"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A charming deaf and mute man in Darjeeling wins hearts in two very different love stories.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/8lVuWmArvr41CvyvpgI3elD5iB1.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-english-vinglish",
+      "title": "English Vinglish",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "New York",
+        "Language class"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A homemaker secretly takes an English course in New York to earn her family's respect.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ccEVR8sf18psGH5daio9y7OGu93.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-tanu-weds-manu",
+      "title": "Tanu Weds Manu",
+      "year": 2011,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Wedding",
+        "Small town"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A shy NRI doctor falls for a wild Kanpur woman who wants nothing to do with him.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/jSp16ilrwEyeBorFcBdFtYjhMUr.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-rang-de-basanti",
+      "title": "Rang De Basanti",
+      "year": 2006,
+      "language": "hi",
+      "runtime": 157,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Students",
+        "Awakening"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "College friends acting in a film about freedom fighters start to see their own country differently.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/f1bF8CHzEu621bPSIg6XiUNAabh.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-uri",
+      "title": "Uri: The Surgical Strike",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Army",
+        "True events"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "An Indian Army officer leads a covert strike after an attack on a base.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yNySAgpAnWmPpYinim9E0tUzJWG.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-shershaah",
+      "title": "Shershaah",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 135,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Kargil",
+        "Biopic"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "The life of Captain Vikram Batra from training to the heights of Kargil.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/eRtfIbRaw0jYGRME4dT57GkxMpf.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-war",
+      "title": "War",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 152,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Chase",
+        "Spy"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "An agent is sent to hunt down his former mentor who seems to have gone rogue.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/zpN2QYgiCNzG11k0tG3qfILgFYE.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-pathaan",
+      "title": "Pathaan",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Spy",
+        "Blockbuster"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "An exiled agent comes back to stop a mercenary group targeting India.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/arf00BkwvXo0CFKbaD9OpqdE4Nu.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-jawan",
+      "title": "Jawan",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 169,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Vigilante",
+        "Mass"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A man leads a group of women in daring heists that expose a corrupt system.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/jFt1gS4BGHlK8xt76Y81Alp4dbt.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-12th-fail",
+      "title": "12th Fail",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "drama",
+        "sports"
+      ],
+      "tags": [
+        "True story",
+        "Exam grind"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A boy from Chambal who failed school chases the civil services exam in Delhi.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/eebUPRI4Z5e1Z7Hev4JZAwMIFkX.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-laapataa-ladies",
+      "title": "Laapataa Ladies",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Village",
+        "Mix-up"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Two veiled brides get swapped on a train and one husband goes looking for his.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yXt07MYeiyQRzS69PMHy0BPjCGP.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-masaan",
+      "title": "Masaan",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 109,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Varanasi",
+        "Grief"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Two stories on the ghats of Varanasi about love and shame and starting again.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wgcPR6Weth2yJDo5wBdNqW2TD6J.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-udaan",
+      "title": "Udaan",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Coming of age",
+        "Father and son"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Expelled from boarding school a teenager returns home to a harsh father in Jamshedpur.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/8dQmrGk0WRPiCwiiGdIxnY5s8Pc.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-wake-up-sid",
+      "title": "Wake Up Sid",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "drama",
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Mumbai",
+        "Growing up"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A spoilt college kid learns to stand on his own after befriending a writer new to Mumbai.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1UpgW67W6Do0xizTuE26bMQFLdL.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-rock-on",
+      "title": "Rock On!!",
+      "year": 2008,
+      "language": "hi",
+      "runtime": 144,
+      "genres": [
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Band",
+        "Reunion"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "Four friends from a college rock band reunite years after their dreams fell apart.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cckTZXVpchMrljPouFf7u2wqUTX.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-kai-po-che",
+      "title": "Kai Po Che!",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 126,
+      "genres": [
+        "drama",
+        "sports"
+      ],
+      "tags": [
+        "Friendship",
+        "Cricket"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Three friends in Ahmedabad start a cricket academy as politics closes in.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cAlv5vmDXzpVmTCk4DmggUbW7cd.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-special-26",
+      "title": "Special 26",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 144,
+      "genres": [
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Con artists",
+        "Heist"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A gang posing as tax officers stage raids on the rich in 1980s India.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cOo6lOiZXO0zldPKsih9asKPWDo.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-a-wednesday",
+      "title": "A Wednesday!",
+      "year": 2008,
+      "language": "hi",
+      "runtime": 103,
+      "genres": [
+        "thriller"
+      ],
+      "tags": [
+        "Mumbai",
+        "Countdown"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A caller threatens to set off bombs across Mumbai unless the police meet his demands.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/gVUSxtJM3arL5VIUIRNYde20EF0.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-talvar",
+      "title": "Talvar",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 132,
+      "genres": [
+        "crime",
+        "drama",
+        "mystery"
+      ],
+      "tags": [
+        "True case",
+        "Investigation"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Two investigations of the same double murder reach completely different conclusions.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vye2RxyxXKeTIJBSHo0HkvFuTCR.jpg",
+      "availability": []
+    },
+    {
+      "id": "hi-gully-boy",
+      "title": "Gully Boy",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 156,
+      "genres": [
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Hip hop",
+        "Mumbai"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A young man from Dharavi finds his voice in Mumbai's underground rap scene.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4RE7TD5TqEXbPKyUHcn7CSeMlrJ.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-inception",
+      "title": "Inception",
+      "year": 2010,
+      "language": "en",
+      "runtime": 148,
+      "genres": [
+        "sci-fi",
+        "thriller",
+        "action"
+      ],
+      "tags": [
+        "Dreams",
+        "Heist"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A thief who steals secrets through dreams is hired to plant an idea instead.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-interstellar",
+      "title": "Interstellar",
+      "year": 2014,
+      "language": "en",
+      "runtime": 169,
+      "genres": [
+        "sci-fi",
+        "drama",
+        "adventure"
+      ],
+      "tags": [
+        "Space",
+        "Father and daughter"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A pilot leaves his family to search for a new home for humanity beyond a wormhole.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-dark-knight",
+      "title": "The Dark Knight",
+      "year": 2008,
+      "language": "en",
+      "runtime": 152,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Superhero",
+        "Villain"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Batman faces a criminal who wants Gotham to tear itself apart.",
+      "franchise": "batman",
+      "poster": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-shawshank",
+      "title": "The Shawshank Redemption",
+      "year": 1994,
+      "language": "en",
+      "runtime": 142,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Prison",
+        "Hope"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A banker sentenced to life in prison holds on to hope over two decades.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-forrest-gump",
+      "title": "Forrest Gump",
+      "year": 1994,
+      "language": "en",
+      "runtime": 142,
+      "genres": [
+        "drama",
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Life story",
+        "Americana"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A kind man with a simple view of life drifts through decades of American history.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-social-network",
+      "title": "The Social Network",
+      "year": 2010,
+      "language": "en",
+      "runtime": 121,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Startup",
+        "Lawsuits"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "The founding of Facebook told through the lawsuits that followed it.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-knives-out",
+      "title": "Knives Out",
+      "year": 2019,
+      "language": "en",
+      "runtime": 131,
+      "genres": [
+        "mystery",
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Whodunit",
+        "Family feud"
+      ],
+      "moods": [
+        "thrill",
+        "laugh"
+      ],
+      "blurb": "A detective investigates the death of a crime novelist with a family full of suspects.",
+      "franchise": "knives-out",
+      "poster": "https://image.tmdb.org/t/p/w500/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-glass-onion",
+      "title": "Glass Onion",
+      "year": 2022,
+      "language": "en",
+      "runtime": 140,
+      "genres": [
+        "mystery",
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Whodunit",
+        "Private island"
+      ],
+      "moods": [
+        "laugh",
+        "thrill"
+      ],
+      "blurb": "A tech billionaire's murder-mystery party on his island turns into a real case.",
+      "franchise": "knives-out",
+      "poster": "https://image.tmdb.org/t/p/w500/vDGr1YdrlfbU9wxTOdpf3zChmv9.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-gone-girl",
+      "title": "Gone Girl",
+      "year": 2014,
+      "language": "en",
+      "runtime": 149,
+      "genres": [
+        "thriller",
+        "mystery",
+        "crime"
+      ],
+      "tags": [
+        "Marriage",
+        "Missing person"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "On their anniversary a woman disappears and her husband becomes the main suspect.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-get-out",
+      "title": "Get Out",
+      "year": 2017,
+      "language": "en",
+      "runtime": 104,
+      "genres": [
+        "horror",
+        "thriller"
+      ],
+      "tags": [
+        "Social horror",
+        "Meet the parents"
+      ],
+      "moods": [
+        "scare",
+        "think"
+      ],
+      "blurb": "A weekend visit to his girlfriend's family turns into something much stranger.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-a-quiet-place",
+      "title": "A Quiet Place",
+      "year": 2018,
+      "language": "en",
+      "runtime": 91,
+      "genres": [
+        "horror",
+        "sci-fi",
+        "thriller"
+      ],
+      "tags": [
+        "Silence",
+        "Creatures"
+      ],
+      "moods": [
+        "scare",
+        "thrill"
+      ],
+      "blurb": "A family survives on a farm in silence because the creatures hunt by sound.",
+      "franchise": "a-quiet-place",
+      "poster": "https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-conjuring",
+      "title": "The Conjuring",
+      "year": 2013,
+      "language": "en",
+      "runtime": 112,
+      "genres": [
+        "horror"
+      ],
+      "tags": [
+        "Haunted house",
+        "True case"
+      ],
+      "moods": [
+        "scare"
+      ],
+      "blurb": "Paranormal investigators help a family terrorised in their farmhouse.",
+      "franchise": "conjuring",
+      "poster": "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-hereditary",
+      "title": "Hereditary",
+      "year": 2018,
+      "language": "en",
+      "runtime": 128,
+      "genres": [
+        "horror",
+        "mystery"
+      ],
+      "tags": [
+        "Family",
+        "Slow dread"
+      ],
+      "moods": [
+        "scare"
+      ],
+      "blurb": "After their grandmother's death a family uncovers frightening secrets about their lineage.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-mad-max",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "language": "en",
+      "runtime": 121,
+      "genres": [
+        "action",
+        "adventure",
+        "sci-fi"
+      ],
+      "tags": [
+        "Chase",
+        "Desert"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A drifter joins a rebel driver fleeing a warlord across the wasteland.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-john-wick",
+      "title": "John Wick",
+      "year": 2014,
+      "language": "en",
+      "runtime": 101,
+      "genres": [
+        "action",
+        "thriller",
+        "crime"
+      ],
+      "tags": [
+        "Revenge",
+        "Hitman"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A retired hitman goes back to work after gangsters take everything left from his wife.",
+      "franchise": "john-wick",
+      "poster": "https://image.tmdb.org/t/p/w500/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-top-gun-maverick",
+      "title": "Top Gun: Maverick",
+      "year": 2022,
+      "language": "en",
+      "runtime": 131,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Fighter jets",
+        "Mentor"
+      ],
+      "moods": [
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "A veteran pilot trains young aviators for a near-impossible mission.",
+      "franchise": "top-gun",
+      "poster": "https://image.tmdb.org/t/p/w500/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-mission-impossible-fallout",
+      "title": "Mission: Impossible – Fallout",
+      "year": 2018,
+      "language": "en",
+      "runtime": 147,
+      "genres": [
+        "action",
+        "thriller",
+        "adventure"
+      ],
+      "tags": [
+        "Spy",
+        "Stunts"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Ethan Hunt races to recover stolen plutonium after a mission goes wrong.",
+      "franchise": "mission-impossible",
+      "poster": "https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-avengers-endgame",
+      "title": "Avengers: Endgame",
+      "year": 2019,
+      "language": "en",
+      "runtime": 181,
+      "genres": [
+        "action",
+        "adventure",
+        "sci-fi"
+      ],
+      "tags": [
+        "Superhero",
+        "Finale"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "The surviving Avengers attempt one last plan to undo a catastrophe.",
+      "franchise": "mcu",
+      "poster": "https://image.tmdb.org/t/p/w500/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-spider-verse",
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "language": "en",
+      "runtime": 117,
+      "genres": [
+        "animation",
+        "action",
+        "adventure"
+      ],
+      "tags": [
+        "Superhero",
+        "Multiverse"
+      ],
+      "moods": [
+        "feelgood",
+        "thrill"
+      ],
+      "blurb": "A Brooklyn teen gains spider powers and meets Spider-People from other dimensions.",
+      "franchise": "spider-verse",
+      "poster": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-inside-out",
+      "title": "Inside Out",
+      "year": 2015,
+      "language": "en",
+      "runtime": 95,
+      "genres": [
+        "animation",
+        "family",
+        "comedy"
+      ],
+      "tags": [
+        "Emotions",
+        "Growing up"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "The emotions inside an eleven-year-old's head try to steer her through a big move.",
+      "franchise": "inside-out",
+      "poster": "https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-coco",
+      "title": "Coco",
+      "year": 2017,
+      "language": "en",
+      "runtime": 105,
+      "genres": [
+        "animation",
+        "family",
+        "musical"
+      ],
+      "tags": [
+        "Music",
+        "Afterlife"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A boy who dreams of music ends up in the Land of the Dead and meets his ancestors.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-up",
+      "title": "Up",
+      "year": 2009,
+      "language": "en",
+      "runtime": 96,
+      "genres": [
+        "animation",
+        "adventure",
+        "family"
+      ],
+      "tags": [
+        "Balloons",
+        "Old and young"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "An old man ties balloons to his house and floats off with a stowaway scout.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-toy-story",
+      "title": "Toy Story",
+      "year": 1995,
+      "language": "en",
+      "runtime": 81,
+      "genres": [
+        "animation",
+        "family",
+        "comedy"
+      ],
+      "tags": [
+        "Toys",
+        "Friendship"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "A cowboy doll feels threatened when a shiny space ranger becomes the favourite toy.",
+      "franchise": "toy-story",
+      "poster": "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-shrek",
+      "title": "Shrek",
+      "year": 2001,
+      "language": "en",
+      "runtime": 90,
+      "genres": [
+        "animation",
+        "comedy",
+        "family"
+      ],
+      "tags": [
+        "Fairy tale",
+        "Parody"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A grumpy ogre agrees to rescue a princess to get his swamp back.",
+      "franchise": "shrek",
+      "poster": "https://image.tmdb.org/t/p/w500/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-superbad",
+      "title": "Superbad",
+      "year": 2007,
+      "language": "en",
+      "runtime": 113,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "High school",
+        "Party"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Two best friends try to score alcohol for a party before going to different colleges.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-hangover",
+      "title": "The Hangover",
+      "year": 2009,
+      "language": "en",
+      "runtime": 100,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Vegas",
+        "Missing groom"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Three groomsmen wake up in Las Vegas with no memory and no groom.",
+      "franchise": "hangover",
+      "poster": "https://image.tmdb.org/t/p/w500/A0uS9rHR56FeBtpjVki16M5xxSW.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-21-jump-street",
+      "title": "21 Jump Street",
+      "year": 2012,
+      "language": "en",
+      "runtime": 109,
+      "genres": [
+        "comedy",
+        "action",
+        "crime"
+      ],
+      "tags": [
+        "Undercover",
+        "Buddy cops"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Two bumbling cops go undercover as high school students to bust a drug ring.",
+      "franchise": "jump-street",
+      "poster": "https://image.tmdb.org/t/p/w500/8v3Sqv9UcIUC4ebmpKWROqPBINZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-mean-girls",
+      "title": "Mean Girls",
+      "year": 2004,
+      "language": "en",
+      "runtime": 97,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "High school",
+        "Cliques"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "A new girl infiltrates the most popular clique at school and starts to become one of them.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2ZkuQXvVhh45uSvkBej4S7Ix1NJ.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-crazy-rich-asians",
+      "title": "Crazy Rich Asians",
+      "year": 2018,
+      "language": "en",
+      "runtime": 121,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Singapore",
+        "Family"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "A professor meets her boyfriend's family in Singapore and learns how rich they really are.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1XxL4LJ5WHdrcYcihEZUCgNCpAW.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-la-la-land",
+      "title": "La La Land",
+      "year": 2016,
+      "language": "en",
+      "runtime": 129,
+      "genres": [
+        "romance",
+        "musical",
+        "drama"
+      ],
+      "tags": [
+        "Los Angeles",
+        "Dreamers"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A jazz pianist and an aspiring actress fall in love while chasing their dreams.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-about-time",
+      "title": "About Time",
+      "year": 2013,
+      "language": "en",
+      "runtime": 123,
+      "genres": [
+        "romance",
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Time travel",
+        "Family"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A young man learns he can travel back in time and uses it to find love.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ls6zswrOZVhCXQBh96DlbnLBajM.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-notting-hill",
+      "title": "Notting Hill",
+      "year": 1999,
+      "language": "en",
+      "runtime": 124,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "London",
+        "Celebrity"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "A London bookshop owner falls for the most famous actress in the world.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hHRIf2XHeQMbyRb3HUx19SF5Ujw.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-grand-budapest",
+      "title": "The Grand Budapest Hotel",
+      "year": 2014,
+      "language": "en",
+      "runtime": 100,
+      "genres": [
+        "comedy",
+        "adventure",
+        "crime"
+      ],
+      "tags": [
+        "Quirky",
+        "Caper"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "A legendary concierge and his lobby boy get caught up in a stolen painting caper.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-whiplash",
+      "title": "Whiplash",
+      "year": 2014,
+      "language": "en",
+      "runtime": 107,
+      "genres": [
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Jazz",
+        "Obsession"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A young drummer is pushed to his limits by a ruthless music teacher.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-the-prestige",
+      "title": "The Prestige",
+      "year": 2006,
+      "language": "en",
+      "runtime": 131,
+      "genres": [
+        "mystery",
+        "thriller",
+        "drama"
+      ],
+      "tags": [
+        "Magicians",
+        "Rivalry"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Two rival magicians in Victorian London go to dangerous lengths to outdo each other.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-shutter-island",
+      "title": "Shutter Island",
+      "year": 2010,
+      "language": "en",
+      "runtime": 138,
+      "genres": [
+        "mystery",
+        "thriller"
+      ],
+      "tags": [
+        "Asylum",
+        "Twisty"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A marshal investigates a disappearance at a hospital for the criminally insane.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-the-martian",
+      "title": "The Martian",
+      "year": 2015,
+      "language": "en",
+      "runtime": 141,
+      "genres": [
+        "sci-fi",
+        "adventure",
+        "drama"
+      ],
+      "tags": [
+        "Mars",
+        "Survival"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "An astronaut stranded on Mars has to science his way to survival.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-gravity",
+      "title": "Gravity",
+      "year": 2013,
+      "language": "en",
+      "runtime": 91,
+      "genres": [
+        "sci-fi",
+        "thriller"
+      ],
+      "tags": [
+        "Space",
+        "Survival"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Two astronauts are left adrift after debris destroys their shuttle.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kZ2nZw8D681aphje8NJi8EfbL1U.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-avatar",
+      "title": "Avatar",
+      "year": 2009,
+      "language": "en",
+      "runtime": 162,
+      "genres": [
+        "sci-fi",
+        "action",
+        "adventure"
+      ],
+      "tags": [
+        "Alien world",
+        "Spectacle"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A paralysed marine is sent to an alien moon and comes to side with its people.",
+      "franchise": "avatar",
+      "poster": "https://image.tmdb.org/t/p/w500/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-jurassic-park",
+      "title": "Jurassic Park",
+      "year": 1993,
+      "language": "en",
+      "runtime": 127,
+      "genres": [
+        "sci-fi",
+        "adventure",
+        "thriller"
+      ],
+      "tags": [
+        "Dinosaurs",
+        "Theme park"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A theme park of cloned dinosaurs goes badly wrong during a preview weekend.",
+      "franchise": "jurassic",
+      "poster": "https://image.tmdb.org/t/p/w500/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-oppenheimer",
+      "title": "Oppenheimer",
+      "year": 2023,
+      "language": "en",
+      "runtime": 181,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Biopic",
+        "History"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "The physicist who led the building of the atomic bomb and what it cost him.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-barbie",
+      "title": "Barbie",
+      "year": 2023,
+      "language": "en",
+      "runtime": 114,
+      "genres": [
+        "comedy",
+        "adventure"
+      ],
+      "tags": [
+        "Satire",
+        "Pink"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "Barbie leaves her perfect world for the real one after an existential crisis.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-dune",
+      "title": "Dune",
+      "year": 2021,
+      "language": "en",
+      "runtime": 155,
+      "genres": [
+        "sci-fi",
+        "adventure",
+        "drama"
+      ],
+      "tags": [
+        "Desert planet",
+        "Epic"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A young heir is sent to the most dangerous planet in the universe.",
+      "franchise": "dune",
+      "poster": "https://image.tmdb.org/t/p/w500/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-everything-everywhere",
+      "title": "Everything Everywhere All at Once",
+      "year": 2022,
+      "language": "en",
+      "runtime": 140,
+      "genres": [
+        "sci-fi",
+        "comedy",
+        "action"
+      ],
+      "tags": [
+        "Multiverse",
+        "Family"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "A laundromat owner discovers she must connect with versions of herself across universes.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-green-book",
+      "title": "Green Book",
+      "year": 2018,
+      "language": "en",
+      "runtime": 130,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Road trip",
+        "Friendship"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A bouncer drives a classical pianist through the American South in the 1960s.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7BsvSuDQuoqhWmU2fL7W2GOcZHU.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-ford-v-ferrari",
+      "title": "Ford v Ferrari",
+      "year": 2019,
+      "language": "en",
+      "runtime": 153,
+      "genres": [
+        "sports",
+        "drama"
+      ],
+      "tags": [
+        "Racing",
+        "True story"
+      ],
+      "moods": [
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "A car designer and a driver build a Ford to beat Ferrari at Le Mans.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-moneyball",
+      "title": "Moneyball",
+      "year": 2011,
+      "language": "en",
+      "runtime": 134,
+      "genres": [
+        "sports",
+        "drama"
+      ],
+      "tags": [
+        "Baseball",
+        "Data"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A baseball manager rebuilds his team on a tiny budget using statistics.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4yIQq1e6iOcaZ5rLDG3lZBP3j7a.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-the-wolf-of-wall-street",
+      "title": "The Wolf of Wall Street",
+      "year": 2013,
+      "language": "en",
+      "runtime": 180,
+      "genres": [
+        "comedy",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Excess",
+        "True story"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "A stockbroker's rise on Wall Street is fuelled by fraud and wild parties.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kW9LmvYHAaS9iA0tHmZVq8hQYoq.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-catch-me-if-you-can",
+      "title": "Catch Me If You Can",
+      "year": 2002,
+      "language": "en",
+      "runtime": 141,
+      "genres": [
+        "crime",
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Con artist",
+        "Chase"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A teenage con man poses as a pilot and doctor while an FBI agent closes in.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ctjEj2xM32OvBXCq8zAdK3ZrsAj.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-the-truman-show",
+      "title": "The Truman Show",
+      "year": 1998,
+      "language": "en",
+      "runtime": 103,
+      "genres": [
+        "comedy",
+        "drama",
+        "sci-fi"
+      ],
+      "tags": [
+        "Reality TV",
+        "Satire"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A man slowly realises his whole life is a television show.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-zootopia",
+      "title": "Zootopia",
+      "year": 2016,
+      "language": "en",
+      "runtime": 109,
+      "genres": [
+        "animation",
+        "comedy",
+        "family"
+      ],
+      "tags": [
+        "Buddy cops",
+        "Animal city"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A rookie bunny cop teams up with a con artist fox to crack a case.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg",
+      "availability": []
+    },
+    {
+      "id": "en-the-lion-king",
+      "title": "The Lion King",
+      "year": 1994,
+      "language": "en",
+      "runtime": 89,
+      "genres": [
+        "animation",
+        "family",
+        "musical"
+      ],
+      "tags": [
+        "Classic",
+        "Coming of age"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "A lion cub runs from his kingdom after a tragedy and must return to claim it.",
+      "franchise": "lion-king",
+      "poster": "https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",
+      "availability": []
+    }
+  ]
+}

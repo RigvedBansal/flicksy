@@ -13,6 +13,7 @@ import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } f
 import { buildDeck, describeLimit } from "./deck";
 import { rankRound, RANKING_VERSION } from "./ranking";
 import { parseSettings } from "./settings";
+import { normalizeSettings } from "@/lib/types";
 import type { Sql, Tx } from "./db";
 
 export const MAX_MEMBERS = 6;
@@ -602,7 +603,7 @@ export async function freshRoom(
   if (old.existing) return { invite: old.existing, roomId: "", credential: null };
   const created = await createRoom(sql, {
     label: old.me.label,
-    settings: old.room.settings,
+    settings: normalizeSettings(old.room.settings),
     joinKey: input.joinKey,
   });
   // Point the rest of the group at the new room (skipped once the old room has expired).
@@ -708,7 +709,7 @@ export async function getSnapshot(
     joinBlocked,
     members: isMember || phase === "lobby" ? memberViews : [],
     maxMembers: MAX_MEMBERS,
-    settings: room.settings,
+    settings: normalizeSettings(room.settings),
     deckPreview:
       isHost && (phase === "lobby" || phase === "recovery")
         ? describeLimit(catalog.movies, room.settings, await previouslyShown(sql, room.id), now)

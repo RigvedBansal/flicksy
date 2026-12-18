@@ -4,7 +4,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Rigved reviews the Milestone 2 preview on his phone and merges the PR (branch `feat/milestone-2`). Then the first real five-phone test, then Milestone 3 (real catalogue importer). The live app still uses fictional demo films.
+Rigved reviews PR for `feat/real-catalogue` (check posters match titles on the preview) and merges. Then grow the catalogue to ~1,500 well-known Hindi and English films with a scripted TMDB import (Rigved's choice, 18 Dec 2026, over 10,000).
 
 ## Deployment (18 Dec 2026)
 
@@ -49,6 +49,16 @@ PR #3. CI green. Playwright against the Vercel preview (staging database): 5 pas
 | Reveal: one pick with its reason, "See two more", host's "We're watching this" on each, guests wait, None of these | `RoomClient.tsx` (Reveal) |
 | Decided: copy title (we never imply availability), optional host-only "Did you start it?" Yes / No / Later, with reasons for No, fresh room | `recordFollowup` in `src/server/rooms.ts`, `RoomClient.tsx` (Decided) |
 | Phase changes announced to screen readers | `RoomClient.tsx` |
+
+## Milestone 3 (in progress) | Real films and more filters
+
+| What | Where | State |
+|---|---|---|
+| 103 curated films (51 Hindi, 52 English), original blurbs, tags, moods, franchises | `catalog/real/selection.csv` | Done, all rows valid |
+| CSV/JSON importer, template, validation report, TMDB matching (language + year ±1), 150-day refresh, pin with `tmdb_id` | `scripts/import-catalog.ts`, `src/server/importer.ts`, `catalog/template.csv` | Done, tested offline |
+| TMDB runtime and posters | `catalog/real/tmdb-facts.json` | Done: 103/103 matched, nothing to review. Preview serves real films; Playwright on preview 5 passed, 2 skipped (local-only) |
+| App uses the real catalogue by default, TMDB credit on home | `src/server/catalog.ts`, `app/page.tsx` | Done |
+| Genre include/rule-out, release era, live "N films match" count | `src/components/Filters.tsx`, `src/server/deck.ts`, `app/api/deck-count` | Done. 51 unit tests, 7 browser tests pass |
 
 ## Test results (18 Dec 2026, all run, all passing)
 
