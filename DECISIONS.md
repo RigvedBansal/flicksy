@@ -69,3 +69,10 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Date** 18 Dec 2026 · **By** Claude
 **Decision** Vercel function region `bom1`, Supabase region `ap-south-1`.
 **Why** Users are in India. Vercel defaults to a US region, which would add a long round trip to every vote.
+
+### D-010 · Deployment wiring
+**Date** 18 Dec 2026 · **By** Claude, approved by Rigved ("Yes, set them up")
+**Decision** Private repo `RigvedBansal/flicksy`. Vercel project `flicksy` connected to it, functions pinned to `bom1`, migrations run as part of every Vercel build against that environment's database. Supabase `flicksy-staging` for all previews, `flicksy-prod` for production. Previews stay behind Vercel login. An automation bypass secret lets Claude run browser tests against previews. Recovery copies of secrets live in `~/.config/flicksy/secrets.env` on Rigved's Mac.
+**Why** Smallest setup that gives per-branch previews, a separate production database and no secrets in Git.
+**Rejected** Running migrations from GitHub Actions (would need database secrets in GitHub). Unprotected previews (anyone with a preview URL could write to staging).
+**Caveat** The initial commit went straight to `main` as a one-time bootstrap. Everything after goes through pull requests.
