@@ -2,7 +2,7 @@
 
 19 December 2026 · branch `feat/discovery` · tested on `main` at `c067c66` plus this branch. Brief: `Flicksy-Next.md`.
 
-Labels used below: **Real data** = the 1,500-film catalogue and TMDB signals. **Synthetic** = simulated decks with no votes. **Demo** = the fictional catalogue used in tests and screenshots.
+Labels used below: **Real data** = the real catalogue and TMDB signals (1,500 films for the A/B table; 3,261 after the update below). **Synthetic** = simulated decks with no votes. **Demo** = the fictional catalogue used in tests and screenshots.
 
 ## What was actually wrong
 
@@ -45,6 +45,25 @@ Hits never appear in B's first three cards (A: up to 22%). Selector time is 0.2�
 | English | 1,001 | **1,728** (drama 929, comedy 563, thriller 467, romance 317, crime 315) |
 | Hindi | 499 | **52** (drama 39, thriller 17, romance 14, comedy 13) |
 
+## Update: catalogue deepened (D-019, approved 19 Dec 2026)
+
+Rigved approved adding the well-rated films. The catalogue is now **3,261 films**: the same 1,500 most-voted, plus 1,712 English and 49 Hindi films further down TMDB's vote list, each with at least 50 votes and a rating of at least 6.5.
+
+The percentiles in the A/B table above are relative to whichever catalogue is loaded, so they can't compare two catalogues. These measures are absolute (synthetic decks on real data, 200 rooms each, `npx tsx scripts/compare-catalogues.ts <old catalog> <old signals>`):
+
+| Scenario | Films that fit, before → after | Dealt cards from the old 1,500 (B before → B after; A after) | Median TMDB votes of a dealt card (B) | Mean TMDB rating (B) |
+|---|---|---|---|---|
+| Defaults | 1,500 → 3,261 | 100% → 8% (A 34%) | 7,316 → 2,453 | 7.6 → 7.5 |
+| Surprise us, English | 1,001 → 2,712 | 100% → 0% (A 27%) | 7,667 → 2,593 | 7.7 → 7.6 |
+| English comedy | 262 → 813 | 100% → 5% (A 22%) | 8,277 → 2,890 | 7.5 → 7.5 |
+| English comedy, ≤ 2 h | 224 → 702 | 100% → 5% (A 21%) | 8,277 → 2,786 | 7.5 → 7.5 |
+| Feel-good, no horror | 1,391 → 2,966 | 100% → 9% (A 33%) | 6,976 → 2,948 | 7.5 → 7.6 |
+| Thriller, no horror | 340 → 749 | 100% → 18% (A 32%) | 7,464 → 2,786 | 7.4 → 7.4 |
+| Hindi comedy | 212 → 224 | 100% → 89% (A 99%) | 115 → 104 | 6.9 → 6.9 |
+| Hindi, ≤ 100 min | 9 → 11 | 100% → 80% (A 80%) | 92 → 79 | 6.4 → 6.7 |
+
+**What this means.** For English and mixed filters, B now deals mostly films outside the old famous set. Those films are still widely rated (about 2,500 TMDB votes each) and just as well rated. A on the new catalogue would still deal about a third famous films. Hindi is unchanged, because there is almost nothing well-rated left to add. **Risk:** English decks may now feel too unfamiliar. Watch for more No votes in the blinded review and the five-phone test. If that happens, guarantee one or two familiar films per deck in B rather than shrinking the catalogue.
+
 ## Seen rescue: example from the browser test (demo data)
 
 The host votes Want on all ten films, and the guest marks all ten "Seen it, skip". Nobody said No, so all ten are "Seen only". The host sees **Seen it all? All 10 films had already been seen by someone.** with **Same mood, less obvious picks** as the one primary action. The guest sees "Waiting for the host to deal again" and never sees the rescue button or which films were seen. One tap deals five new films with no hits, none of them from round 1. Both phones show "1 of 5". When the main loss is No votes instead, the host sees the usual fresh deck and "Change the mood or filters".
@@ -61,7 +80,7 @@ Screenshots (demo films): [deck control at 1363 px](shots/deck-control-1363.png)
 
 ## Recommendation
 
-**Pilot B, and deepen the English catalogue before calling the problem fixed.** B is safe to ship now. It never weakens a veto or a hard filter, and it is better than A on hits, quality and room-to-room variety. If the group still recognises most of the deck, the next step is adding the about 1,700 well-rated English films outside the catalogue (one script run, about 5 minutes, about +1 MB). Hindi needs hand curation or other Indian languages, because TMDB has almost nothing well-rated left. That partly reverses D-015, so it's your decision.
+**Pilot B, and deepen the English catalogue before calling the problem fixed.** B is safe to ship now. It never weakens a veto or a hard filter, and it is better than A on hits, quality and room-to-room variety. Rigved approved adding the well-rated English films outside the catalogue, and that is now done (see the update above). Hindi needs hand curation or other Indian languages, because TMDB has almost nothing well-rated left. That partly reverses D-015, so it's your decision.
 
 ## Measurement now recorded (aggregate only)
 

@@ -8,8 +8,8 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 
 | | |
 |---|---|
-| **Live** | https://flicksy-wheat.vercel.app (early pilot, 1,500 real Hindi and English films) |
-| **Stage** | Milestones 1–4 built and live: multiplayer decision, phone-ready redesign, real films, measurement. In review: a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and fixes to the lobby deck control and film counts ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). Next: the first five-phone test |
+| **Live** | https://flicksy-wheat.vercel.app (early pilot, 1,500 real Hindi and English films; 3,261 in review) |
+| **Stage** | Milestones 1–4 built and live: multiplayer decision, phone-ready redesign, real films, measurement. In review: a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, fixes to the lobby deck control and film counts, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), two pages for friends |
 
 ## Try it
