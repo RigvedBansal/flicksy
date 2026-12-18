@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, fictional demo films) |
-| **Stage** | Milestones 1 and 2 of 4 done: complete multiplayer decision, plus the phone-ready design, filters, QR and share sheet, and handling of friends who drop out. Milestone 3 in progress: real Hindi and English films with posters (about 1,500 once the current PR merges), genre and era filters |
+| **Stage** | Milestones 1 and 2 of 4 done: complete multiplayer decision, plus the phone-ready design, filters, QR and share sheet, and handling of friends who drop out. Milestone 3 in progress: 1,500 real Hindi and English films with posters, genre and era filters. Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), two pages for friends |
 
 ## Try it
@@ -28,6 +28,7 @@ One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumb
 | [VISION.md](VISION.md) | Why Flicksy exists, who it's for, what counts as success |
 | [CLAUDE.md](CLAUDE.md) | What to build now (the MVP brief) |
 | [BUILD_STATUS.md](BUILD_STATUS.md) | What works, test results, known issues, next action |
+| [docs/five-phone-test.md](docs/five-phone-test.md) | Plan for the first real movie-night test |
 | [DECISIONS.md](DECISIONS.md) | Decisions, reasons and rejected alternatives |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Environments, deploys, secrets handling, recovery |
 

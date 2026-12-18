@@ -4,7 +4,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Rigved reviews and merges the ~1,500-film PR (branch `feat/catalogue-1500`). Then the first five-phone test on production. Next build work: Milestone 4 (measurement, cleanup, rate limits).
+Production has 1,500 real films (PR #5 merged 18 Dec 2026 15:35 UTC; verified: 1,500 served, Playwright 5 passed, 2 skipped). Next: Rigved runs the five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)) and brings the notes back. Then Milestone 4 (measurement, cleanup, rate limits).
 
 ## Deployment (18 Dec 2026)
 
