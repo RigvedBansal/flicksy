@@ -4,21 +4,20 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-1. Rigved reviews and merges pull request #1 (https://github.com/RigvedBansal/flicksy/pull/1). That is the first production release. Then Claude runs the browser tests against production.
-2. Milestone 2 (usable in a hostel) on a new branch: visual design, filters panel, QR and share sheet, inactive-guest handling, host-away fresh room, playback follow-up.
+Milestone 2 (usable in a hostel) on a new branch: visual design, filters panel, QR and share sheet, inactive-guest handling, host-away fresh room, playback follow-up. Rigved can share the pitch PDF (`pitch/Flicksy-vision.pdf`) with friends; the live app still uses fictional demo films.
 
 ## Deployment (18 Dec 2026)
 
 | Piece | State |
 |---|---|
-| GitHub | Private repo `RigvedBansal/flicksy`. `main` = Milestone 1 bootstrap. PR #1 open with deployment setup |
+| GitHub | Private repo `RigvedBansal/flicksy`. PR #1 (deployment setup) merged 18 Dec 2026. CI green on `main` |
 | Supabase | `flicksy-staging` and `flicksy-prod` in Mumbai, migrated, Data API can't see the `app` schema (verified) |
 | Vercel | Project `flicksy`, connected to GitHub, Mumbai region, env vars per environment. Preview of PR #1 is READY, served from `bom1` |
-| Preview verification | Playwright against the preview: 6/6 passed. Test rooms landed in staging; prod has 0 rooms. ~65 ms per database-backed request from Pilani |
-| Production | Nothing deployed yet. Waiting for PR #1 merge |
+| Preview verification | Playwright against the PR #1 preview: 6/6 passed, test rooms landed in staging only. ~65 ms per database-backed request from Rigved's Mac |
+| Production | **Live at https://flicksy-wheat.vercel.app** (merge commit 4627307), served from `bom1`, public without login. Playwright against production: 3/3 passed. (Note: `flicksy.vercel.app` is someone else's project) |
 | CI | GitHub Actions (checks + gitleaks) runs on every PR |
 
-Deployment issue found and fixed: Vercel blocked the first build because commits were authored as the Mac's hostname. This repo now commits as Rigved's GitHub noreply address.
+Deployment issues found and fixed: the gitleaks GitHub Action needed pull-request API access, so CI now runs the gitleaks container read-only. Vercel blocked the first build because commits were authored as the Mac's hostname. This repo now commits as Rigved's GitHub noreply address.
 
 ## Milestone 1 | A complete decision on two devices: DONE (local)
 
@@ -42,6 +41,10 @@ Works on Rigved's Mac against local Postgres. Also verified on a Vercel preview 
 - `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`: clean.
 - All browser tests are simulated (headless Chromium). No physical phone tested yet.
 
+## Pitch for friends
+
+`pitch/Flicksy-vision.pdf` (2 pages, A5), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs`. States plainly that the app is an early pilot with demo films and invents no numbers. The second timeline is labelled as the goal, not a result.
+
 ## Bugs found and fixed during testing
 
 1. Fast taps: replies arriving out of order overwrote newer saved votes in the browser, which disabled Finish. Now each reply updates only its own film, guarded by sequence number.
@@ -53,11 +56,11 @@ Works on Rigved's Mac against local Postgres. Also verified on a Vercel preview 
 - No filters UI, QR, share sheet, inactive-guest exclusion, host-away fresh room or playback question yet (Milestone 2). The service has no exclusion endpoint yet.
 - Demo catalogue only (fictional, labelled DEMO). No importer yet (Milestone 3).
 - No measurement events, cleanup job or rate limiting yet (Milestone 4). The `events` table exists but nothing writes to it.
-- Phones can't reach `localhost`, and previews need a Vercel login, so the five-phone test happens on production after PR #1 merges.
+- No physical-phone test yet. The five-phone test can now run on production.
+- Production contains three test rooms from the post-release browser check (demo traffic, expire after two hours).
 
 ## Open questions for Rigved
 
 1. PostHog: Claude recommends deferring it (DECISIONS.md D-006). Agree or override?
 2. Optional anonymous browser ID for measurement: opt-in (Claude's default) or opt-out with notice?
 3. GitHub Student Developer Pack: claim it so `main` can be protected on the private repo?
-4. Merge PR #1 to make the first production release?
