@@ -20,7 +20,7 @@ Discovery sprint (branch `feat/discovery`, 19 Dec 2026) is in review on a previe
 | Lobby next action, "Start with N", Return to room | `RoomClient.tsx`, `app/page.tsx`, `app/return` | Browser tests |
 | Blinded human review pack | `scripts/blind-decks.ts` → `reports/` | Generated; not yet reviewed |
 
-Checks run 19 Dec 2026 on Rigved's Mac: format, lint, types clean; `npm test` 83 passed (25 new); `npm run test:e2e` 19 passed (12 new: deck control at five widths, nine-film counts, too-few suggestion, lobby action, Return to room, all-Seen rescue for host and guest, all-No recovery, five-person decision); production build OK. All browser tests are simulated (headless Chromium), not physical phones.
+Checks run 19 Dec 2026 on Rigved's Mac: format, lint, types clean; `npm test` 83 passed (25 new); `npm run test:e2e` 19 passed (12 new: deck control at five widths, nine-film counts, too-few suggestion, lobby action, Return to room, all-Seen rescue for host and guest, all-No recovery, five-person decision); production build OK. Preview (staging database, real catalogue): Playwright 15 passed, 2 skipped (local-only database tests), 2 failed only because they asserted demo-catalogue counts; those two now run on the demo catalogue only. The real-data count API returned "Hindi, up to 1 h 40 → 9 films ready". All browser tests are simulated (headless Chromium), not physical phones.
 
 ## Deployment (18 Dec 2026)
 
