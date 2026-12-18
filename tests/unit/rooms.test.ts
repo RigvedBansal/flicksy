@@ -305,3 +305,132 @@ describe("expiry", () => {
     await expectRoomError(rooms.startRound(sql, invite, host.cred), 410, "expired");
   });
 });
+
+describe("absence and follow-up (Milestone 2)", () => {
+  async function threeVoting() {
+    const r = await newRoom();
+    const a = new Browser();
+    const b = new Browser();
+    await join(a, r.invite, "A");
+    await join(b, r.invite, "B");
+    await rooms.startRound(sql, r.invite, r.host.cred);
+    const s = await snap(b, r.invite);
+    return { ...r, a, b, bId: s.me!.id, aId: (await snap(a, r.invite)).me!.id };
+  }
+  const goQuiet = (memberId: string) =>
+    sql`UPDATE app.members SET last_active_at = last_active_at - 60000 WHERE id = ${memberId}`;
+
+  it("host can continue without a quiet guest; their ballot is discarded and results follow", async () => {
+    const { host, invite, a, b, bId } = await threeVoting();
+    // B votes on a few cards, then disappears.
+    const s = await snap(b, invite);
+    await rooms.react(sql, invite, b.cred, {
+      round: 1,
+      movieId: s.round!.movies[0].id,
+      choice: "no",
+      seq: 1,
+      actionId: "b1",
+    });
+    await expectRoomError(
+      rooms.excludeMember(sql, invite, host.cred, { memberId: bId, round: 1 }),
+      409,
+      "still_active",
+    );
+    await goQuiet(bId);
+    expect((await snap(host, invite)).members.find((m) => m.id === bId)!.possiblyDisconnected).toBe(true);
+    await expectRoomError(
+      rooms.excludeMember(sql, invite, a.cred, { memberId: bId, round: 1 }),
+      403,
+      "not_host",
+    );
+    await voteAll(host, invite, () => "fine");
+    await voteAll(a, invite, () => "fine");
+    expect((await snap(host, invite)).phase).toBe("voting");
+    await rooms.excludeMember(sql, invite, host.cred, { memberId: bId, round: 1 });
+    const after = await snap(host, invite);
+    expect(after.phase).toBe("reveal");
+    // B's veto on the first film was discarded, so it can win.
+    expect(after.result!.ranked[0].movieId).toBe(s.round!.movies[0].id);
+    expect(after.round!.rosterSize).toBe(2);
+    const [{ count }] =
+      await sql`SELECT count(*)::int AS count FROM app.reactions r JOIN app.members m ON m.id = r.member_id WHERE m.label = 'B'`;
+    expect(count).toBe(0);
+    // B comes back and is told what happened.
+    const back = await snap(b, invite);
+    expect(back.removedNotice).toBe(true);
+    expect(back.round).toBeNull();
+    await expectRoomError(
+      rooms.react(sql, invite, b.cred, {
+        round: 1,
+        movieId: s.round!.movies[1].id,
+        choice: "want",
+        seq: 9,
+        actionId: "b9",
+      }),
+      403,
+      "removed",
+    );
+  });
+
+  it("never drops below two people", async () => {
+    const r = await newRoom();
+    const g = new Browser();
+    await join(g, r.invite);
+    await rooms.startRound(sql, r.invite, r.host.cred);
+    const gid = (await snap(g, r.invite)).me!.id;
+    await goQuiet(gid);
+    await expectRoomError(
+      rooms.excludeMember(sql, r.invite, r.host.cred, { memberId: gid, round: 1 }),
+      409,
+      "too_few",
+    );
+  });
+
+  it("guests can start a fresh room only once the host is gone 90 s; everyone is pointed to it", async () => {
+    const { host, invite, a, b } = await threeVoting();
+    await rooms
+      .updateSettings(sql, invite, host.cred, { languages: [], maxRuntime: null, mood: null, services: [] })
+      .catch(() => {});
+    await expectRoomError(rooms.freshRoom(sql, invite, a.cred, {}), 409, "wrong_phase");
+    const hostId = (await snap(host, invite)).me!.id;
+    await sql`UPDATE app.members SET last_active_at = last_active_at - 100000 WHERE id = ${hostId}`;
+    expect((await snap(a, invite)).hostAway).toBe(true);
+    const f = await rooms.freshRoom(sql, invite, a.cred, { joinKey: a.joinKey });
+    expect(f.credential).toBeTruthy();
+    a.jar.set(f.roomId, f.credential!);
+    const fresh = await snap(a, f.invite);
+    expect(fresh.me!.isHost).toBe(true);
+    expect(fresh.phase).toBe("lobby");
+    // Second guest gets pointed at the same new room instead of splitting the group.
+    const again = await rooms.freshRoom(sql, invite, b.cred, {});
+    expect(again.invite).toBe(f.invite);
+    expect((await snap(b, invite)).nextInvite).toBe(f.invite);
+    // The old host keeps the old room; nobody was promoted there.
+    expect((await snap(host, invite)).me!.isHost).toBe(true);
+  });
+
+  it("records the host's playback follow-up", async () => {
+    const r = await newRoom();
+    const g = new Browser();
+    await join(g, r.invite);
+    await rooms.startRound(sql, r.invite, r.host.cred);
+    await voteAll(r.host, r.invite, () => "want");
+    await voteAll(g, r.invite, () => "want");
+    const s = await snap(r.host, r.invite);
+    await expectRoomError(rooms.recordFollowup(sql, r.invite, r.host.cred, { answer: "yes" }), 409);
+    await rooms.confirmMovie(sql, r.invite, r.host.cred, { round: 1, movieId: s.result!.ranked[0].movieId });
+    await expectRoomError(rooms.recordFollowup(sql, r.invite, g.cred, { answer: "yes" }), 403);
+    await expectRoomError(
+      rooms.recordFollowup(sql, r.invite, r.host.cred, { answer: "yes", reason: "other" }),
+      400,
+    );
+    await rooms.recordFollowup(sql, r.invite, r.host.cred, { answer: "no", reason: "unavailable" });
+    expect((await snap(r.host, r.invite)).decision).toMatchObject({
+      followup: "no",
+      followupReason: "unavailable",
+    });
+    // A fresh room after deciding copies settings and lets the group follow.
+    const f = await rooms.freshRoom(sql, r.invite, g.cred, {});
+    expect((await snap(r.host, r.invite)).nextInvite).toBe(f.invite);
+  });
+});

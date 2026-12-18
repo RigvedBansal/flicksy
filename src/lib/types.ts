@@ -131,6 +131,8 @@ export interface RoomSnapshot {
   createdAt: number;
   expiresAt: number;
   demo: boolean;
+  /** False when no fresh streaming data exists, so the services filter is hidden. */
+  servicesAvailable: boolean;
   inviteUrl: string;
   hostLabel: string;
   me: {

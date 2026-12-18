@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Flicksy · Five friends. One film. Three minutes.</title>
+    <style>
+      @page {
+        size: 148mm 210mm;
+        margin: 0;
+      }
+      :root {
+        --ink: #17171a;
+        --ink-2: #222226;
+        --line: #3a3a40;
+        --paper: #f4efe4;
+        --muted: #a9a49a;
+        --lime: #c8f560;
+        --display: "Didot", "Bodoni 72", Georgia, serif;
+        --sans: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+        --label: Futura, "Avenir Next Condensed", sans-serif;
+        --mono: "Courier New", monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        width: 148mm;
+        height: 210mm;
+        padding: 11mm 11mm 10mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        display: flex;
+        flex-direction: column;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+
+      /* film sprockets down the edges */
+      .page::before,
+      .page::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 4.2mm;
+        background-image: radial-gradient(circle at center, #2b2b31 0.9mm, transparent 1mm);
+        background-size: 4.2mm 6mm;
+        background-repeat: repeat-y;
+        opacity: 0.9;
+      }
+      .page::before {
+        left: 2.6mm;
+      }
+      .page::after {
+        right: 2.6mm;
+      }
+
+      .label {
+        font-family: var(--label);
+        font-size: 6.6pt;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .lime {
+        color: var(--lime);
+      }
+
+      /* ticket */
+      .ticket {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 3mm;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 26mm;
+      }
+      .ticket::before,
+      .ticket::after {
+        /* side notches */
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 6mm;
+        height: 6mm;
+        margin-top: -3mm;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .ticket::before {
+        left: -3mm;
+      }
+      .ticket::after {
+        right: -3mm;
+      }
+      .ticket .main {
+        padding: 5.5mm 6mm 5mm 7mm;
+      }
+      .ticket .stub {
+        border-left: 0.5mm dashed #b9b3a6;
+        padding: 5mm 4mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+      }
+      .ticket .label {
+        color: #6d685f;
+      }
+      .ticket .serial {
+        font-family: var(--mono);
+        font-size: 7pt;
+        color: #6d685f;
+        letter-spacing: 0.08em;
+      }
+      .admit {
+        font-family: var(--label);
+        font-weight: 700;
+        font-size: 15pt;
+        letter-spacing: 0.12em;
+        line-height: 1;
+      }
+      .admit small {
+        display: block;
+        font-size: 6pt;
+        letter-spacing: 0.3em;
+        margin-top: 1.2mm;
+        font-weight: 400;
+      }
+      .ticket h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 31pt;
+        line-height: 0.98;
+        letter-spacing: -0.01em;
+        margin: 3mm 0 3.5mm;
+      }
+      .ticket h1 em {
+        font-style: italic;
+        background: var(--ink);
+        color: var(--lime);
+        padding: 0 1.5mm;
+        border-radius: 1mm;
+      }
+      .ticket .meta {
+        display: flex;
+        gap: 5mm;
+      }
+      .ticket .meta div {
+        font-family: var(--mono);
+        font-size: 7.5pt;
+      }
+      .ticket .meta span {
+        display: block;
+        font-family: var(--label);
+        font-size: 5.4pt;
+        letter-spacing: 0.25em;
+        color: #6d685f;
+        margin-bottom: 0.6mm;
+      }
+
+      .lede {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 13.5pt;
+        line-height: 1.32;
+        margin: 6mm 1mm 0;
+        color: var(--paper);
+      }
+      .lede b {
+        font-style: normal;
+        font-weight: 400;
+        color: var(--lime);
+      }
+
+      h2 {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 17pt;
+        line-height: 1.1;
+        margin: 2mm 0 3mm;
+      }
+      p {
+        font-size: 8.6pt;
+        line-height: 1.55;
+        color: #ddd7cb;
+      }
+
+      .scene {
+        margin-top: 5.5mm;
+        border-top: 0.3mm solid var(--line);
+        padding-top: 5mm;
+      }
+      .reel {
+        list-style: none;
+        margin-top: 4mm;
+        display: grid;
+        gap: 2.2mm;
+      }
+      .reel li {
+        display: grid;
+        grid-template-columns: 11mm 1fr;
+        align-items: baseline;
+        font-size: 8.6pt;
+        line-height: 1.45;
+        color: #ddd7cb;
+      }
+      .goal {
+        margin-top: 5mm;
+        padding-top: 4mm;
+      }
+      .goal .reel {
+        margin-top: 3mm;
+      }
+      .reel .win {
+        color: var(--lime);
+        font-weight: 600;
+      }
+      .reel li b {
+        font-family: var(--mono);
+        font-weight: 400;
+        color: var(--lime);
+        font-size: 8pt;
+      }
+
+      .foot {
+        margin-top: auto;
+        padding-top: 4mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .wordmark {
+        font-family: var(--display);
+        font-size: 15pt;
+        letter-spacing: 0.01em;
+      }
+      .wordmark i {
+        color: var(--lime);
+        font-style: normal;
+      }
+
+      /* page 2 */
+      .steps {
+        list-style: none;
+        display: grid;
+        gap: 3.4mm;
+        margin-top: 3mm;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 8mm 1fr;
+        gap: 2mm;
+      }
+      .steps .n {
+        font-family: var(--display);
+        font-size: 17pt;
+        line-height: 0.9;
+        color: var(--lime);
+      }
+      .steps h3 {
+        font-family: var(--sans);
+        font-weight: 600;
+        font-size: 9.4pt;
+        margin-bottom: 0.6mm;
+        color: var(--paper);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.4mm;
+        margin-top: 1.6mm;
+      }
+      .chip {
+        font-size: 7pt;
+        font-weight: 600;
+        padding: 1mm 2.4mm;
+        border-radius: 10mm;
+        border: 0.3mm solid #4a4a52;
+        color: var(--paper);
+      }
+      .chip.want {
+        background: var(--lime);
+        color: var(--ink);
+        border-color: var(--lime);
+      }
+      .chip.no {
+        border-color: #e98a7a;
+        color: #f1b0a4;
+      }
+      .chip.seen {
+        border-style: dashed;
+        color: var(--muted);
+      }
+
+      .result {
+        margin: 5mm 0 0;
+        background: var(--ink-2);
+        border: 0.3mm solid var(--line);
+        border-radius: 2.5mm;
+        padding: 4mm 5mm;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 4mm;
+      }
+      .result .title {
+        font-family: var(--display);
+        font-size: 15pt;
+        line-height: 1.05;
+        margin: 1mm 0 1.2mm;
+      }
+      .result p {
+        font-size: 8.2pt;
+      }
+      .result .btn {
+        background: var(--lime);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 7.4pt;
+        padding: 2.2mm 3mm;
+        border-radius: 1.6mm;
+        white-space: nowrap;
+      }
+
+      .rules {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.4mm 5mm;
+        margin-top: 5.5mm;
+      }
+      .rules div {
+        border-left: 0.6mm solid var(--lime);
+        padding-left: 2.6mm;
+      }
+      .rules b {
+        display: block;
+        font-size: 8.4pt;
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .rules span {
+        font-size: 7.6pt;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .ask {
+        margin-top: auto;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 3mm;
+        padding: 5mm 5mm 5mm 6mm;
+        display: grid;
+        grid-template-columns: 1fr 27mm;
+        gap: 5mm;
+        align-items: center;
+      }
+      .ask h2 {
+        color: var(--ink);
+        font-size: 14.5pt;
+        margin: 1mm 0 1.6mm;
+      }
+      .ask p {
+        color: #3b3831;
+        font-size: 7.8pt;
+        line-height: 1.5;
+      }
+      .ask ol {
+        margin: 1.6mm 0 0 3.6mm;
+        font-size: 7.6pt;
+        line-height: 1.5;
+        color: #3b3831;
+      }
+      .ask .label {
+        color: #6d685f;
+      }
+      .qr {
+        text-align: center;
+      }
+      .qr img {
+        width: 27mm;
+        height: 27mm;
+        display: block;
+      }
+      .qr .url {
+        font-family: var(--mono);
+        font-size: 6.2pt;
+        margin-top: 1.6mm;
+        color: var(--ink);
+        word-break: break-all;
+      }
+      .sign {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 9.5pt;
+        margin-top: 2mm;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page">
+      <div class="label" style="display: flex; justify-content: space-between">
+        <span>Flicksy · Pilot programme</span><span>BITS Pilani · 2026</span>
+      </div>
+
+      <div class="ticket" style="margin-top: 6mm">
+        <div class="main">
+          <div class="label">Now showing</div>
+          <h1>Five friends.<br />One film.<br /><em>Three minutes.</em></h1>
+          <div class="meta">
+            <div><span>Show</span>Fri 11:00 PM</div>
+            <div><span>Screen</span>The one laptop</div>
+            <div><span>Seats</span>2 to 6</div>
+          </div>
+        </div>
+        <div class="stub">
+          <div class="admit">ADMIT<small>Everyone</small></div>
+          <div class="serial">No.<br />000001</div>
+          <div class="label" style="font-size: 5.4pt">No signup</div>
+        </div>
+      </div>
+
+      <p class="lede">
+        A fair, private way for a group to pick tonight's movie, so the night ends with <b>pressing play</b>,
+        not another argument.
+      </p>
+
+      <div class="scene">
+        <div class="label">You know this night</div>
+        <h2>Everyone has an opinion.<br />Nobody wants to pick.</h2>
+        <ul class="reel">
+          <li><b>11:02</b><span>"Let's watch something." Someone opens a streaming app.</span></li>
+          <li><b>11:09</b><span>Two want comedy. One refuses horror. One has seen everything.</span></li>
+          <li>
+            <b>11:17</b><span>The loudest friend wins. The quiet one sits through a film they hate.</span>
+          </li>
+          <li><b>11:24</b><span>Still scrolling.</span></li>
+        </ul>
+      </div>
+
+      <div class="scene goal">
+        <div class="label">The same night with Flicksy <span class="lime">· the goal</span></div>
+        <ul class="reel">
+          <li><b>11:02</b><span>One link in the group chat. Everyone joins from their phone.</span></li>
+          <li><b>11:04</b><span>Ten private taps each. Nobody argues out loud.</span></li>
+          <li><b>11:05</b><span class="win">A film nobody refused. Press play.</span></li>
+        </ul>
+      </div>
+
+      <div class="foot">
+        <div class="wordmark">flicksy<i>.</i></div>
+        <div class="label">Turn over →</div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="label">How it works</div>
+      <h2 style="margin-top: 2mm">One link. Ten quick votes. One answer.</h2>
+      <ol class="steps">
+        <li>
+          <div class="n">1</div>
+          <div>
+            <h3>Someone opens a room and drops the link in the group chat</h3>
+            <p>
+              Friends join from their own phones. No app, no account, no contacts. A nickname is optional.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div class="n">2</div>
+          <div>
+            <h3>Everyone privately votes on the same short list</h3>
+            <p>One card at a time. Nobody sees your votes.</p>
+            <div class="chips">
+              <span class="chip no">No</span><span class="chip">Fine by me</span
+              ><span class="chip want">Want this</span><span class="chip seen">Seen it, skip</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="n">3</div>
+          <div>
+            <h3>Flicksy finds the film nobody refused, and says why</h3>
+            <p>No mystery score. Just how many people want it and how many are happy with it.</p>
+          </div>
+        </li>
+        <li>
+          <div class="n">4</div>
+          <div>
+            <h3>The host taps "We're watching this"</h3>
+            <p>Every phone shows the same film. Press play.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="result">
+        <div>
+          <div class="label">Tonight's pick · example</div>
+          <div class="title">Hostel Room 404</div>
+          <p>Three want this and two are happy with it.</p>
+        </div>
+        <div class="btn">We're watching this</div>
+      </div>
+
+      <div class="rules">
+        <div><b>One No is a veto</b><span>If anyone refuses a film, it's out. Quietly.</span></div>
+        <div><b>Votes stay private</b><span>Nobody finds out who vetoed what.</span></div>
+        <div><b>No fake match %</b><span>Real counts you can check, nothing invented.</span></div>
+        <div><b>It picks, then gets out of the way</b><span>No feeds, no profiles, no streaming.</span></div>
+      </div>
+
+      <div class="ask">
+        <div>
+          <div class="label">Early pilot · help me test it</div>
+          <h2>Try it on your next movie night.</h2>
+          <p>
+            The room works today with made-up demo films. Real Hindi and English films are next. Then tell me
+            honestly:
+          </p>
+          <ol>
+            <li>Where did you feel like closing the link?</li>
+            <li>What did you actually end up watching?</li>
+            <li>Who would you send this to next?</li>
+          </ol>
+          <div class="sign">— Rigved</div>
+        </div>
+        <div class="qr">
+          <img src="qr.svg" alt="QR code linking to flicksy-wheat.vercel.app" />
+          <div class="url">flicksy-wheat<br />.vercel.app</div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
