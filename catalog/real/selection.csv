@@ -1,0 +1,104 @@
+id,title,year,language,genres,moods,tags,blurb,franchise
+hi-3-idiots,3 Idiots,2009,hi,comedy;drama,laugh;feelgood;think,College;Friendship,Three engineering students take on a rigid college system and a director who measures life in ranks.,
+hi-dil-chahta-hai,Dil Chahta Hai,2001,hi,comedy;drama;romance,feelgood;laugh,Friendship;Coming of age,Three inseparable college friends drift apart as love and adulthood pull them in different directions.,
+hi-znmd,Zindagi Na Milegi Dobara,2011,hi,comedy;drama;adventure,feelgood;laugh,Road trip;Friendship,Three old friends take a bachelor trip through Spain where each has to face one fear.,
+hi-andhadhun,Andhadhun,2018,hi,thriller;crime;comedy,thrill,Dark comedy;Twisty,A pianist who pretends to be blind walks into a crime he was never supposed to see.,
+hi-kahaani,Kahaani,2012,hi,thriller;mystery,thrill,Kolkata;Missing person,A pregnant woman searches Kolkata during Durga Puja for a husband nobody remembers.,
+hi-drishyam,Drishyam,2015,hi,thriller;crime;drama,thrill,Family;Cat and mouse,A cable operator who learned everything from movies must shield his family from a police inquiry.,drishyam
+hi-drishyam-2,Drishyam 2,2022,hi,thriller;crime;drama,thrill,Sequel;Cat and mouse,Years later the case is reopened and a quiet family man is pulled back under suspicion.,drishyam
+hi-queen,Queen,2014,hi,comedy;drama,feelgood;laugh,Solo trip;Self-discovery,"Dumped days before her wedding, a Delhi woman goes on her honeymoon alone.",
+hi-piku,Piku,2015,hi,comedy;drama,feelgood;laugh,Family;Road trip,An architect drives her cranky father from Delhi to Kolkata with a reluctant taxi owner.,
+hi-chak-de,Chak De! India,2007,hi,sports;drama,feelgood,Hockey;Underdog,A disgraced coach shapes a squabbling women's hockey team into a side that can win.,
+hi-dangal,Dangal,2016,hi,sports;drama,feelgood,Wrestling;Family,A former wrestler trains his daughters for the sport against the wishes of his village.,
+hi-lagaan,Lagaan,2001,hi,sports;drama;musical,feelgood,Cricket;Period,Villagers bet their taxes on a cricket match against their colonial rulers.,
+hi-swades,Swades,2004,hi,drama,think;feelgood,Homecoming;Village,A NASA scientist returns to India to find his old nanny and finds a village that needs him.,
+hi-taare-zameen-par,Taare Zameen Par,2007,hi,drama;family,feelgood;think,Childhood;Teacher,An art teacher realises a struggling eight-year-old is not lazy but dyslexic.,
+hi-munna-bhai,Munna Bhai M.B.B.S.,2003,hi,comedy;drama,laugh;feelgood,Hospital;Gangster,A lovable Mumbai don enrols in medical college to keep a promise to his father.,munna-bhai
+hi-lage-raho,Lage Raho Munna Bhai,2006,hi,comedy;drama,laugh;feelgood,Gandhigiri;Gangster,Munna starts seeing Gandhi and tries solving everyone's problems with non-violence.,munna-bhai
+hi-hera-pheri,Hera Pheri,2000,hi,comedy;crime,laugh,Broke trio;Kidnap call,Three broke men intercept a ransom call and decide they deserve the money.,hera-pheri
+hi-phir-hera-pheri,Phir Hera Pheri,2006,hi,comedy;crime,laugh,Sequel;Get-rich scheme,The trio gets rich then loses everything chasing a deal that is too good to be true.,hera-pheri
+hi-andaz-apna-apna,Andaz Apna Apna,1994,hi,comedy,laugh,Cult classic;Rivals,Two slackers compete to marry an heiress and stumble into a kidnapping plot.,
+hi-jab-we-met,Jab We Met,2007,hi,romance;comedy,feelgood;laugh,Train journey;Opposites,A heartbroken businessman follows a chatty stranger off a train and into her life.,
+hi-yjhd,Yeh Jawaani Hai Deewani,2013,hi,romance;comedy;drama,feelgood,Trek;Friendship,A trek in the mountains ties a wanderer and a studious doctor together for years.,
+hi-ddlj,Dilwale Dulhania Le Jayenge,1995,hi,romance;drama;musical,feelgood,Classic;Wedding,Two young travellers fall in love in Europe but her father has already promised her elsewhere.,
+hi-kkhh,Kuch Kuch Hota Hai,1998,hi,romance;drama;musical,feelgood,College;Love triangle,A girl reads her late mother's letters and sets out to reunite her father with an old friend.,
+hi-gangs-wasseypur,Gangs of Wasseypur,2012,hi,crime;drama;action,thrill,Revenge saga;Coal town,A blood feud over three generations in a coal mining town in Jharkhand.,
+hi-tumbbad,Tumbbad,2018,hi,horror;mystery,scare,Folk horror;Greed,A man returns again and again to a cursed family treasure guarded by something hungry.,
+hi-stree,Stree,2018,hi,horror;comedy,laugh;scare,Small town;Ghost,A town's men hide indoors at night from a ghost who calls them by name.,stree
+hi-stree-2,Stree 2,2024,hi,horror;comedy,laugh;scare,Sequel;Ghost,Chanderi faces a new headless terror and the old gang reunites to fight it.,stree
+hi-bhool-bhulaiyaa,Bhool Bhulaiyaa,2007,hi,horror;comedy;mystery,laugh;scare,Haunted palace;Psychiatrist,A family moves into a palace with a locked room and a psychiatrist gets curious.,bhool-bhulaiyaa
+hi-badhaai-ho,Badhaai Ho,2018,hi,comedy;drama,laugh;feelgood,Family;Awkward news,A grown man is mortified to learn his middle-aged mother is pregnant.,
+hi-vicky-donor,Vicky Donor,2012,hi,comedy;romance,laugh,Delhi;Unusual job,A carefree Delhi man becomes a star sperm donor and has to hide it from his new wife.,
+hi-pk,PK,2014,hi,comedy;drama;sci-fi,laugh;think,Alien;Satire,A stranded alien asks awkward questions about religion while searching for his lost remote.,
+hi-barfi,Barfi!,2012,hi,romance;comedy;drama,feelgood,Darjeeling;Silent hero,A charming deaf and mute man in Darjeeling wins hearts in two very different love stories.,
+hi-english-vinglish,English Vinglish,2012,hi,drama;comedy,feelgood,New York;Language class,A homemaker secretly takes an English course in New York to earn her family's respect.,
+hi-tanu-weds-manu,Tanu Weds Manu,2011,hi,romance;comedy,laugh;feelgood,Wedding;Small town,A shy NRI doctor falls for a wild Kanpur woman who wants nothing to do with him.,
+hi-rang-de-basanti,Rang De Basanti,2006,hi,drama,think,Students;Awakening,College friends acting in a film about freedom fighters start to see their own country differently.,
+hi-uri,Uri: The Surgical Strike,2019,hi,action;thriller,thrill,Army;True events,An Indian Army officer leads a covert strike after an attack on a base.,
+hi-shershaah,Shershaah,2021,hi,action;drama,thrill,Kargil;Biopic,The life of Captain Vikram Batra from training to the heights of Kargil.,
+hi-war,War,2019,hi,action;thriller,thrill,Chase;Spy,An agent is sent to hunt down his former mentor who seems to have gone rogue.,
+hi-pathaan,Pathaan,2023,hi,action;thriller,thrill,Spy;Blockbuster,An exiled agent comes back to stop a mercenary group targeting India.,
+hi-jawan,Jawan,2023,hi,action;thriller,thrill,Vigilante;Mass,A man leads a group of women in daring heists that expose a corrupt system.,
+hi-12th-fail,12th Fail,2023,hi,drama;sports,feelgood;think,True story;Exam grind,A boy from Chambal who failed school chases the civil services exam in Delhi.,
+hi-laapataa-ladies,Laapataa Ladies,2024,hi,comedy;drama,feelgood;laugh,Village;Mix-up,Two veiled brides get swapped on a train and one husband goes looking for his.,
+hi-masaan,Masaan,2015,hi,drama;romance,think,Varanasi;Grief,Two stories on the ghats of Varanasi about love and shame and starting again.,
+hi-udaan,Udaan,2010,hi,drama,think,Coming of age;Father and son,Expelled from boarding school a teenager returns home to a harsh father in Jamshedpur.,
+hi-wake-up-sid,Wake Up Sid,2009,hi,drama;comedy;romance,feelgood,Mumbai;Growing up,A spoilt college kid learns to stand on his own after befriending a writer new to Mumbai.,
+hi-rock-on,Rock On!!,2008,hi,drama;musical,feelgood,Band;Reunion,Four friends from a college rock band reunite years after their dreams fell apart.,
+hi-kai-po-che,Kai Po Che!,2013,hi,drama;sports,think,Friendship;Cricket,Three friends in Ahmedabad start a cricket academy as politics closes in.,
+hi-special-26,Special 26,2013,hi,crime;thriller,thrill,Con artists;Heist,A gang posing as tax officers stage raids on the rich in 1980s India.,
+hi-a-wednesday,A Wednesday!,2008,hi,thriller,thrill,Mumbai;Countdown,A caller threatens to set off bombs across Mumbai unless the police meet his demands.,
+hi-talvar,Talvar,2015,hi,crime;drama;mystery,think,True case;Investigation,Two investigations of the same double murder reach completely different conclusions.,
+hi-gully-boy,Gully Boy,2019,hi,drama;musical,feelgood,Hip hop;Mumbai,A young man from Dharavi finds his voice in Mumbai's underground rap scene.,
+en-inception,Inception,2010,en,sci-fi;thriller;action,thrill;think,Dreams;Heist,A thief who steals secrets through dreams is hired to plant an idea instead.,
+en-interstellar,Interstellar,2014,en,sci-fi;drama;adventure,think,Space;Father and daughter,A pilot leaves his family to search for a new home for humanity beyond a wormhole.,
+en-dark-knight,The Dark Knight,2008,en,action;crime;thriller,thrill,Superhero;Villain,Batman faces a criminal who wants Gotham to tear itself apart.,batman
+en-shawshank,The Shawshank Redemption,1994,en,drama;crime,think;feelgood,Prison;Hope,A banker sentenced to life in prison holds on to hope over two decades.,
+en-forrest-gump,Forrest Gump,1994,en,drama;comedy;romance,feelgood,Life story;Americana,A kind man with a simple view of life drifts through decades of American history.,
+en-social-network,The Social Network,2010,en,drama,think,Startup;Lawsuits,The founding of Facebook told through the lawsuits that followed it.,
+en-knives-out,Knives Out,2019,en,mystery;comedy;crime,thrill;laugh,Whodunit;Family feud,A detective investigates the death of a crime novelist with a family full of suspects.,knives-out
+en-glass-onion,Glass Onion,2022,en,mystery;comedy;crime,laugh;thrill,Whodunit;Private island,A tech billionaire's murder-mystery party on his island turns into a real case.,knives-out
+en-gone-girl,Gone Girl,2014,en,thriller;mystery;crime,thrill,Marriage;Missing person,On their anniversary a woman disappears and her husband becomes the main suspect.,
+en-get-out,Get Out,2017,en,horror;thriller,scare;think,Social horror;Meet the parents,A weekend visit to his girlfriend's family turns into something much stranger.,
+en-a-quiet-place,A Quiet Place,2018,en,horror;sci-fi;thriller,scare;thrill,Silence;Creatures,A family survives on a farm in silence because the creatures hunt by sound.,a-quiet-place
+en-conjuring,The Conjuring,2013,en,horror,scare,Haunted house;True case,Paranormal investigators help a family terrorised in their farmhouse.,conjuring
+en-hereditary,Hereditary,2018,en,horror;mystery,scare,Family;Slow dread,After their grandmother's death a family uncovers frightening secrets about their lineage.,
+en-mad-max,Mad Max: Fury Road,2015,en,action;adventure;sci-fi,thrill,Chase;Desert,A drifter joins a rebel driver fleeing a warlord across the wasteland.,
+en-john-wick,John Wick,2014,en,action;thriller;crime,thrill,Revenge;Hitman,A retired hitman goes back to work after gangsters take everything left from his wife.,john-wick
+en-top-gun-maverick,Top Gun: Maverick,2022,en,action;drama,thrill;feelgood,Fighter jets;Mentor,A veteran pilot trains young aviators for a near-impossible mission.,top-gun
+en-mission-impossible-fallout,Mission: Impossible – Fallout,2018,en,action;thriller;adventure,thrill,Spy;Stunts,Ethan Hunt races to recover stolen plutonium after a mission goes wrong.,mission-impossible
+en-avengers-endgame,Avengers: Endgame,2019,en,action;adventure;sci-fi,thrill,Superhero;Finale,The surviving Avengers attempt one last plan to undo a catastrophe.,mcu
+en-spider-verse,Spider-Man: Into the Spider-Verse,2018,en,animation;action;adventure,feelgood;thrill,Superhero;Multiverse,A Brooklyn teen gains spider powers and meets Spider-People from other dimensions.,spider-verse
+en-inside-out,Inside Out,2015,en,animation;family;comedy,feelgood;think,Emotions;Growing up,The emotions inside an eleven-year-old's head try to steer her through a big move.,inside-out
+en-coco,Coco,2017,en,animation;family;musical,feelgood,Music;Afterlife,A boy who dreams of music ends up in the Land of the Dead and meets his ancestors.,
+en-up,Up,2009,en,animation;adventure;family,feelgood,Balloons;Old and young,An old man ties balloons to his house and floats off with a stowaway scout.,
+en-toy-story,Toy Story,1995,en,animation;family;comedy,feelgood;laugh,Toys;Friendship,A cowboy doll feels threatened when a shiny space ranger becomes the favourite toy.,toy-story
+en-shrek,Shrek,2001,en,animation;comedy;family,laugh;feelgood,Fairy tale;Parody,A grumpy ogre agrees to rescue a princess to get his swamp back.,shrek
+en-superbad,Superbad,2007,en,comedy,laugh,High school;Party,Two best friends try to score alcohol for a party before going to different colleges.,
+en-hangover,The Hangover,2009,en,comedy,laugh,Vegas;Missing groom,Three groomsmen wake up in Las Vegas with no memory and no groom.,hangover
+en-21-jump-street,21 Jump Street,2012,en,comedy;action;crime,laugh,Undercover;Buddy cops,Two bumbling cops go undercover as high school students to bust a drug ring.,jump-street
+en-mean-girls,Mean Girls,2004,en,comedy,laugh,High school;Cliques,A new girl infiltrates the most popular clique at school and starts to become one of them.,
+en-crazy-rich-asians,Crazy Rich Asians,2018,en,romance;comedy,feelgood;laugh,Singapore;Family,A professor meets her boyfriend's family in Singapore and learns how rich they really are.,
+en-la-la-land,La La Land,2016,en,romance;musical;drama,feelgood,Los Angeles;Dreamers,A jazz pianist and an aspiring actress fall in love while chasing their dreams.,
+en-about-time,About Time,2013,en,romance;comedy;drama,feelgood,Time travel;Family,A young man learns he can travel back in time and uses it to find love.,
+en-notting-hill,Notting Hill,1999,en,romance;comedy,feelgood;laugh,London;Celebrity,A London bookshop owner falls for the most famous actress in the world.,
+en-grand-budapest,The Grand Budapest Hotel,2014,en,comedy;adventure;crime,laugh,Quirky;Caper,A legendary concierge and his lobby boy get caught up in a stolen painting caper.,
+en-whiplash,Whiplash,2014,en,drama;musical,thrill;think,Jazz;Obsession,A young drummer is pushed to his limits by a ruthless music teacher.,
+en-the-prestige,The Prestige,2006,en,mystery;thriller;drama,thrill;think,Magicians;Rivalry,Two rival magicians in Victorian London go to dangerous lengths to outdo each other.,
+en-shutter-island,Shutter Island,2010,en,mystery;thriller,thrill,Asylum;Twisty,A marshal investigates a disappearance at a hospital for the criminally insane.,
+en-the-martian,The Martian,2015,en,sci-fi;adventure;drama,feelgood;think,Mars;Survival,An astronaut stranded on Mars has to science his way to survival.,
+en-gravity,Gravity,2013,en,sci-fi;thriller,thrill,Space;Survival,Two astronauts are left adrift after debris destroys their shuttle.,
+en-avatar,Avatar,2009,en,sci-fi;action;adventure,thrill,Alien world;Spectacle,A paralysed marine is sent to an alien moon and comes to side with its people.,avatar
+en-jurassic-park,Jurassic Park,1993,en,sci-fi;adventure;thriller,thrill,Dinosaurs;Theme park,A theme park of cloned dinosaurs goes badly wrong during a preview weekend.,jurassic
+en-oppenheimer,Oppenheimer,2023,en,drama;thriller,think,Biopic;History,The physicist who led the building of the atomic bomb and what it cost him.,
+en-barbie,Barbie,2023,en,comedy;adventure,laugh;think,Satire;Pink,Barbie leaves her perfect world for the real one after an existential crisis.,
+en-dune,Dune,2021,en,sci-fi;adventure;drama,thrill;think,Desert planet;Epic,A young heir is sent to the most dangerous planet in the universe.,dune
+en-everything-everywhere,Everything Everywhere All at Once,2022,en,sci-fi;comedy;action,laugh;think,Multiverse;Family,A laundromat owner discovers she must connect with versions of herself across universes.,
+en-green-book,Green Book,2018,en,drama;comedy,feelgood;think,Road trip;Friendship,A bouncer drives a classical pianist through the American South in the 1960s.,
+en-ford-v-ferrari,Ford v Ferrari,2019,en,sports;drama,thrill;feelgood,Racing;True story,A car designer and a driver build a Ford to beat Ferrari at Le Mans.,
+en-moneyball,Moneyball,2011,en,sports;drama,think,Baseball;Data,A baseball manager rebuilds his team on a tiny budget using statistics.,
+en-the-wolf-of-wall-street,The Wolf of Wall Street,2013,en,comedy;crime;drama,laugh,Excess;True story,A stockbroker's rise on Wall Street is fuelled by fraud and wild parties.,
+en-catch-me-if-you-can,Catch Me If You Can,2002,en,crime;comedy;drama,feelgood,Con artist;Chase,A teenage con man poses as a pilot and doctor while an FBI agent closes in.,
+en-the-truman-show,The Truman Show,1998,en,comedy;drama;sci-fi,think,Reality TV;Satire,A man slowly realises his whole life is a television show.,
+en-zootopia,Zootopia,2016,en,animation;comedy;family,laugh;feelgood,Buddy cops;Animal city,A rookie bunny cop teams up with a con artist fox to crack a case.,
+en-the-lion-king,The Lion King,1994,en,animation;family;musical,feelgood,Classic;Coming of age,A lion cub runs from his kingdom after a tragedy and must return to claim it.,lion-king

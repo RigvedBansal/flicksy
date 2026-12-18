@@ -15,7 +15,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 ## Try it
 
 1. Open the live link on a laptop, type a name, press **Start a movie night**.
-2. Press **Invite friends** to share the link to WhatsApp, or let friends in the room scan the QR code. They press **Join**. Filters (language, length, mood) are optional.
+2. Press **Invite friends** to share the link to WhatsApp, or let friends in the room scan the QR code. They press **Join**. Filters (language, length, mood, genres to include or rule out, release era) are optional and show how many films are left.
 3. The host presses **Start voting**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**.
 

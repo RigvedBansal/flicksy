@@ -31,6 +31,16 @@ export default function Home() {
           app or signup.
         </p>
         <p>For 2 to 6 people. Rooms close after two hours.</p>
+        {!catalog.demo && (
+          <p className="credit">
+            Film details and posters from{" "}
+            <a href="https://www.themoviedb.org" rel="noopener noreferrer" target="_blank">
+              TMDB
+            </a>
+            . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB. We
+            haven&apos;t checked where films are streaming.
+          </p>
+        )}
       </footer>
     </main>
   );

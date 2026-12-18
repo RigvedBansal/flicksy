@@ -45,6 +45,32 @@ export type Genre = (typeof GENRES)[number];
 
 export const RUNTIME_OPTIONS = [100, 120, 150] as const;
 
+/** Release eras. A film with an unknown year never matches an era filter. */
+export const ERAS = {
+  new: { label: "2015 onwards", from: 2015, to: 9999 },
+  modern: { label: "2000 to 2014", from: 2000, to: 2014 },
+  classic: { label: "Before 2000", from: 0, to: 1999 },
+} as const;
+export type Era = keyof typeof ERAS;
+
+/** Genres offered in the filters, with friendly names. */
+export const GENRE_LABELS: Partial<Record<Genre, string>> = {
+  comedy: "Comedy",
+  drama: "Drama",
+  romance: "Romance",
+  thriller: "Thriller",
+  crime: "Crime",
+  mystery: "Mystery",
+  action: "Action",
+  adventure: "Adventure",
+  horror: "Horror",
+  "sci-fi": "Sci-fi",
+  animation: "Animation",
+  family: "Family",
+  sports: "Sports",
+  musical: "Musical",
+};
+
 export type Choice = "no" | "fine" | "want" | "seen";
 export const CHOICES: Choice[] = ["no", "fine", "want", "seen"];
 
@@ -81,9 +107,28 @@ export interface RoomSettings {
   mood: Mood | null;
   /** Subscription services on the shared screen, any-of. Empty means any. */
   services: Service[];
+  /** Only films with at least one of these genres. Empty means any. */
+  genres: Genre[];
+  /** Never films with any of these genres ("not tonight"). */
+  avoidGenres: Genre[];
+  /** Release eras, any-of. Empty means any. */
+  eras: Era[];
 }
 
-export const DEFAULT_SETTINGS: RoomSettings = { languages: [], maxRuntime: null, mood: null, services: [] };
+export const DEFAULT_SETTINGS: RoomSettings = {
+  languages: [],
+  maxRuntime: null,
+  mood: null,
+  services: [],
+  genres: [],
+  avoidGenres: [],
+  eras: [],
+};
+
+/** Rooms created before a filter existed store fewer keys; fill in the defaults. */
+export function normalizeSettings(s: Partial<RoomSettings> | null | undefined): RoomSettings {
+  return { ...DEFAULT_SETTINGS, ...(s ?? {}) };
+}
 
 export type Phase = "lobby" | "voting" | "reveal" | "recovery" | "decided" | "expired" | "closed";
 
@@ -118,7 +163,7 @@ export interface MemberView {
 export interface DeckLimit {
   eligibleCount: number;
   /** Which filter is limiting most, if any. */
-  filter: "languages" | "maxRuntime" | "services" | "previous" | null;
+  filter: "languages" | "maxRuntime" | "services" | "genres" | "avoidGenres" | "eras" | "previous" | null;
   /** How many films would be available if that filter were removed. */
   withoutFilter: number | null;
   message: string;

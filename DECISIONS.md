@@ -89,3 +89,16 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Date** 18 Dec 2026 · **By** Claude
 **Decision** Only the host can exclude a guest, only during voting, only after 45 s of server-measured inactivity, and never below two people. The guest's reactions are deleted, not hidden. A fresh room (after a decision, or by a guest once the host is gone 90 s) copies settings, starts with the creator as host, and records `next_invite` on the old room so the group lands in one place instead of splitting.
 **Why** Matches the CLAUDE.md rules on absence while avoiding two guests creating two competing rooms.
+
+### D-013 · More filters, kept folded away
+
+**Date** 18 Dec 2026 · **By** Rigved asked for more comprehensive filters; Claude chose which
+**Decision** Added genres as one tap-cycling list (include → rule out → clear), release era (2015 onwards, 2000–2014, before 2000) and a live "N films match" count pinned at the top of the panel. Included genres are alternatives. A ruled-out genre removes any film that has it. An unknown year never passes an era filter. Old rooms without these keys get defaults.
+**Claude's caution** Every filter is a reason to fiddle before sharing the link, and strict combinations empty a ~100-film catalogue quickly. The panel stays collapsed with defaults, and the live count shows the cost of each tap.
+**Rejected** Age ratings, critic scores and popularity: we have no licensed or verified source and must not invent them. Cast and director search: too slow for a 3-minute decision.
+**Revisit** After the five-phone test, check which filters hosts actually touch.
+
+### D-014 · Real catalogue is the default
+
+**Date** 18 Dec 2026 · **By** Claude, at Rigved's request for real films
+**Decision** `catalog/real/selection.csv` holds 103 hand-picked Hindi and English films with blurbs written by Claude. `npm run catalog:import -- catalog/real/selection.csv --tmdb` adds only TMDB id, runtime and poster path and writes `catalog/real/catalog.json`, which the app uses unless `FLICKSY_CATALOG=demo` (all tests). TMDB terms checked 18 Dec 2026 (last updated 20 Oct 2023): at most six months of caching (we refresh at 150 days), attribution with the terms' wording, no use with AI systems. So the importer writes TMDB data straight to disk and prints only counts. Posters load from image.tmdb.org. Streaming availability stays unknown.

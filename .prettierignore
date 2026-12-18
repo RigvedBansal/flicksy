@@ -6,3 +6,5 @@ playwright-report
 package-lock.json
 next-env.d.ts
 *.md
+catalog/real/*.json
+catalog/real/import-report.md

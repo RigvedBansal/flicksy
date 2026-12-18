@@ -44,6 +44,14 @@ test("filters on create, QR, layout at 320 / 390 / desktop", async ({ browser })
   await page.getByRole("button", { name: "Hindi" }).click();
   await page.getByRole("button", { name: "2 h", exact: true }).click();
   await expect(page.getByText("Hindi · Up to 120 min")).toBeVisible();
+  // Genres: tap once to include, twice to rule out; the live count follows.
+  const count = page.locator(".filters .count");
+  await expect(count).toHaveText(/films? match|No films match/);
+  await page.getByRole("button", { name: "Horror. Tap to include." }).click();
+  await page.getByRole("button", { name: "Horror: included. Tap to rule out." }).click();
+  await expect(page.getByRole("button", { name: "Horror: ruled out. Tap to clear." })).toBeVisible();
+  await expect(page.getByText("Hindi · Up to 120 min · No horror")).toBeVisible();
+  await page.getByRole("button", { name: "Horror: ruled out. Tap to clear." }).click();
   await page.getByRole("button", { name: "Start a movie night" }).click();
   await expect(page.getByRole("heading", { name: "Who's watching?" })).toBeVisible();
   await noSideScroll(page);
