@@ -154,3 +154,11 @@ Sources: [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), 
 ## Catalogue setting (18 Dec 2026)
 
 `FLICKSY_CATALOG` is no longer set on Vercel (removed from Preview and Production with Rigved's approval), so deployments use the real catalogue `catalog/real/catalog.json`. Tests set `FLICKSY_CATALOG=demo` themselves. The TMDB credential lives only in `~/.config/flicksy/secrets.env` on Rigved's Mac. The app never calls TMDB at runtime; posters load from image.tmdb.org.
+
+## Daily cleanup (Milestone 4)
+
+Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `vercel.json`. Vercel sends `Authorization: Bearer $CRON_SECRET`, and the route refuses without it. Hobby plan crons run once a day, at some point within the scheduled hour. To run it by hand against a database: `DATABASE_URL=... npm run db:cleanup`. Check results in Vercel → Logs, filtered to `[flicksy] cleanup`.
+
+## Measurement
+
+`DATABASE_URL=<prod session URL from ~/.config/flicksy/secrets.env> npm run report -- --days 7` (read only). Set `FLICKSY_TRAFFIC=pilot` on Vercel Production when the real pilot starts. Until then, production rooms count as `internal`.

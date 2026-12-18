@@ -1,3 +1,4 @@
+import { clientAddress, rateLimit } from "@/server/ratelimit";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSql } from "@/server/db";
 import * as rooms from "@/server/rooms";
@@ -32,6 +33,7 @@ const ACTIONS: Record<string, Handler> = {
   close: (s, i, c) => rooms.closeRoom(s, i, c),
   exclude: (s, i, c, b) => rooms.excludeMember(s, i, c, b),
   followup: (s, i, c, b) => rooms.recordFollowup(s, i, c, b),
+  provider: (s, i, c) => rooms.recordProviderClick(s, i, c),
 };
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ invite: string; action: string }> }) {
@@ -46,6 +48,11 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ invite: st
   let cred = credentialReader(req);
   let newCredential: { roomId: string; credential: string } | null = null;
   try {
+    await rateLimit(
+      sql,
+      action === "join" ? "join" : action === "fresh" ? "create" : "write",
+      clientAddress(req.headers),
+    );
     const body = await readJson(req);
     if (action === "fresh") {
       const f = await rooms.freshRoom(sql, invite, cred, body);

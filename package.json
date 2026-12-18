@@ -17,7 +17,9 @@
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:reset": "tsx --env-file-if-exists=.env.local scripts/migrate.ts --reset",
     "catalog:import": "tsx scripts/import-catalog.ts",
-    "catalog:discover": "tsx scripts/discover-catalog.ts"
+    "catalog:discover": "tsx scripts/discover-catalog.ts",
+    "db:cleanup": "tsx --env-file-if-exists=.env.local scripts/cleanup.ts",
+    "report": "tsx --env-file-if-exists=.env.local scripts/report.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
