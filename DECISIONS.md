@@ -76,3 +76,16 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Why** Smallest setup that gives per-branch previews, a separate production database and no secrets in Git.
 **Rejected** Running migrations from GitHub Actions (would need database secrets in GitHub). Unprotected previews (anyone with a preview URL could write to staging).
 **Caveat** The initial commit went straight to `main` as a one-time bootstrap. Everything after goes through pull requests.
+
+### D-011 · No live updates after a film is confirmed
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** Polling stops once a room is decided, as CLAUDE.md says. If someone then starts a fresh room, the others see "Join the next room" the next time they open or refresh the page, not instantly.
+**Why** After confirming, phones go down and the film starts. Keeping five phones polling for two hours costs serverless invocations on the free tier for a rare case. The person starting the fresh room can also just share its link.
+**Revisit** If the five-phone test shows people expect the next room to appear on its own.
+
+### D-012 · Continue-without and fresh rooms
+
+**Date** 18 Dec 2026 · **By** Claude
+**Decision** Only the host can exclude a guest, only during voting, only after 45 s of server-measured inactivity, and never below two people. The guest's reactions are deleted, not hidden. A fresh room (after a decision, or by a guest once the host is gone 90 s) copies settings, starts with the creator as host, and records `next_invite` on the old room so the group lands in one place instead of splitting.
+**Why** Matches the CLAUDE.md rules on absence while avoiding two guests creating two competing rooms.

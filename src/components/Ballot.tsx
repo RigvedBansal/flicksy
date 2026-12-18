@@ -158,59 +158,121 @@ export default function Ballot({
 
   const movie = movies[index];
   const allDone = answered === movies.length && Object.keys(pending).length === 0;
+  const nextPoster = movies[index + 1]?.poster;
 
   return (
-    <section aria-label="Your private ballot">
-      <p className="muted">
-        {Math.min(index + 1, movies.length)} of {movies.length} · your votes are hidden from others
-      </p>
+    <section className="ballot" aria-label="Your private ballot">
+      {/* Preload only the next poster; a slow image never blocks a vote. */}
+      {nextPoster && <link rel="preload" as="image" href={nextPoster} />}
+      <div className="progress">
+        <span>
+          <strong>
+            {Math.min(index + 1, movies.length)} of {movies.length}
+          </strong>
+        </span>
+        <span>Your votes are hidden</span>
+      </div>
+      <div className="bar" aria-hidden="true">
+        <i style={{ width: `${(answered / movies.length) * 100}%` }} />
+      </div>
       {failedCount > 0 && (
-        <p className="error" role="alert">
-          {failedCount} choice{failedCount === 1 ? "" : "s"} didn&apos;t save.{" "}
-          <button onClick={retryAll}>Retry</button>
-        </p>
-      )}
-      {movie ? (
-        <div className="card" key={movie.id}>
-          <h2 style={{ margin: "0 0 4px" }}>{movie.title}</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            {[
-              movie.year,
-              movie.language ? (LANGUAGES[movie.language as keyof typeof LANGUAGES] ?? movie.language) : null,
-              movie.runtime ? `${movie.runtime} min` : null,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-          <p className="muted">{movie.tags.join(" · ")}</p>
-          <p>{movie.blurb}</p>
-          <div role="group" aria-label={`Your vote for ${movie.title}`}>
-            <button onClick={() => choose("no")}>{LABELS.no}</button>
-            <button onClick={() => choose("fine")}>{LABELS.fine}</button>
-            <button onClick={() => choose("want")}>{LABELS.want}</button>
-            <br />
-            <button onClick={() => choose("seen")}>{LABELS.seen}</button>
-          </div>
-          {index === 0 && (
-            <p className="muted">No means you won&apos;t watch it. Happy to rewatch? Pick Fine or Want.</p>
-          )}
-        </div>
-      ) : (
-        <div className="card">
-          <p>That&apos;s all {movies.length}.</p>
-          <button onClick={finish} disabled={!allDone || submitting}>
-            {submitting ? "Sending…" : sendingCount > 0 ? "Saving…" : "Finish voting"}
+        <div className="notice" role="alert">
+          <span className="error">
+            {failedCount} vote{failedCount === 1 ? "" : "s"} didn&apos;t save.
+          </span>
+          <button className="btn small" onClick={retryAll}>
+            Retry
           </button>
         </div>
       )}
-      <button onClick={undo} disabled={index === 0}>
-        Undo
-      </button>
+      {movie ? (
+        <>
+          <article className="film" key={movie.id} aria-label={movie.title}>
+            <Poster title={movie.title} src={movie.poster} year={movie.year} />
+            <div>
+              <h2>{movie.title}</h2>
+              <p className="meta">
+                {[
+                  movie.year,
+                  movie.language
+                    ? (LANGUAGES[movie.language as keyof typeof LANGUAGES] ?? movie.language)
+                    : null,
+                  movie.runtime ? `${movie.runtime} min` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+            <div className="tags">
+              {movie.tags.slice(0, 2).map((t) => (
+                <span className="tag" key={t}>
+                  {t}
+                </span>
+              ))}
+            </div>
+            <p className="blurb">{movie.blurb}</p>
+          </article>
+          <div className="votes">
+            {index === 0 && (
+              <p className="explain">
+                No means you won&apos;t watch it. Happy to rewatch? Pick Fine or Want.
+              </p>
+            )}
+            <div className="vote3" role="group" aria-label={`Your vote for ${movie.title}`}>
+              <button className="vote no" onClick={() => choose("no")}>
+                {LABELS.no}
+              </button>
+              <button className="vote fine" onClick={() => choose("fine")}>
+                {LABELS.fine}
+              </button>
+              <button className="vote want" onClick={() => choose("want")}>
+                {LABELS.want}
+              </button>
+            </div>
+            <div className="vote-sub">
+              <button className="btn link" onClick={undo} disabled={index === 0}>
+                Undo
+              </button>
+              <button className="btn small ghost" onClick={() => choose("seen")}>
+                {LABELS.seen}
+              </button>
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="votes">
+          <div className="notice">
+            <h2>That&apos;s all {movies.length}.</h2>
+            <p className="meta">Change your mind? Use Undo. Once you finish, your votes are locked.</p>
+          </div>
+          <button className="btn primary" onClick={finish} disabled={!allDone || submitting}>
+            {submitting ? "Sending…" : sendingCount > 0 ? "Saving…" : "Finish voting"}
+          </button>
+          <button className="btn link" onClick={undo}>
+            Undo
+          </button>
+        </div>
+      )}
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
     </section>
+  );
+}
+
+/** Poster when we have one; an intentional text card when we don't or it fails to load. */
+function Poster({ title, src, year }: { title: string; src: string | null; year: number | null }) {
+  const [failed, setFailed] = useState(false);
+  if (src && !failed) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="poster" src={src} alt="" onError={() => setFailed(true)} decoding="async" />;
+  }
+  return (
+    <div className="textcard" aria-hidden="true">
+      <span className="label">{year ?? "Film"}</span>
+      <span className="big">{title}</span>
+    </div>
   );
 }

@@ -30,12 +30,15 @@ const ACTIONS: Record<string, Handler> = {
   confirm: (s, i, c, b) => rooms.confirmMovie(s, i, c, b),
   reject: (s, i, c) => rooms.rejectResults(s, i, c),
   close: (s, i, c) => rooms.closeRoom(s, i, c),
+  exclude: (s, i, c, b) => rooms.excludeMember(s, i, c, b),
+  followup: (s, i, c, b) => rooms.recordFollowup(s, i, c, b),
 };
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ invite: string; action: string }> }) {
   const { invite, action } = await ctx.params;
   const handler = ACTIONS[action];
-  if (!handler || !INVITE_RE.test(invite)) return NextResponse.json({ error: "not_found" }, { status: 404 });
+  if ((!handler && action !== "fresh") || !INVITE_RE.test(invite))
+    return NextResponse.json({ error: "not_found" }, { status: 404 });
   const blocked = checkWrite(req);
   if (blocked) return blocked;
 
@@ -44,7 +47,13 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ invite: st
   let newCredential: { roomId: string; credential: string } | null = null;
   try {
     const body = await readJson(req);
-    const out = await handler(sql, invite, cred, body);
+    if (action === "fresh") {
+      const f = await rooms.freshRoom(sql, invite, cred, body);
+      const res = NextResponse.json({ invite: f.invite });
+      if (f.credential) setCredential(res, req, f.roomId, f.credential);
+      return res;
+    }
+    const out = await handler!(sql, invite, cred, body);
     if (action === "join") {
       const j = out as { roomId: string; credential: string | null };
       if (j.credential) {

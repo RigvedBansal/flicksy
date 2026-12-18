@@ -9,13 +9,13 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, fictional demo films) |
-| **Stage** | Milestone 1 of 4 done: complete multiplayer decision. Milestone 2 (hostel-ready design and sharing) is next |
+| **Stage** | Milestones 1 and 2 of 4 done: complete multiplayer decision, plus the phone-ready design, filters, QR and share sheet, and handling of friends who drop out. Milestone 3 (real films and fair deck) is next |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), two pages for friends |
 
 ## Try it
 
 1. Open the live link on a laptop, type a name, press **Start a movie night**.
-2. Send the invite link to a friend (or open it in an incognito window). They press **Join**.
+2. Press **Invite friends** to share the link to WhatsApp, or let friends in the room scan the QR code. They press **Join**. Filters (language, length, mood) are optional.
 3. The host presses **Start voting**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**.
 

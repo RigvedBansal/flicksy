@@ -9,7 +9,7 @@ import {
   type RoundResult,
 } from "@/lib/types";
 import { cleanLabel } from "@/lib/labels";
-import { getCatalog, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
+import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
 import { buildDeck, describeLimit } from "./deck";
 import { rankRound, RANKING_VERSION } from "./ranking";
 import { parseSettings } from "./settings";
@@ -497,6 +497,121 @@ export async function closeRoom(sql: Sql, invite: string, getCred: CredentialRea
 }
 
 // ---------------------------------------------------------------------------
+// Absence, follow-up and fresh rooms
+// ---------------------------------------------------------------------------
+
+/**
+ * Host continues without a guest who has gone quiet. Their whole ballot is discarded and the
+ * exclusion recorded on the round. At least two people must remain.
+ */
+export async function excludeMember(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  input: { memberId?: unknown; round?: unknown },
+) {
+  await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite);
+    const now = await dbNow(tx);
+    assertOpen(room, now);
+    const host = await requireHost(tx, room, getCred);
+    if (room.phase !== "voting") throw new RoomError(409, "wrong_phase", "Only possible while voting.");
+    const round = (await currentRound(tx, room))!;
+    if (Number(input.round) !== round.number) throw new RoomError(409, "stale_round", "That round is over.");
+    const targetId = String(input.memberId ?? "");
+    if (targetId === host.id) throw new RoomError(400, "bad_member", "You can't remove yourself.");
+    if (!round.roster.includes(targetId) || round.excluded.includes(targetId)) {
+      throw new RoomError(400, "bad_member", "That person isn't in this round.");
+    }
+    const [target] = await tx`SELECT * FROM app.members WHERE id = ${targetId}`;
+    const submitted =
+      await tx`SELECT 1 FROM app.ballots WHERE round_id = ${round.id} AND member_id = ${targetId}`;
+    if (submitted.length) throw new RoomError(409, "already_done", "They already finished voting.");
+    if (now - (target.last_active_at as number) < INACTIVE_MS) {
+      throw new RoomError(
+        409,
+        "still_active",
+        "They were active in the last 45 seconds. Give them a moment.",
+      );
+    }
+    const remaining = round.roster.length - round.excluded.length - 1;
+    if (remaining < MIN_TO_START) {
+      throw new RoomError(409, "too_few", "At least two people need to stay in the round.");
+    }
+    const excluded = [...round.excluded, targetId];
+    await tx`DELETE FROM app.reactions WHERE round_id = ${round.id} AND member_id = ${targetId}`;
+    await tx`UPDATE app.rounds SET excluded = ${tx.json(excluded)} WHERE id = ${round.id}`;
+    await tx`UPDATE app.members SET status = 'removed' WHERE id = ${targetId}`;
+    await maybeReveal(tx, room, { ...round, excluded }, now);
+    await bump(tx, room.id);
+  });
+}
+
+const FOLLOWUP_REASONS = ["unavailable", "changed_mind", "couldnt_agree", "other"];
+
+/** Host's optional answer to "Did you start it?". */
+export async function recordFollowup(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  input: { answer?: unknown; reason?: unknown },
+) {
+  const answer = String(input.answer ?? "");
+  if (!["yes", "no", "later"].includes(answer)) throw new RoomError(400, "bad_answer", "Unknown answer.");
+  const reason = input.reason == null ? null : String(input.reason);
+  if (reason !== null && (answer !== "no" || !FOLLOWUP_REASONS.includes(reason))) {
+    throw new RoomError(400, "bad_reason", "Unknown reason.");
+  }
+  await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite);
+    const now = await dbNow(tx);
+    assertOpen(room, now);
+    await requireHost(tx, room, getCred);
+    if (room.phase !== "decided") throw new RoomError(409, "wrong_phase", "Nothing has been confirmed yet.");
+    await tx`UPDATE app.decisions SET followup = ${answer}, followup_reason = ${reason}, followup_at = ${now}
+             WHERE room_id = ${room.id}`;
+    await bump(tx, room.id);
+  });
+}
+
+/**
+ * Starts a new room with the same settings. Members can do this once the room is decided or closed,
+ * and guests can do it when the host has been gone for 90 seconds. Votes never carry over and nobody
+ * is promoted inside the old room. If someone already started the next room, its invite is returned.
+ */
+export async function freshRoom(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  input: { joinKey?: unknown },
+): Promise<{ invite: string; roomId: string; credential: string | null }> {
+  const old = await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite);
+    const now = await dbNow(tx);
+    const me = await requireMember(tx, room, getCred);
+    if (room.next_invite) return { existing: room.next_invite, room, me, now };
+    const expired = now >= room.expires_at;
+    const finished = expired || room.phase === "decided" || room.phase === "closed";
+    if (!finished) {
+      const [host] = await tx`SELECT last_active_at FROM app.members WHERE id = ${room.host_member_id}`;
+      const hostAway = me.id !== room.host_member_id && now - (host.last_active_at as number) > HOST_AWAY_MS;
+      if (!hostAway) throw new RoomError(409, "wrong_phase", "This room is still going.");
+    }
+    return { existing: null, room, me, now };
+  });
+  if (old.existing) return { invite: old.existing, roomId: "", credential: null };
+  const created = await createRoom(sql, {
+    label: old.me.label,
+    settings: old.room.settings,
+    joinKey: input.joinKey,
+  });
+  // Point the rest of the group at the new room (skipped once the old room has expired).
+  await sql`UPDATE app.rooms SET next_invite = ${created.invite}, revision = revision + 1
+            WHERE id = ${old.room.id} AND next_invite IS NULL AND expires_at > ${old.now}`;
+  return created;
+}
+
+// ---------------------------------------------------------------------------
 // Snapshot (what one browser is allowed to see)
 // ---------------------------------------------------------------------------
 
@@ -583,6 +698,7 @@ export async function getSnapshot(
     createdAt: room.created_at,
     expiresAt: room.expires_at,
     demo: catalog.demo,
+    servicesAvailable: hasServiceData(catalog, now),
     inviteUrl: `${origin}/r/${room.invite_token}`,
     hostLabel: host.label,
     me:

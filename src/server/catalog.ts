@@ -215,3 +215,10 @@ export function getCatalog(): Catalog {
   }
   return cached;
 }
+
+/** True when at least one film has fresh subscription data, so the services filter is meaningful. */
+export function hasServiceData(catalog: Catalog, now: number): boolean {
+  return catalog.movies.some((m) =>
+    m.availability.some((a) => a.kind === "subscription" && isAvailabilityFresh(a, now)),
+  );
+}
