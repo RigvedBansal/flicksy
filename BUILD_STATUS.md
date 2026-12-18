@@ -76,7 +76,7 @@ Refresh TMDB data before 150 days (by mid-May 2027): `npm run catalog:discover` 
 | Rate limits on create, join and writes (hashed address, generous for campus NAT) | `src/server/ratelimit.ts`, migration `0002` |
 | Privacy line on the home page | `app/page.tsx` |
 
-Tests: 58 unit, including a known sequence with a retry, a returning user and an abandoned room checked against the report, plus a privacy check on stored events, cleanup on expired data and rate limits. 7 browser tests pass. Not yet: a `CRON_SECRET` on Vercel (needs Rigved's OK), and an opt-in cross-room id (open question).
+Tests: 58 unit, including a known sequence with a retry, a returning user and an abandoned room checked against the report, plus a privacy check on stored events, cleanup on expired data and rate limits. 7 browser tests pass. Preview (staging): Playwright twice, 10 passed, 4 skipped (local-only). Bug found and fixed on preview: the rate-limit upsert ran outside a transaction, and through the Supabase transaction pooler it left connections stuck mid-transaction, so votes hung. It now runs in its own transaction like every other write. Not yet: a `CRON_SECRET` on Vercel (needs Rigved's OK), and an opt-in cross-room id (open question).
 
 ## Test results (18 Dec 2026, all run, all passing)
 
