@@ -4,7 +4,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Rigved reviews PR for `feat/real-catalogue` (check posters match titles on the preview) and merges. Then grow the catalogue to ~1,500 well-known Hindi and English films with a scripted TMDB import (Rigved's choice, 18 Dec 2026, over 10,000).
+Rigved reviews and merges the ~1,500-film PR (branch `feat/catalogue-1500`). Then the first five-phone test on production. Next build work: Milestone 4 (measurement, cleanup, rate limits).
 
 ## Deployment (18 Dec 2026)
 
@@ -59,6 +59,12 @@ PR #3. CI green. Playwright against the Vercel preview (staging database): 5 pas
 | TMDB runtime and posters | `catalog/real/tmdb-facts.json` | Done: 103/103 matched, nothing to review. Preview serves real films; Playwright on preview 5 passed, 2 skipped (local-only) |
 | App uses the real catalogue by default, TMDB credit on home | `src/server/catalog.ts`, `app/page.tsx` | Done |
 | Genre include/rule-out, release era, live "N films match" count | `src/components/Filters.tsx`, `src/server/deck.ts`, `app/api/deck-count` | Done. 51 unit tests, 7 browser tests pass |
+
+Production since 18 Dec 2026 15:28 UTC (PR #4): 103 real films, verified (home shows TMDB credit, 51 Hindi films, Playwright 5 passed, 2 skipped).
+
+| ~1,500 well-known films by script (D-015) | `scripts/discover-catalog.ts`, `catalog/real/discovered.json` | Done on branch: 1,500/1,500 valid (499 Hindi, 1,001 English), all with runtime and poster. "Hindi, up to 2 h, no horror" 3 → 54 films. "Hindi, up to 100 min" only 9 (Hindi films run long). Deck build ~1.5 ms. Catalogue file ~0.9 MB |
+
+Refresh TMDB data before 150 days (by mid-May 2027): `npm run catalog:discover` then `npm run catalog:import -- catalog/real/selection.csv --tmdb`.
 
 ## Test results (18 Dec 2026, all run, all passing)
 
