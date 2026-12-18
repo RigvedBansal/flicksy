@@ -10,8 +10,10 @@ import {
 } from "@/lib/types";
 import { cleanLabel, pickSeatName } from "@/lib/labels";
 import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
-import { buildDeck, describeLimit } from "./deck";
-import { rankRound, RANKING_VERSION } from "./ranking";
+import { activeDeckPolicy, buildDeckDetailed, describeLimit, MIN_DECK, eligibleMovies } from "./deck";
+import { nearMisses, rankRound, RANKING_VERSION } from "./ranking";
+import { signalsFor } from "./signals";
+import { loadSemanticIndex } from "./semantic";
 import { parseSettings } from "./settings";
 import { record } from "./measure";
 import { normalizeSettings } from "@/lib/types";
@@ -331,7 +333,47 @@ async function previouslyShown(tx: Tx | Sql, roomId: string): Promise<Set<string
   return new Set(rows.flatMap((r) => r.movie_ids as string[]));
 }
 
-export async function startRound(sql: Sql, invite: string, getCred: CredentialReader) {
+/** Short round of less familiar films offered when a round was mostly lost to Seen skips. */
+export const RESCUE_SIZE = 5;
+
+const rescueWorthy = (r: RoundResult | null) =>
+  !!r && (r.seenAffected ?? r.seenCount) * 2 >= r.deckSize && r.deckSize > 0;
+
+/**
+ * Private, room-only near-miss seeds from the previous round: wanted, nobody vetoed, blocked only by
+ * a Seen skip. Films the host declined are never seeds. Nothing about this reaches any browser.
+ */
+async function previousSeeds(tx: Tx, room: RoomRow): Promise<Movie[]> {
+  const [prev] = await tx`
+    SELECT id, roster, excluded, movie_ids, movies, result FROM app.rounds
+    WHERE room_id = ${room.id} AND number = ${room.current_round}`;
+  if (!prev?.result) return [];
+  const roster = (prev.roster as string[]).filter((id) => !(prev.excluded as string[]).includes(id));
+  if (!roster.length) return [];
+  const rows = await tx`
+    SELECT member_id, movie_id, choice FROM app.reactions
+    WHERE round_id = ${prev.id} AND member_id IN ${tx(roster)} AND choice IS NOT NULL`;
+  const choices = new Map<string, Map<string, Choice>>();
+  for (const r of rows) {
+    if (!choices.has(r.member_id)) choices.set(r.member_id, new Map());
+    choices.get(r.member_id)!.set(r.movie_id, r.choice);
+  }
+  // A declined result ("None of these") is never a positive example.
+  const declined = new Set(
+    room.recovery_reason === "host_rejected"
+      ? ((prev.result as RoundResult).ranked ?? []).map((x) => x.movieId)
+      : [],
+  );
+  const ids = nearMisses(prev.movie_ids as string[], roster, choices, declined);
+  return (prev.movies as Movie[]).filter((m) => ids.includes(m.id));
+}
+
+export async function startRound(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  body: { rescue?: unknown } = {},
+) {
   await sql.begin(async (tx) => {
     const room = await lockRoom(tx, invite);
     const now = await dbNow(tx);
@@ -353,7 +395,41 @@ export async function startRound(sql: Sql, invite: string, getCred: CredentialRe
     const catalog = getCatalog();
     const exclude = await previouslyShown(tx, room.id);
     const number = room.current_round + 1;
-    const deck = buildDeck(catalog.movies, room.settings, `${room.seed}:${number}`, exclude, now);
+    let rescue = body.rescue === true;
+    if (rescue) {
+      const [prev] =
+        await tx`SELECT result FROM app.rounds WHERE room_id = ${room.id} AND number = ${room.current_round}`;
+      if (room.phase !== "recovery" || !rescueWorthy((prev?.result as RoundResult) ?? null)) rescue = false;
+    }
+    const policy = activeDeckPolicy();
+    const seeds = room.phase === "recovery" ? await previousSeeds(tx, room) : [];
+    const build = buildDeckDetailed(
+      catalog.movies,
+      room.settings,
+      `${room.seed}:${number}`,
+      exclude,
+      now,
+      rescue ? RESCUE_SIZE : undefined,
+      {
+        policy,
+        signals: signalsFor(catalog.version, catalog.movies),
+        semantic: policy === "c" ? loadSemanticIndex(catalog.version, catalog.demo) : null,
+        seeds,
+        rescue,
+      },
+    );
+    const deck = build.deck;
+    if (process.env.NODE_ENV === "development" && process.env.FLICKSY_DECK_TRACE) {
+      // Development-only trace of why each card got its slot. Ids only, no personal data.
+      console.log(
+        `[deck ${build.policy}${build.fallback ? ` → B (${build.fallback})` : ""}] pool ${build.poolSize}`,
+      );
+      build.slots.forEach((x, i) =>
+        console.log(
+          `  ${i + 1}. ${x.movie.id} ${x.band} exp=${x.exposure.toFixed(2)} q=${x.quality.toFixed(2)} ${x.reason}`,
+        ),
+      );
+    }
     if (deck.length === 0) {
       throw new RoomError(
         422,
@@ -364,9 +440,11 @@ export async function startRound(sql: Sql, invite: string, getCred: CredentialRe
     await tx`UPDATE app.rounds SET status = 'superseded' WHERE room_id = ${room.id} AND status = 'revealed'`;
     const roundId = randomUUID();
     await tx`
-      INSERT INTO app.rounds (id, room_id, number, roster, movie_ids, movies, settings, ranking_version, started_at, status)
+      INSERT INTO app.rounds (id, room_id, number, roster, movie_ids, movies, settings, ranking_version, started_at,
+                              status, deck_policy, rescue)
       VALUES (${roundId}, ${room.id}, ${number}, ${tx.json(roster)}, ${tx.json(deck.map((m) => m.id))},
-              ${tx.json(deck as never)}, ${tx.json(room.settings as never)}, ${RANKING_VERSION}, ${now}, 'voting')`;
+              ${tx.json(deck as never)}, ${tx.json(room.settings as never)}, ${RANKING_VERSION}, ${now}, 'voting',
+              ${build.fallback ? "b" : build.policy}, ${rescue})`;
     await tx`UPDATE app.rooms SET phase = 'voting', current_round = ${number}, recovery_reason = NULL,
              rounds_since_filter_change = rounds_since_filter_change + 1 WHERE id = ${room.id}`;
     await record(tx, room, "round_started", roundId, now, {
@@ -375,6 +453,11 @@ export async function startRound(sql: Sql, invite: string, getCred: CredentialRe
         deckSize: deck.length,
         groupSize: roster.length,
         msSinceCreated: now - room.created_at,
+        deckPolicy: build.fallback ? "b" : build.policy,
+        deckFallback: build.fallback !== null,
+        rescue,
+        poolSize: build.poolSize,
+        seeded: seeds.length > 0,
       },
     });
     if (number > 1) {
@@ -383,6 +466,7 @@ export async function startRound(sql: Sql, invite: string, getCred: CredentialRe
           round: number,
           reason: room.recovery_reason,
           filtersChanged: room.rounds_since_filter_change === 0,
+          rescue,
         },
       });
     }
@@ -547,6 +631,13 @@ async function maybeReveal(tx: Tx, room: RoomRow, round: RoundRow, now: number) 
       deckSize: round.movie_ids.length,
       eligible: result.ranked.length,
       topEveryoneOpen: result.ranked[0]?.everyoneOpen ?? null,
+      // Aggregate per-round classes (Flicksy-Next.md §6). No film ids, no member ids.
+      seenOnly: result.blocks?.seenOnly ?? 0,
+      noOnly: result.blocks?.noOnly ?? 0,
+      bothBlocked: result.blocks?.both ?? 0,
+      allFine: result.blocks?.allFine ?? 0,
+      wantEligible: result.blocks?.wantEligible ?? 0,
+      seenAffected: result.seenAffected ?? 0,
       msSinceRoundStart: now - round.started_at,
     },
   });
@@ -885,6 +976,12 @@ export async function getSnapshot(
             vetoedCount: lastResult?.vetoedCount ?? 0,
             seenCount: lastResult?.seenCount ?? 0,
             deckSize: lastResult?.deckSize ?? 0,
+            seenAffected: lastResult?.seenAffected ?? lastResult?.seenCount ?? 0,
+            rescueAvailable:
+              room.rounds_since_filter_change < 2 &&
+              rescueWorthy(lastResult) &&
+              eligibleMovies(catalog.movies, room.settings, await previouslyShown(sql, room.id), now)
+                .length >= MIN_DECK,
           }
         : null,
     decision,
@@ -892,4 +989,25 @@ export async function getSnapshot(
     nextInvite: isMember ? room.next_invite : null,
     removedNotice: me?.status === "removed",
   };
+}
+
+// ---------------------------------------------------------------------------
+// Return to room (home page)
+// ---------------------------------------------------------------------------
+
+/**
+ * Finds the most recent unexpired room this browser already belongs to, using only the existing
+ * per-room credential cookies. No new identifiers: a browser that never joined a room has none.
+ * Returns the invite token for a server-side redirect; it is never rendered on the home page.
+ */
+export async function activeRoomFor(sql: Sql, creds: { roomId: string; credential: string }[]) {
+  const valid = creds.filter((c) => /^[0-9a-f-]{36}$/.test(c.roomId)).slice(0, 20);
+  if (!valid.length) return null;
+  const now = await dbNow(sql);
+  const rows = await sql`
+    SELECT r.invite_token, r.created_at FROM app.members m JOIN app.rooms r ON r.id = m.room_id
+    WHERE m.room_id || ':' || m.credential_digest IN ${sql(valid.map((c) => `${c.roomId}:${digest(c.credential)}`))}
+      AND m.status = 'active' AND r.expires_at > ${now} AND r.phase NOT IN ('closed')
+    ORDER BY r.created_at DESC LIMIT 1`;
+  return rows.length ? (rows[0].invite_token as string) : null;
 }

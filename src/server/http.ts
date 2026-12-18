@@ -7,6 +7,23 @@ const COOKIE_MAX_AGE = 60 * 60 * 6; // a little longer than a room lives
 
 export const cookieName = (roomId: string) => COOKIE_PREFIX + roomId.replace(/-/g, "");
 
+/** Room credentials this browser holds, read from the existing per-room cookies. */
+export function roomCookies(
+  all: { name: string; value: string }[],
+): { roomId: string; credential: string }[] {
+  return all
+    .filter(
+      (c) => c.name.startsWith(COOKIE_PREFIX) && /^[0-9a-f]{32}$/.test(c.name.slice(COOKIE_PREFIX.length)),
+    )
+    .map((c) => {
+      const h = c.name.slice(COOKIE_PREFIX.length);
+      return {
+        roomId: `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`,
+        credential: c.value,
+      };
+    });
+}
+
 export function credentialReader(req: NextRequest): CredentialReader {
   return (roomId) => req.cookies.get(cookieName(roomId))?.value;
 }

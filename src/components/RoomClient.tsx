@@ -31,7 +31,6 @@ const PHASE_ANNOUNCE: Record<RoomSnapshot["phase"], string> = {
 };
 
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function RoomClient({ invite }: { invite: string }) {
   const { snap, loadError, offline, act } = useRoom(invite);
@@ -227,7 +226,7 @@ function JoinView({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite:
       <div className="screen-head">
         <p className="eyebrow lime">You&apos;re invited</p>
         <h1>{snap.hostLabel}&apos;s movie night</h1>
-        <p className="lede">Help pick tonight&apos;s film. Ten quick votes on your phone, no signup.</p>
+        <p className="lede">Help pick tonight&apos;s film. Up to 10 quick votes on your phone, no signup.</p>
       </div>
       <div className="row">
         <div className="row" style={{ gap: 0 }} aria-hidden="true">
@@ -404,7 +403,7 @@ function PrefsSheet({
   const ref = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<RoomSettings>(snap.settings);
   const { busy, run, errorEl } = useAction(act);
-  const limit = useDeckCount(draft);
+  const { limit, pending } = useDeckCount(draft);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -423,7 +422,7 @@ function PrefsSheet({
       </div>
       <Filters value={draft} onChange={setDraft} servicesAvailable={snap.servicesAvailable} disabled={busy} />
       <div className="sheet-foot">
-        <MatchCount limit={limit} />
+        <MatchCount limit={limit} pending={pending} onTry={setDraft} />
         <div className="btn-row">
           <button
             className="btn ghost"
@@ -434,14 +433,23 @@ function PrefsSheet({
           </button>
           <button
             className="btn paper"
-            disabled={busy}
+            // Never save a dead end: filters that can't make a deck stay a draft until fixed.
+            disabled={busy || (changed && (pending || !limit?.ready))}
             onClick={async () => {
               if (!changed) return onClose();
               const r = await run("settings", { settings: draft });
               if (r.ok) onClose();
             }}
           >
-            {busy ? "Saving…" : changed ? "Save filters" : "Done"}
+            {busy
+              ? "Saving…"
+              : !changed
+                ? "Done"
+                : pending
+                  ? "Counting…"
+                  : limit?.ready
+                    ? "Save filters"
+                    : "Needs 5 films"}
           </button>
         </div>
         {errorEl}
@@ -463,9 +471,10 @@ function Lobby({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: st
       buzz(10);
     }
   });
-  const deckCount = snap.deckPreview ? Math.min(10, snap.deckPreview.eligibleCount) : 10;
-  const shareText = `Help us pick tonight's movie. ${cap(NUM[deckCount] ?? String(deckCount))} quick votes, no signup.`;
-  const canStart = isHost && count >= 2 && (snap.deckPreview?.eligibleCount ?? 0) >= 5;
+  // Settings can change after a link is sent, so public text never promises an exact count.
+  const shareText = "Help us pick tonight's movie. Up to 10 quick votes, no signup.";
+  const deckReady = snap.deckPreview?.ready ?? false;
+  const canStart = isHost && count >= 2 && deckReady;
   const token = snap.inviteUrl.split("/r/")[1];
   const wa = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${snap.inviteUrl}`)}`;
 
@@ -501,7 +510,9 @@ function Lobby({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: st
           </p>
           <h1>Who&apos;s watching?</h1>
           <p className="meta">
-            {count} of {snap.maxMembers} joined
+            {count < 2
+              ? `Invite one friend to start · up to ${snap.maxMembers} people`
+              : `${count} of ${snap.maxMembers} here`}
           </p>
         </div>
         <Seats members={snap.members} max={snap.maxMembers} fresh={fresh} />
@@ -559,21 +570,23 @@ function Lobby({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: st
 
         {isHost ? (
           <div className="bottom-cta">
-            {snap.deckPreview && snap.deckPreview.eligibleCount < 5 ? (
-              <p className="error center">{snap.deckPreview.message}</p>
-            ) : (
+            {snap.deckPreview && !snap.deckPreview.ready ? (
+              <>
+                <p className="error center">{snap.deckPreview.message}</p>
+                <button className="btn" onClick={() => setSheet(true)} aria-haspopup="dialog">
+                  <Icon name="sliders" /> Fix tonight&apos;s deck
+                </button>
+              </>
+            ) : count < 2 ? (
               <p className="status-line">
                 <span className="live-dot" />
-                {count < 2 ? "Waiting for friends to join" : "Start when everyone's in"}
+                Waiting for a friend to join
               </p>
+            ) : (
+              <button className="btn primary" onClick={() => run("start")} disabled={busy || !canStart}>
+                {busy ? "Starting…" : `Start with ${count}`}
+              </button>
             )}
-            <button className="btn primary" onClick={() => run("start")} disabled={busy || !canStart}>
-              {count < 2
-                ? "Waiting for at least one friend"
-                : busy
-                  ? "Starting…"
-                  : `Start voting with ${count}`}
-            </button>
             {errorEl}
           </div>
         ) : (
@@ -876,20 +889,22 @@ function Recovery({ snap, act }: { snap: RoomSnapshot; act: Act }) {
   const rec = snap.recovery!;
   const isHost = snap.me?.isHost;
   const eligible = snap.deckPreview?.eligibleCount ?? 0;
-  const canFresh = rec.freshDeckAvailable && eligible >= 5;
+  const canFresh = rec.freshDeckAvailable && (snap.deckPreview?.ready ?? eligible >= 5);
   const noMatch = rec.reason === "no_match";
+  const mostlySeen = rec.deckSize > 0 && rec.seenAffected * 2 >= rec.deckSize;
   const films = snap.round?.movies ?? [];
-  const n = Math.min(10, eligible);
+  const n = snap.deckPreview?.playable ?? Math.min(10, eligible);
   return (
     <section className="screen">
       <div className="screen-head">
         <p className="eyebrow">{noMatch ? "No match this time" : "Back to the list"}</p>
-        <h1>{noMatch ? "Tough crowd." : "Let's find something else."}</h1>
+        <h1>{noMatch ? (mostlySeen ? "Seen it all?" : "Tough crowd.") : "Let's find something else."}</h1>
         {noMatch ? (
           <p className="lede">
-            Every one of the {rec.deckSize} films got a No
-            {rec.seenCount > 0 ? " or had already been seen by someone" : ""}. That happens, especially in
-            bigger groups. Nobody can see who said what.
+            {mostlySeen
+              ? `${rec.seenAffected === rec.deckSize ? `All ${rec.deckSize}` : `${rec.seenAffected} of the ${rec.deckSize}`} films had already been seen by someone. Let's try ones you're less likely to know.`
+              : `Every one of the ${rec.deckSize} films got a No${rec.seenCount > 0 ? " or had already been seen by someone" : ""}. That happens, especially in bigger groups.`}{" "}
+            Nobody can see who said what.
           </p>
         ) : (
           <p className="lede">The host passed on these. Time for a fresh hand.</p>
@@ -904,7 +919,11 @@ function Recovery({ snap, act }: { snap: RoomSnapshot; act: Act }) {
       )}
       {isHost ? (
         <div className="stack">
-          {canFresh ? (
+          {rec.rescueAvailable ? (
+            <button className="btn primary" onClick={() => run("start", { rescue: true })} disabled={busy}>
+              Same mood, less obvious picks
+            </button>
+          ) : canFresh ? (
             <button className="btn primary" onClick={() => run("start")} disabled={busy}>
               Deal {NUM[n] ?? n} new films
             </button>
@@ -915,8 +934,11 @@ function Recovery({ snap, act }: { snap: RoomSnapshot; act: Act }) {
                 : "Two decks in a row didn't work. Change the deck or end the room."}
             </p>
           )}
+          {rec.rescueAvailable && (
+            <p className="hint center">Five films you&apos;re less likely to have seen.</p>
+          )}
           <button className="btn" onClick={() => setSheet(true)} aria-haspopup="dialog">
-            <Icon name="sliders" /> Change the deck first
+            <Icon name="sliders" /> {mostlySeen ? "Change the deck first" : "Change the mood or filters"}
           </button>
           <p className="hint center">{summarise(snap.settings)}</p>
           {sheet && (

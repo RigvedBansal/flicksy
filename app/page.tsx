@@ -1,6 +1,10 @@
 import CreateRoom from "@/components/CreateRoom";
 import { Avatar, Fan } from "@/components/ui";
+import { cookies } from "next/headers";
 import { featuredFilms, getCatalog } from "@/server/catalog";
+import { getSql } from "@/server/db";
+import { roomCookies } from "@/server/http";
+import { activeRoomFor } from "@/server/rooms";
 
 export const dynamic = "force-dynamic";
 
@@ -8,8 +12,20 @@ function today() {
   return Date.now();
 }
 
-export default function Home() {
+/** Whether this browser already belongs to an open room. Only checked when room cookies exist. */
+async function hasOpenRoom(): Promise<boolean> {
+  const creds = roomCookies((await cookies()).getAll());
+  if (!creds.length) return false;
+  try {
+    return (await activeRoomFor(getSql(), creds)) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export default async function Home() {
   const catalog = getCatalog();
+  const openRoom = await hasOpenRoom();
   const films = featuredFilms(catalog, 5, today());
   return (
     <main className="wide">
@@ -50,11 +66,15 @@ export default function Home() {
               Less scrolling. <em>More watching.</em>
             </h1>
             <p className="lede">
-              Send one link to the group. Everyone swipes the same ten films on their own phone. Flicksy picks
-              the one nobody vetoed.
+              Share a link. Vote privately on up to 10 films. Find one you&apos;d all watch.
             </p>
             <div className="cta">
               <CreateRoom />
+              {openRoom && (
+                <a className="btn link return-room" href="/return">
+                  Return to your room
+                </a>
+              )}
               <p className="assure">
                 <span>No signup</span>
                 <span>No app</span>
@@ -84,7 +104,7 @@ export default function Home() {
             <li>
               <div>
                 <strong>Swipe, then press play</strong>
-                <span>Ten quick votes each. One pick, and the reason everyone can live with it.</span>
+                <span>Up to 10 quick votes each. One pick, and the reason everyone can live with it.</span>
               </div>
             </li>
           </ol>

@@ -74,6 +74,8 @@ describe("describeLimit", () => {
     const l = describeLimit(movies, s({ languages: ["en"], services: ["zee5"] }), new Set(), NOW);
     expect(l.eligibleCount).toBeLessThan(5);
     expect(l.filter).not.toBeNull();
-    expect(l.message).toMatch(/Loosening/);
+    expect(l.message).toMatch(/tightest filter/);
+    expect(l.ready).toBe(false);
+    expect(l.playable).toBe(0);
   });
 });

@@ -28,14 +28,14 @@ test("host and guest in separate browsers reach the same confirmed film", async 
   // Opening the link alone must not take a seat (link previews, crawlers).
   await guest.goto(invite);
   await expect(guest.getByRole("heading", { name: "Rigved's movie night" })).toBeVisible();
-  await expect(host.getByText("1 of 6 joined")).toBeVisible();
+  await expect(host.getByText("Invite one friend to start · up to 6 people")).toBeVisible();
   await guest.getByLabel("Your name (optional)").fill("Aman");
   await guest.getByRole("button", { name: "Join" }).click();
   await expect(guest.getByText("Waiting for Rigved to start.")).toBeVisible();
 
   // Host sees the guest arrive through polling.
-  await expect(host.getByText("2 of 6 joined")).toBeVisible({ timeout: 10_000 });
-  await host.getByRole("button", { name: "Start voting with 2" }).click();
+  await expect(host.getByText("2 of 6 here")).toBeVisible({ timeout: 10_000 });
+  await host.getByRole("button", { name: "Start with 2" }).click();
 
   const total = Number((await host.getByText(/^1 of \d+/).textContent())!.match(/of (\d+)/)![1]);
   // Guest refreshes mid-ballot and resumes where they were.

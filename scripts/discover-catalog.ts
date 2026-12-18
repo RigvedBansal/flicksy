@@ -11,9 +11,9 @@
  * TMDB data goes straight to disk and only counts are printed: TMDB's terms bar using their content
  * with AI systems, and Claude runs this script. Facts must be refreshed within six months.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
+import { tmdb } from "./lib/tmdb";
 import { mapGenres, moodsFor, shortBlurb, tagsFor } from "../src/server/importer";
 
 const args = process.argv.slice(2);
@@ -23,36 +23,6 @@ const arg = (name: string, d: number) => {
 };
 const TARGETS: Record<string, number> = { hi: arg("hi", 500), en: arg("en", 1000) };
 const OUT = path.resolve("catalog/real/discovered.json");
-
-function credential(): { header?: string; query?: string } {
-  const file = path.join(os.homedir(), ".config/flicksy/secrets.env");
-  const env: Record<string, string> = {};
-  if (existsSync(file)) {
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
-      if (m) env[m[1]] = m[2];
-    }
-  }
-  if (env.TMDB_READ_TOKEN) return { header: `Bearer ${env.TMDB_READ_TOKEN}` };
-  if (env.TMDB_API_KEY) return { query: `api_key=${encodeURIComponent(env.TMDB_API_KEY)}` };
-  throw new Error("No TMDB credential. Run: sh scripts/set-tmdb-token.sh");
-}
-const cred = credential();
-
-async function tmdb<T>(p: string, params: Record<string, string>): Promise<T> {
-  const qs = new URLSearchParams(params).toString();
-  const url = `https://api.themoviedb.org/3${p}?${qs}${cred.query ? `&${cred.query}` : ""}`;
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(url, { headers: cred.header ? { Authorization: cred.header } : {} });
-    if (res.status === 429 || res.status >= 500) {
-      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
-      continue;
-    }
-    if (!res.ok) throw new Error(`TMDB ${p} answered ${res.status}`);
-    return (await res.json()) as T;
-  }
-  throw new Error(`TMDB ${p} kept failing`);
-}
 
 interface DiscoverResult {
   id: number;
