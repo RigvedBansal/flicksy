@@ -59,7 +59,9 @@ test("filters on create, QR, layout at 320 / 390 / desktop", async ({ browser })
   await expect(page.locator("details summary").getByText("Hindi · Up to 120 min")).toBeVisible();
   const qr = page.getByRole("img", { name: "QR code for the invite link" });
   await expect(qr).toBeVisible();
-  expect(await qr.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect
+    .poll(() => qr.evaluate((img: HTMLImageElement) => (img.complete ? img.naturalWidth : 0)))
+    .toBeGreaterThan(0);
   for (const size of [
     { width: 390, height: 844 },
     { width: 1280, height: 800 },

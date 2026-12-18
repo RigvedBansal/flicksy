@@ -27,11 +27,17 @@ export async function rateLimit(sql: postgres.Sql, bucket: Bucket, address: stri
   const { max, windowMs } = LIMITS[bucket];
   const windowStart = now - (now % windowMs);
   const key = createHash("sha256").update(`flicksy-rl:${bucket}:${address}`).digest("hex").slice(0, 32);
-  const [row] = await sql`
-    INSERT INTO app.rate_limits (key, window_start, count) VALUES (${key}, ${windowStart}, 1)
-    ON CONFLICT (key, window_start) DO UPDATE SET count = app.rate_limits.count + 1
-    RETURNING count`;
-  if ((row.count as number) > max) {
+  // Explicit transaction: like every other write, so it gets its own connection and is never pipelined
+  // with other queries through the Supabase transaction pooler (a pipelined upsert left connections stuck
+  // mid-transaction on staging, 18 Dec 2026).
+  const count = await sql.begin(async (tx) => {
+    const [row] = await tx`
+      INSERT INTO app.rate_limits (key, window_start, count) VALUES (${key}, ${windowStart}, 1)
+      ON CONFLICT (key, window_start) DO UPDATE SET count = app.rate_limits.count + 1
+      RETURNING count`;
+    return row.count as number;
+  });
+  if (count > max) {
     throw new RoomError(
       429,
       "rate_limited",
