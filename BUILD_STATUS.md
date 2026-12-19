@@ -8,7 +8,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 Waiting on Rigved, in order:
 1. Review the preview: `/admin/analytics/demo` shows fictional sample data.
-2. Approve setting `FLICKSY_ADMIN_KEY` and `CRON_SECRET` on Vercel Production, then merge.
+2. Approve setting `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` on Vercel, then merge.
 3. Set `FLICKSY_TRAFFIC=pilot` on Production before any marketing.
 4. **Privacy fix to ship soon.** Production cleanup has never run (no `CRON_SECRET`, no fallback), so expired rooms' names and votes have probably not been deleted on schedule. After merge, the first room created triggers cleanup and clears the backlog.
 5. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)).
@@ -23,10 +23,11 @@ Waiting on Rigved, in order:
 | Sources and best-effort client signals | `CreateRoom.tsx`, `/api/m`, `RoomClient.tsx` | Invalid sources become `direct`, never overwritten; fresh rooms direct |
 | Owner login, dashboard, aggregate CSV, sample view | `src/server/owner.ts`, `app/admin/*`, `app/api/admin/*`, `src/components/admin/*` | Browser tests: redirect without session, 404 export, forged cookie, wrong passphrase, keyboard login at 390 px, no-store and noindex headers, 320 px sample view |
 | Dashboard maths, windows, readout | `src/server/dashboard.ts` | Windows in India time (last 7 complete days, Mon–Sun week, equal prior period); six-card classes 2/1/1/1/1 with Seen 3 of 6; cross-midnight retry counted on creation day |
+| Nickname exclusion (`FLICKSY_EXCLUDE_NAMES`) | `analytics.ts outcomesFor` | Test: host "Rigved B" and guest "rigved123" rooms leave the live view; a 2-letter name is ignored; no name stored |
 | Optional repeat-use question (off), playback "Change answer" | `rooms.ts recordPriorUse`, `RoomClient.tsx` | Host-only, 404 when off, 403 for guests |
 
 Checks run 19 Dec 2026 on Rigved's Mac:
-- `npm test`: 104 passed (22 new).
+- `npm test`: 105 passed (23 new).
 - `npm run test:e2e`: 22 passed (3 new), including the existing 2- and 5-person flows.
 - Lint, types and the production build: clean.
 - The rollback SQL was run on the test database and the migration re-applied.

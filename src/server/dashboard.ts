@@ -1,6 +1,7 @@
 import type postgres from "postgres";
 import {
   aggregateClosedRooms,
+  excludedNames,
   analyticsEnabled,
   istDay,
   istMidnight,
@@ -107,6 +108,8 @@ export interface Dashboard {
   window: Window;
   generatedAt: number;
   includeInternal: boolean;
+  /** How many nicknames are excluded (FLICKSY_EXCLUDE_NAMES). */
+  excludedNames: number;
   demo: boolean;
   enabled: boolean;
   coverageStart: number | null;
@@ -251,6 +254,7 @@ export function buildDashboard(input: {
   aggregationError: string | null;
   aggregationErrorAt?: number | null;
   unaggregatedClosed?: number;
+  excludedNames?: number;
 }): Dashboard {
   const { window: w, rows } = input;
   const inWin = (r: MetricRow, from: string, to: string) => r.day >= from && r.day <= to;
@@ -395,6 +399,7 @@ export function buildDashboard(input: {
     window: w,
     generatedAt: input.now,
     includeInternal: input.includeInternal,
+    excludedNames: input.excludedNames ?? 0,
     demo: !!input.demo,
     enabled: input.enabled ?? true,
     coverageStart,
@@ -570,6 +575,7 @@ export async function loadDashboard(
     aggregationError: meta.get("last_aggregation_error") || null,
     aggregationErrorAt: errorAt ? Number(errorAt) : null,
     unaggregatedClosed: unaggregatedClosed as number,
+    excludedNames: excludedNames().length,
   });
 }
 

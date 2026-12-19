@@ -44,6 +44,19 @@ export type RoomSignal = (typeof ROOM_SIGNALS)[number];
 export const analyticsEnabled = () => process.env.FLICKSY_ANALYTICS !== "off";
 
 /** Optional self-reported repeat-use question for hosts (off unless FLICKSY_PRIOR_USE_SURVEY=on). */
+/**
+ * FLICKSY_EXCLUDE_NAMES=rigved,… : a room where the host or any guest has a nickname containing one of
+ * these names (any case) counts as internal, not pilot. Checked against the room's own data when it is
+ * counted; the names themselves are never stored in analytics. Names shorter than 3 letters are ignored.
+ */
+export const excludedNames = () =>
+  (process.env.FLICKSY_EXCLUDE_NAMES ?? "")
+    .split(",")
+    .map((n) => n.trim().toLowerCase())
+    .filter((n) => n.length >= 3);
+export const matchesExcludedName = (label: unknown, names = excludedNames()) =>
+  typeof label === "string" && names.some((n) => label.toLowerCase().includes(n));
+
 export const priorUseSurveyOn = () => process.env.FLICKSY_PRIOR_USE_SURVEY === "on";
 export const PRIOR_USE = ["first", "guest", "same_group", "other", "skip"] as const;
 
@@ -126,7 +139,7 @@ export async function outcomesFor(db: Db, rooms: RoomRow[], now: number): Promis
   const ids = rooms.map((r) => r.id);
   type R = Record<string, unknown>;
   const [members, rounds, ballots, decisions] = (await Promise.all([
-    db`SELECT room_id, id, joined_at FROM app.members WHERE room_id IN ${db(ids)}`,
+    db`SELECT room_id, id, joined_at, label FROM app.members WHERE room_id IN ${db(ids)}`,
     db`SELECT room_id, id, number, roster, excluded, started_at, revealed_at, status, result, deck_policy,
               settings, jsonb_array_length(movie_ids) AS dealt
        FROM app.rounds WHERE room_id IN ${db(ids)} ORDER BY number`,
@@ -150,6 +163,7 @@ export async function outcomesFor(db: Db, rooms: RoomRow[], now: number): Promis
     ]);
   }
   const decisionBy = new Map(decisions.map((d) => [d.room_id as string, d]));
+  const names = excludedNames();
 
   return rooms.map((room) => {
     const ms = membersBy.get(room.id) ?? [];
@@ -211,7 +225,11 @@ export async function outcomesFor(db: Db, rooms: RoomRow[], now: number): Promis
 
     return {
       day: istDay(room.created_at),
-      traffic: room.traffic,
+      // The founder's own rooms (by nickname) move from live to internal; other classes are untouched.
+      traffic:
+        room.traffic === "pilot" && names.length && ms.some((m) => matchesExcludedName(m.label, names))
+          ? "internal"
+          : room.traffic,
       source: room.source,
       closed: room.expires_at <= now,
       joined: guestJoins.length > 0,

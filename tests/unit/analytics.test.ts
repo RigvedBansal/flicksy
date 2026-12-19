@@ -417,6 +417,31 @@ describe("edge cases", () => {
     expect((await loadDashboard(sql, { range: "all", includeInternal: true })).funnel[0].count).toBe(1);
   });
 
+  it("rooms with an excluded nickname count as internal, and the name is never stored", async () => {
+    process.env.FLICKSY_EXCLUDE_NAMES = "rigved, ab";
+    try {
+      const mine = await newRoom("ig", 1, "Rigved B"); // as host
+      const guestRoom = await newRoom("warm", 0);
+      await addGuest(guestRoom, "rigved123"); // as a guest, any case
+      const other = await newRoom("ig", 1, "Abhi"); // "ab" is too short to count, so this room stays live
+      for (const r of [mine, guestRoom, other]) {
+        await rooms.startRound(sql, r.invite, r.host.cred);
+        for (const b of people(r)) await vote(b, r.invite, () => "want");
+        await confirmTop(r, 1);
+      }
+      await closeAll();
+      expect((await loadDashboard(sql, { range: "all", includeInternal: false })).confirmed).toBe(1);
+      expect((await loadDashboard(sql, { range: "all", includeInternal: true })).confirmed).toBe(3);
+      await cleanup(sql, Date.now() + RETENTION_AFTER_EXPIRY_MS + 60_000);
+      expect(JSON.stringify(await sql`SELECT * FROM app.daily_metrics`).toLowerCase()).not.toContain(
+        "rigved",
+      );
+      expect((await loadDashboard(sql, { range: "all", includeInternal: false })).confirmed).toBe(1);
+    } finally {
+      delete process.env.FLICKSY_EXCLUDE_NAMES;
+    }
+  });
+
   it("opportunistic cleanup runs at most once per ten minutes", async () => {
     const now = Date.now();
     expect(await maybeCleanup(sql, now)).not.toBeNull();

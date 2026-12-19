@@ -75,6 +75,7 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_EXPERIMENT`    | `baseline-v1`        | `baseline-v1`            | `baseline-v1`     | Attached to every event                          |
 | `CRON_SECRET`           | any value            | generated                | generated         | Protects the cleanup endpoint. **Not yet set on Vercel** |
 | `FLICKSY_ADMIN_KEY`     | optional             | optional                 | generated         | Owner passphrase for `/admin/analytics`, 24+ characters. Unset = admin area answers 404 |
+| `FLICKSY_EXCLUDE_NAMES` | not set              | `rigved`                 | `rigved`          | Rooms where any nickname contains one of these count as `internal`, not live. Not a secret |
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |

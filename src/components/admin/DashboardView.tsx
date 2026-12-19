@@ -564,6 +564,14 @@ export default function DashboardView({ d, basePath }: { d: Dashboard; basePath:
             <dt>Counting</dt>
             <dd>{d.includeInternal ? "Live rooms and your test rooms" : "Live rooms only"}</dd>
           </div>
+          <div>
+            <dt>Rooms excluded by nickname</dt>
+            <dd>
+              {d.excludedNames
+                ? `On: ${d.excludedNames} name${d.excludedNames === 1 ? "" : "s"}; those rooms count as test rooms`
+                : "Off"}
+            </dd>
+          </div>
         </dl>
         {d.coverageNote && <p className="hint">{d.coverageNote}</p>}
         <p className="hint">
