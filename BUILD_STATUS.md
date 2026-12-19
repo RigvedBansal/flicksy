@@ -116,7 +116,7 @@ Tests: 58 unit, including a known sequence with a retry, a returning user and an
 
 ## Pitch for friends
 
-`pitch/Flicksy-vision.pdf` (2 pages, A5), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs`. States plainly that the app is an early pilot with demo films and invents no numbers. The second timeline is labelled as the goal, not a result.
+`pitch/Flicksy-vision.pdf` (3 pages, A5, about 2 MB), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs --preview`. Remade 19 Dec 2026 in the redesigned look (the app's colours and typefaces). It shows phone screens from the live app on its sample films (`node scripts/pitch-screens.mjs` against a server with `FLICKSY_CATALOG=demo`, so no TMDB posters). It covers the discovery work and the Seen rescue, and ends with the movie-night questions. Every number comes from the repository: 3,261 films; 8% of cards from the old famous set in simulated default decks (D-019); a 7.5 average rating. "Three minutes" is labelled as the goal, not a result.
 
 ## Bugs found and fixed during testing
 
