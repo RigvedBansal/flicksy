@@ -131,6 +131,11 @@ export function signalsFor(catalogVersion: string, movies: Movie[]): Map<string,
   return cached.signals;
 }
 
+/** TMDB vote count for a film, or 0 when unknown (the demo catalogue). Never sent to the browser. */
+export function votesFor(id: string): number {
+  return (signalsFile as { films?: Record<string, RawSignal> }).films?.[id]?.votes ?? 0;
+}
+
 export const SIGNALS_FETCHED_AT = (signalsFile as { fetchedAt?: string }).fetchedAt ?? null;
 
 export const signalOf = (signals: Map<string, FilmSignal>, id: string): FilmSignal =>

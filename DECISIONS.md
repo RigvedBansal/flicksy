@@ -190,3 +190,11 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 
 **Not measured, by design** Unique people, daily actives, retention, guest-to-host conversion, messages actually sent, QR scans, which Reel someone saw.
 **Done with Rigved's OK (19 Dec 2026)** Set `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` on Vercel Production. `FLICKSY_TRAFFIC` was already `pilot`. All take effect from the next production deploy.
+
+### D-021 · Home page posters rotate through the most-voted films
+
+**Date** 19 Dec 2026 · **By** Rigved asked for the landing-page film to change constantly and to be very popular. Claude built it
+**Decision** On every visit the server samples 12 of the 40 most-voted films with a poster in each original language (TMDB vote counts in `catalog/real/signals.json`, which never reach the browser) and interleaves Hindi and English. The fan deals in a new poster every 3.2 s. It holds still for reduced motion, while hovered and while the tab is hidden, and preloads only the next poster. This replaces the daily rotation of five hand-picked films.
+**Why** A fixed line-up looked static. Posters people recognise make "pick tonight's movie" concrete in a second. Vote count is the best "people have heard of it" signal we have (same reasoning as D-015).
+**Caveat** Claude can't look at real posters (D-014). The visual check used the demo catalogue, and the real line-up is covered by unit tests on film ids only. Rigved checks the real posters on the preview.
+**Revisit** If an unsuitable poster turns up, add an exclusion list rather than hand-picking the pool.

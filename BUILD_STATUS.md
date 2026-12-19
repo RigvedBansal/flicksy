@@ -34,6 +34,12 @@ Checks run 19 Dec 2026 on Rigved's Mac:
 
 All browser tests are simulated in headless Chromium, not physical phones. The old event-based report was removed. Its assertions moved to dashboard tests.
 
+## Home page poster rotation (19 Dec 2026, branch `feat/live-hero`, D-021)
+
+The home page fan used to show the same five hand-picked posters all day. It now samples 12 of the 40 most-voted films with posters in each language on every visit, alternates Hindi and English, and deals in a new poster every 3.2 seconds. It holds still for reduced motion, while hovered and in a hidden tab, and preloads only the next poster.
+
+Evidence: 4 new unit tests (only top-40 films by votes, languages alternate, different line-up per visit, demo catalogue still works) and 3 new browser tests (rotates, holds still for reduced motion, new line-up per visit). Full suite: 109 unit and 25 browser tests passing; lint, types, format and build clean. Visual check was on the demo catalogue only, because Claude can't view real posters (D-014). **Rigved should glance at the real line-up on the preview.**
+
 ## Discovery sprint (19 Dec 2026, `feat/discovery`, merged as PR #9)
 
 | What | Where | Evidence |

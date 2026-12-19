@@ -3,6 +3,7 @@ import path from "node:path";
 import { GENRES, MOODS, SERVICES, type Availability, type Movie } from "@/lib/types";
 import demoCatalog from "../../catalog/demo-catalog.json";
 import realCatalog from "../../catalog/real/catalog.json";
+import { votesFor } from "./signals";
 
 export interface Catalog {
   version: string;
@@ -234,29 +235,54 @@ export interface FeaturedFilm {
   poster: string;
 }
 
+/** Fisher–Yates on a copy, with an injectable random source for tests. */
+function shuffled<T>(xs: T[], rng: () => number): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 /**
- * A handful of posters for the home page. Hand-picked films only (the ones we reviewed and wrote
- * blurbs for), alternating Hindi and English, rotating daily so returning visitors see new art.
+ * Posters for the home page's rotating fan. Takes the `top` most-voted films with a poster in each
+ * original language (TMDB vote counts from signals.json, D-018), so the art is films people know,
+ * then samples `perLanguage` of them at random and interleaves the languages. Called per request,
+ * so every visit gets a different line-up. Films without vote data (the demo catalogue) keep
+ * catalogue order before sampling.
  */
-export function featuredFilms(catalog: Catalog, n: number, now: number): FeaturedFilm[] {
-  const withPoster = catalog.movies.filter(
-    (m) => m.poster && !m.id.startsWith("tmdb-") && !m.poster.includes("does-not-exist"),
-  );
-  const day = Math.floor(now / 86_400_000);
-  const byLang = new Map<string, typeof withPoster>();
-  for (const m of withPoster) {
+export function heroPool(
+  catalog: Catalog,
+  {
+    top = 40,
+    perLanguage = 12,
+    rng = Math.random,
+  }: { top?: number; perLanguage?: number; rng?: () => number } = {},
+): FeaturedFilm[] {
+  const byLang = new Map<string, Movie[]>();
+  for (const m of catalog.movies) {
+    if (!m.poster || m.poster.includes("does-not-exist")) continue;
     const k = m.language ?? "other";
     byLang.set(k, [...(byLang.get(k) ?? []), m]);
   }
-  const lists = [...byLang.values()].map((l) => {
-    const start = (day * 7) % Math.max(1, l.length);
-    return [...l.slice(start), ...l.slice(0, start)];
-  });
+  const lists = [...byLang.entries()]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([, films]) => {
+      const ranked = films
+        .map((m, i) => ({ m, i, votes: votesFor(m.id) }))
+        .sort((a, b) => b.votes - a.votes || a.i - b.i)
+        .slice(0, top)
+        .map((x) => x.m);
+      return shuffled(ranked, rng).slice(0, perLanguage);
+    });
+  if (lists.length > 1 && rng() < 0.5) lists.reverse();
   const out: FeaturedFilm[] = [];
-  for (let i = 0; out.length < n && lists.some((l) => i < l.length); i++) {
-    for (const l of lists)
-      if (l[i] && out.length < n)
-        out.push({ id: l[i].id, title: l[i].title, year: l[i].year, poster: l[i].poster! });
+  for (let i = 0; lists.some((l) => i < l.length); i++) {
+    for (const l of lists) {
+      const m = l[i];
+      if (m) out.push({ id: m.id, title: m.title, year: m.year, poster: m.poster! });
+    }
   }
   return out;
 }
