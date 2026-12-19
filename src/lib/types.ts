@@ -121,6 +121,8 @@ export interface RoomSettings {
   avoidGenres: Genre[];
   /** Release eras, any-of. Empty means any. */
   eras: Era[];
+  /** "Skip the obvious ones": push harder away from the most-seen films. Soft, never removes a film. */
+  skipObvious?: boolean;
 }
 
 export const DEFAULT_SETTINGS: RoomSettings = {
@@ -131,6 +133,7 @@ export const DEFAULT_SETTINGS: RoomSettings = {
   genres: [],
   avoidGenres: [],
   eras: [],
+  skipObvious: false,
 };
 
 /** Rooms created before a filter existed store fewer keys; fill in the defaults. */

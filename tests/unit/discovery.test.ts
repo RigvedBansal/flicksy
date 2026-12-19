@@ -292,7 +292,7 @@ describe("policy setting", () => {
   it("reads FLICKSY_DECK and defaults to B", () => {
     expect(activeDeckPolicy("a")).toBe("a");
     expect(activeDeckPolicy(" C ")).toBe("c");
-    expect(activeDeckPolicy("nonsense")).toBe("b");
-    expect(activeDeckPolicy(undefined)).toBe("b");
+    expect(activeDeckPolicy("nonsense")).toBe("d");
+    expect(activeDeckPolicy(undefined)).toBe("d");
   });
 });

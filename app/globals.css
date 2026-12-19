@@ -486,6 +486,14 @@ input[type="password"]:focus {
   gap: var(--s2);
 }
 
+/* "Skip the obvious ones": one reversible toggle under the moods. */
+.obvious {
+  margin-top: var(--s3);
+}
+.obvious .hint {
+  margin-top: var(--s1);
+}
+
 .mood {
   display: flex;
   align-items: center;

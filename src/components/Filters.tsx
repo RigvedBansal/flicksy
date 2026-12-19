@@ -39,6 +39,7 @@ export function summarise(raw: RoomSettings): string {
   if (s.eras.length) parts.push(s.eras.map((e) => ERAS[e].label).join(" or "));
   if (s.services.length) parts.push(s.services.map((x) => SERVICES[x]).join(" or "));
   parts.push(s.mood ? MOODS[s.mood] : "Surprise us");
+  if (s.skipObvious) parts.push("Fewer obvious picks");
   return parts.join(" · ");
 }
 
@@ -124,11 +125,14 @@ export default function Filters({
   onChange,
   servicesAvailable,
   disabled,
+  eligibleCount = null,
 }: {
   value: RoomSettings;
   onChange: (s: RoomSettings) => void;
   servicesAvailable: boolean;
   disabled?: boolean;
+  /** Films the draft allows, when known, so the familiarity toggle can be honest about room to vary. */
+  eligibleCount?: number | null;
 }) {
   const value = normalizeSettings(raw);
   const set = (patch: Partial<RoomSettings>) => onChange({ ...value, ...patch });
@@ -173,6 +177,24 @@ export default function Filters({
         {value.mood === "scare" && value.avoidGenres.includes("horror") && (
           <p className="hint">Heads up: horror is ruled out, so “Scare me” will lean on thrillers.</p>
         )}
+        <div className="obvious">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={!!value.skipObvious}
+            aria-describedby="obvious-hint"
+            onClick={() => set({ skipObvious: !value.skipObvious })}
+          >
+            Skip the obvious ones
+          </button>
+          <p className="hint" id="obvious-hint">
+            {value.skipObvious && eligibleCount !== null && eligibleCount <= 12
+              ? `Only ${eligibleCount} ${eligibleCount === 1 ? "film fits" : "films fit"}, so there's little room to vary.`
+              : value.skipObvious
+                ? "Fewer of the films most people have already seen. Your other filters stay as they are."
+                : "Lean away from the films most people have already seen."}
+          </p>
+        </div>
       </fieldset>
 
       <fieldset className="filter-group" disabled={disabled}>

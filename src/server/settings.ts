@@ -28,6 +28,7 @@ const settingsSchema = z
       .array(z.enum(Object.keys(ERAS) as [keyof typeof ERAS]))
       .max(3)
       .default([]),
+    skipObvious: z.boolean().default(false),
   })
   .strict()
   .refine(
@@ -46,5 +47,6 @@ export function parseSettings(input: unknown): RoomSettings | null {
     genres: [...new Set(r.data.genres)].sort(),
     avoidGenres: [...new Set(r.data.avoidGenres)].sort(),
     eras: [...new Set(r.data.eras)].sort(),
+    skipObvious: r.data.skipObvious,
   };
 }

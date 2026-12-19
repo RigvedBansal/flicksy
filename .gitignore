@@ -20,3 +20,4 @@ reports/
 pitch/stories/
 pitch/.cache/
 pitch/out/
+.cache/

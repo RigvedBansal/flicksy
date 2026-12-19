@@ -201,3 +201,29 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Caveat** Claude can't look at real posters (D-014). The visual check used the demo catalogue, and the real line-up is covered by unit tests on film ids only. Rigved checks the real posters on the preview.
 **Revisit** If an unsuitable poster turns up, add an exclusion list rather than hand-picking the pool.
 **Update (19 Dec 2026)** At Rigved's request the fan can be browsed by hand. People can swipe or drag it, scroll it sideways on a trackpad, tap a poster to bring it to the centre (tapping the centre one moves on), or use the previous and next buttons and arrow keys. After any touch it waits a full 10 seconds before turning on its own. Vertical swipes and vertical wheel scrolling still scroll the page, because the home page must never trap someone on their way to "Start a movie night". For the same reason the fan now comes after that button in reading and tab order, though phones still show it first. Screen readers hear the centre film's name only after a manual flip, never on the automatic turns.
+
+### D-022 · Deck policy D: fit first, fewer obvious picks, without a model
+
+**Date** 19 Dec 2026 · **By** Claude, from Rigved's brief (Flicksy-Recs-Today.md: "Too many obvious films we'd already seen")
+**Finding** On the real catalogue the previous default (policy `b`, D-018) already deals 0% of cards from the most-seen tenth. It gets there by subtracting half of every film's exposure, which rewards obscurity. A fifth of its cards come from the least-known fifth. On an English comedy night only 44% of cards are primarily comedies, with about one horror crossover per deck. Hindi is a supply problem: about 90% of Hindi cards come from TMDB's 500 most-voted Hindi films under any policy, and Hindi comedy up to 1 h 40 leaves 2 films. Full report: [docs/recs/REPORT.md](docs/recs/REPORT.md).
+**Decision**
+- New policy `d` (`src/server/recs.ts`) becomes the default. Score = 0.65 × fit + 0.35 × quality − λ × risk.
+  - Fit: the requested genre or mood counts more when it is the film's first one. Mood clashes such as horror on a comedy night cost 0.4.
+  - Quality: re-ranked within tonight's pool, counting up to its 75th percentile.
+  - Risk: only the upper tail of exposure counts, `clamp((e − 0.65)/0.35, 0, 1)²`. λ is 0.10, 0.16 or 0.22 for 2, 3–4 or 5–6 people. No bonus for obscurity.
+  - Slots are filled one at a time, with up to −0.12 for resembling a chosen film. One film per franchise and at most one obvious pick in the first three cards where alternatives exist.
+  - A seeded nudge (±0.06) and a seeded pick among near-ties (within 0.04) make rooms differ.
+- "Skip the obvious ones" (`settings.skipObvious`): one reversible toggle under the moods. Soft only: risk starts at the 50th percentile and λ gains 0.15.
+- Retries use at most the two strongest near misses (`strongNearMisses`), only for the first three cards and only towards films no more familiar than the example. The rescue round runs on D.
+- Policy `e` = D plus reviewed local tags, read from a bundled, validated artifact (`catalog/real/tags.json`). Written offline by `npm run tags:enrich` against a loopback Ollama. Without a valid artifact E runs as D and records `d`.
+- Rounds record the policy that actually dealt them (`ranAs`). The founder dashboard breaks results down by `d` and `e` too.
+**Evidence** `npm run recs:compare`, 100 paired seeds per room, `docs/recs/compare.md`. English comedy for 5 people under D:
+- 97% primarily comedies (was 44%), 0 mood clashes (was 1.13), quality percentile 78% (was 74%);
+- similar variety between rooms: 96 vs 119 distinct films, overlap 10% vs 9%;
+- exposure 45% (was 42%), 0% top-tenth under both.
+
+On the default "anything" room D is both better rated (83% vs 77%) and more varied (369 vs 199 distinct films, overlap 2% vs 5%). Hindi comedy: 97% vs 46% primarily comedies, quality 73% vs 64%, but drawn from fewer films (44 vs 74 over 100 rooms).
+**Why not more** Exposure is a TMDB proxy, weakest for Hindi. Synthetic decks aren't user evidence, so the blind page (`npm run recs:blind`) and the pilot decide. A local model can tag only the 103 hand-picked films: TMDB text may not go to any AI system (D-014). E therefore stays experimental. Ollama isn't installed on this Mac, so no model ran. The 2 GB `llama3.2` weights are already on disk.
+**Brief vs task** The brief said no pushing or previews. The session that started this work asked for a pull request and a working Vercel preview, which is the release path in CLAUDE.md. Claude followed the session's instruction. Merging is still Rigved's call.
+**Rollback** `FLICKSY_DECK=b` on Vercel, then redeploy. Rounds already started keep their decks.
+**Revisit** After the blind test and the first pilot rooms. Compare `d` with `b` on first-round picks with a Want and no blocks, Seen-affected and No-affected cards, and confirmation within 180 s, split by 2, 3–4 and 5–6 people. Hindi needs hand-picked films, not ranking.

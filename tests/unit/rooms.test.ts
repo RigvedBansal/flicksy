@@ -462,7 +462,7 @@ describe("Seen rescue round (Flicksy-Next.md §5)", () => {
     expect(r2.round!.movies.some((m) => first.includes(m.id))).toBe(false);
     const [row] =
       await sql`SELECT deck_policy, rescue FROM app.rounds WHERE room_id = ${roomId} AND number = 2`;
-    expect(row).toMatchObject({ deck_policy: "b", rescue: true });
+    expect(row).toMatchObject({ deck_policy: "d", rescue: true });
     const [ev] = await sql`SELECT props FROM app.events WHERE type = 'no_match' ORDER BY at DESC LIMIT 1`;
     expect(ev.props).toMatchObject({ seenOnly: first.length, noOnly: 0, seenAffected: first.length });
   });
@@ -491,5 +491,58 @@ describe("return to room", () => {
     expect(await rooms.activeRoomFor(sql, [])).toBeNull();
     await sql`UPDATE app.rooms SET expires_at = 0 WHERE id = ${roomId}`;
     expect(await rooms.activeRoomFor(sql, [{ roomId, credential: cred }])).toBeNull();
+  });
+});
+
+describe("deck policy setting (Flicksy-Recs-Today.md, D-022)", () => {
+  const withPolicy = async <T>(v: string | undefined, f: () => Promise<T>) => {
+    const old = process.env.FLICKSY_DECK;
+    if (v === undefined) delete process.env.FLICKSY_DECK;
+    else process.env.FLICKSY_DECK = v;
+    try {
+      return await f();
+    } finally {
+      if (old === undefined) delete process.env.FLICKSY_DECK;
+      else process.env.FLICKSY_DECK = old;
+    }
+  };
+
+  it("deals with D by default, rolls back to B with one setting, and records what dealt", async () => {
+    for (const [env, recorded] of [
+      [undefined, "d"],
+      ["b", "b"],
+      ["e", "d"], // no tags for the demo catalogue: E runs as D and says so
+    ] as const) {
+      const { host, invite, roomId } = await newRoom("Host");
+      await join(new Browser(), invite, "Guest");
+      await withPolicy(env, () => rooms.startRound(sql, invite, host.cred));
+      const [row] = await sql`SELECT deck_policy FROM app.rounds WHERE room_id = ${roomId}`;
+      expect(row.deck_policy).toBe(recorded);
+      expect((await snap(host, invite)).round!.movies).toHaveLength(10);
+    }
+  });
+
+  it("never reshuffles a started round when the setting changes", async () => {
+    const { host, invite } = await newRoom("Host");
+    const guest = new Browser();
+    await join(guest, invite, "Guest");
+    await withPolicy("d", () => rooms.startRound(sql, invite, host.cred));
+    const before = (await snap(guest, invite)).round!.movies.map((m) => m.id);
+    const after = await withPolicy("b", async () =>
+      (await snap(guest, invite)).round!.movies.map((m) => m.id),
+    );
+    expect(after).toEqual(before);
+    expect((await snap(host, invite)).round!.movies.map((m) => m.id)).toEqual(before);
+  });
+
+  it("saves 'Skip the obvious ones' with the room's filters and freezes it with the round", async () => {
+    const { host, invite, roomId } = await newRoom("Host");
+    await join(new Browser(), invite, "Guest");
+    await rooms.updateSettings(sql, invite, host.cred, { skipObvious: true, mood: "laugh" });
+    expect((await snap(host, invite)).settings).toMatchObject({ skipObvious: true, mood: "laugh" });
+    await rooms.startRound(sql, invite, host.cred);
+    const [row] = await sql`SELECT settings FROM app.rounds WHERE room_id = ${roomId}`;
+    expect(row.settings).toMatchObject({ skipObvious: true });
+    await expectRoomError(rooms.updateSettings(sql, invite, host.cred, { skipObvious: "yes" }), 400);
   });
 });

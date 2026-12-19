@@ -87,3 +87,22 @@ export function nearMisses(
     return want > 0 && seen > 0;
   });
 }
+
+/**
+ * The strongest near misses, at most `max`: real Wants, at least one Seen skip, no No, never a
+ * declined result. Most Wants first, then deck order. Used privately to steer the next deck.
+ */
+export function strongNearMisses(
+  deck: string[],
+  roster: string[],
+  choices: Map<string, Map<string, Choice>>,
+  declined: Set<string> = new Set(),
+  max = 2,
+): string[] {
+  const wants = (id: string) => roster.filter((m) => choices.get(m)?.get(id) === "want").length;
+  return nearMisses(deck, roster, choices, declined)
+    .map((id) => ({ id, w: wants(id), order: deck.indexOf(id) }))
+    .sort((a, b) => b.w - a.w || a.order - b.order)
+    .slice(0, max)
+    .map((x) => x.id);
+}

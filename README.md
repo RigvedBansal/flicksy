@@ -9,13 +9,13 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). Next: the first five-phone test |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). In review: deck policy D, which picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), five phone-sized pages for friends: what Flicksy is, how it works, how the pick is decided, “the film we almost watched”, and what’s coming next. Famous real films appear as our own title cards. `node scripts/make-pitch.mjs --posters` makes a private edition with the real posters, which is not committed. Its QR code is tagged `?src=warm`. `node scripts/make-pitch.mjs --stories` also writes 1080 × 1920 images for WhatsApp status |
 
 ## Try it
 
 1. Open the live link on a laptop, type a name, press **Start a movie night**. The poster fan on the home page deals in a new film every 10 seconds, drawn from the most-voted Hindi and English films, and every visit gets its own line-up. Swipe it, tap a poster, or use the arrows to flip through it yourself ([D-021](DECISIONS.md)).
-2. Press **Invite on WhatsApp** or let friends scan the QR code. They press **Join**. Filters (language, length, mood, genres, era) are optional; if too few films fit, Flicksy offers the smallest change as a one-tap preview.
+2. Press **Invite on WhatsApp** or let friends scan the QR code. They press **Join**. Filters (language, length, mood, genres, era) are optional; if too few films fit, Flicksy offers the smallest change as a one-tap preview. **Skip the obvious ones** leans the deck away from the films most people have already seen without removing anything.
 3. The host presses **Start with N**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**. If nothing works because the group had seen most of the films, the host can deal **Same mood, less obvious picks**.
 5. Lost the tab? The home page shows **Return to your room** in the same browser.
@@ -32,6 +32,7 @@ One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumb
 | [docs/five-phone-test.md](docs/five-phone-test.md) | Plan for the first real movie-night test |
 | [DECISIONS.md](DECISIONS.md) | Decisions, reasons and rejected alternatives |
 | [docs/discovery/REPORT.md](docs/discovery/REPORT.md) | Why decks felt obvious, deck policies A/B/C compared, what to pilot |
+| [docs/recs/REPORT.md](docs/recs/REPORT.md) | Deck policy D: root cause, before and after, blind test, local tags, rollback |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Environments, deploys, secrets handling, recovery |
 
 ## Founder dashboard
@@ -69,9 +70,10 @@ npm run report       # founder readout (add --range 30d, --internal or --csv)
 Deck experiments (no code edits needed):
 
 ```bash
-npm run decks:compare       # A vs B vs C on the real catalogue, numbers only → docs/discovery/compare.md
-npm run decks:blind         # blinded A-vs-B lists for a human review → reports/ (git-ignored)
-FLICKSY_DECK=a npm run start   # pick the deck policy: a (original), b (discovery, default), c (semantic)
+npm run recs:compare        # previous default (b) vs new (d) vs d + tags (e), numbers and opaque ids → docs/recs/compare.md
+npm run recs:blind          # blind taste test page, titles, votes in memory only → reports/ (git-ignored)
+FLICKSY_DECK=b npm run start   # pick the deck policy: d (default), b (previous default, rollback), e (d + local tags), a, c
+npm run tags:enrich -- --catalog demo --sample 6   # local tone tags via Ollama on 127.0.0.1 (optional, offline)
 ```
 
 ## How changes ship
