@@ -4,14 +4,14 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**One release PR: #18** (`feat/movie-battle` → `main`, approved by Rigved on 19 Dec 2026: "good to go", "give me one PR to merge"). It carries four stacked changes, so merging it also ships #15, #16 and #17:
-1. Deck policy D, the new default for every room (D-022). Rollback: `FLICKSY_DECK=b`.
-2. Hindi supply dry-run tooling (D-023 proposal).
-3. 182 more Hindi films, 3,443 in all (D-023, accepted by Rigved).
-4. The single-screen pilot, Quick Pick and Movie Battle (D-024). The production build runs migration `0005_solo_sessions.sql`, which is additive. `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are **not set in Production**, so the homepage stays as it is.
+**One release PR: #18** (`feat/movie-battle` → `main`, approved by Rigved on 19 Dec 2026: "good to go", "give me one PR to merge").
+- #15 (deck policy D, D-022) merged into `main` at 13:32 UTC and is live. Rollback: `FLICKSY_DECK=b`.
+- #16 and #17 were merged into their stacked base branches, not into `main`, so their changes ride in #18:
+  1. Hindi supply dry-run tooling (D-023 proposal).
+  2. 182 more Hindi films, 3,443 in all (D-023, accepted by Rigved).
+  3. The single-screen pilot, Quick Pick and Movie Battle (D-024). The production build runs migration `0005_solo_sessions.sql`, which is additive. `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are **not set in Production**, so the homepage stays as it is.
 
 After the merge:
-- Close #16 and #17 as shipped in #18. #15 should show as merged on its own.
 - Check production with status codes only (D-014).
 - Turning the pilot on for real visitors is a separate step and waits for Rigved's word: set both switches on Production, then redeploy.
 
