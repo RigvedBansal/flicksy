@@ -6,7 +6,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
-**Friends' vision PDF redesigned** (branch `docs/vision-2`): four 9:16 pages that each fill a phone screen, covering the cover, how it works, "the film we almost watched" (labelled as an idea) and a "Coming soon" programme where each act opens only once the last one gets used. The PDF is built from high-resolution page renders because the vector version showed tile seams in macOS Quick Look. The QR code is tagged `?src=warm`, so nights it starts show as "Warm intro" on the dashboard. The plan is a document only. Nothing beyond the pilot is approved for building.
+**Friends' vision PDF, five pages** (branch `docs/vision-2`): 9:16 pages that each fill a phone screen. They cover the cover, how it works, the rules and how the pick is decided (a worked example), "the film we almost watched" (labelled as an idea), and a "Coming soon" programme where each act has a sign it's working and waits for the last. Only real, famous films are shown (Rigved's request), as our own title cards, never studio posters (D-014). The phone screens are the real app running `pitch/showcase-catalog.json`. The plan is a document only. Nothing beyond the pilot is approved for building.
 
 Waiting on Rigved, in order:
 1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
@@ -134,7 +134,9 @@ Tests: 58 unit, including a known sequence with a retry, a returning user and an
 
 ## Pitch for friends
 
-`pitch/Flicksy-vision.pdf` (3 pages, A5, about 2 MB), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs --preview`. Remade 19 Dec 2026 in the redesigned look (the app's colours and typefaces). It shows phone screens from the live app on its sample films (`node scripts/pitch-screens.mjs` against a server with `FLICKSY_CATALOG=demo`, so no TMDB posters). It covers the discovery work and the Seen rescue, and ends with the movie-night questions. Every number comes from the repository: 3,261 films; 8% of cards from the old famous set in simulated default decks (D-019); a 7.5 average rating. "Three minutes" is labelled as the goal, not a result.
+`pitch/Flicksy-vision.pdf` (5 pages, 108 × 192 mm, about 3.8 MB), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs --preview --stories`. The PDF is assembled from high-resolution page renders with links on top, because Chrome's vector output showed tile seams in some viewers. `--stories` writes 1080 × 1920 PNGs for WhatsApp status.
+
+Films: only real, famous Hindi and English titles. Each was typed by hand and checked present in the catalogue by a script that prints yes or no only. They appear as our own type-only title cards. Phone screens come from the real app running `FLICKSY_CATALOG=pitch/showcase-catalog.json`: ten of those films with our own blurbs and no posters, captured by `node scripts/pitch-screens.mjs`. Numbers come from the repository: 3,261 films; deletion a day after a room closes; 2–6 people. "Three minutes" is the promise, not a measured result.
 
 ## Bugs found and fixed during testing
 

@@ -1,7 +1,8 @@
-// Phone screenshots for the friends pitch (pitch/pitch.html), always on the DEMO catalogue:
-// fictional films, so no TMDB posters or synopses end up in the PDF or in front of Claude (D-014).
-// Usage: start a server with FLICKSY_CATALOG=demo, then
-//   node scripts/pitch-screens.mjs [baseURL]      → pitch/screens/*.png
+// Phone screenshots for the friends pitch (pitch/pitch.html) on the SHOWCASE catalogue: ten famous
+// real films typed by hand with our own blurbs and no posters, so the app shows its title cards and
+// no TMDB posters or synopses end up in the PDF or in front of Claude (D-014).
+// Usage: start a server with FLICKSY_CATALOG=pitch/showcase-catalog.json, then
+//   node scripts/pitch-screens.mjs [baseURL]      → pitch/screens/*.jpg
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
 
@@ -21,14 +22,13 @@ const phone = () =>
   });
 const shot = async (page, name) => {
   await page.waitForTimeout(900);
-  await page.screenshot({ path: `${out}/${name}.jpg`, quality: 82 });
+  await page.screenshot({ path: `${out}/${name}.jpg`, quality: 86 });
 };
 
 async function host() {
   const ctx = await phone();
   const page = await ctx.newPage();
   await page.goto(base + "/");
-  await shot(page, "home");
   await page.getByRole("button", { name: "Start a movie night" }).click();
   await page.getByRole("heading", { name: "Who's watching?" }).waitFor();
   return { page, invite: await page.getByLabel("Invite link").inputValue() };
@@ -42,55 +42,56 @@ async function join(invite, name) {
   await page.getByText(/Waiting for .* to start/).waitFor();
   return page;
 }
-async function vote(page, pick, shotAt) {
+const VOTE = { W: "Want this", F: "Fine by me", N: "No", S: "Seen it, skip" };
+// Host, Aman, Priya, Kabir. Zindagi Na Milegi Dobara wins: three want it, one is happy with it.
+const PLAN = {
+  "Zindagi Na Milegi Dobara": "WWWF",
+  "3 Idiots": "WFWS",
+  Inception: "WFFW",
+  Andhadhun: "FFFF",
+  Interstellar: "FWNF",
+  Dangal: "FSFW",
+  "La La Land": "NFWF",
+  "Yeh Jawaani Hai Deewani": "FWFN",
+  "The Dark Knight": "FFWF",
+  "Spider-Man: Into the Spider-Verse": "FNFF",
+};
+const SHOT_AT = "Zindagi Na Milegi Dobara";
+
+async function vote(page, who, shoot = false) {
   const first = page.getByText(/^1 of \d+/);
   await first.waitFor({ timeout: 15_000 });
   const total = Number((await first.textContent()).match(/of (\d+)/)[1]);
   for (let i = 0; i < total; i++) {
-    if (shotAt !== undefined && i === shotAt) await shot(page, "ballot");
-    await page.getByRole("button", { name: pick(i), exact: true }).click();
+    const group = page.getByRole("group", { name: /^Your vote for / });
+    const title = (await group.getAttribute("aria-label")).replace("Your vote for ", "");
+    if (shoot && title === SHOT_AT) await shot(page, "ballot");
+    const choice = PLAN[title]?.[who] ?? "F";
+    await page.getByRole("button", { name: VOTE[choice], exact: true }).click();
     await page.waitForTimeout(150);
   }
   await page.getByRole("button", { name: "Finish voting" }).click();
 }
 
-// Room 1: four friends reach a pick.
-{
-  const h = await host();
-  const guests = [];
-  for (const n of ["Aman", "Priya", "Kabir"]) guests.push(await join(h.invite, n));
-  await h.page.waitForTimeout(2500);
-  await shot(h.page, "lobby");
-  await h.page.getByRole("button", { name: /^Start with/ }).click();
-  // Card 3 is the favourite: three want it, one is fine with it.
-  await vote(h.page, (i) => (i === 2 ? "Want this" : i % 3 === 0 ? "No" : "Fine by me"), 2);
-  await shot(h.page, "waiting");
-  for (const [k, g] of guests.entries())
-    await vote(g, (i) =>
-      i === 2 ? (k === 2 ? "Fine by me" : "Want this") : i % 4 === 1 ? "No" : "Fine by me",
-    );
-  await h.page
-    .getByRole("button", { name: /watching this/i })
-    .first()
-    .waitFor({ timeout: 15_000 });
-  await shot(h.page, "reveal");
-  await h.page
-    .getByRole("button", { name: /watching this/i })
-    .first()
-    .click();
-  await shot(h.page, "decided");
-}
-
-// Room 2: everyone has seen everything → the rescue round.
-{
-  const h = await host();
-  const g = await join(h.invite, "Aman");
-  await h.page.waitForTimeout(2500);
-  await h.page.getByRole("button", { name: /^Start with/ }).click();
-  await vote(h.page, () => "Seen it, skip");
-  await vote(g, () => "Seen it, skip");
-  await h.page.getByRole("heading", { name: "Seen it all?" }).waitFor({ timeout: 15_000 });
-  await shot(h.page, "rescue");
-}
+// Four friends reach a pick.
+const h = await host();
+const guests = [];
+for (const n of ["Aman", "Priya", "Kabir"]) guests.push(await join(h.invite, n));
+await h.page.waitForTimeout(2500);
+await shot(h.page, "lobby");
+await h.page.getByRole("button", { name: /^Start with/ }).click();
+await vote(h.page, 0, true);
+await shot(h.page, "waiting");
+for (const [k, g] of guests.entries()) await vote(g, k + 1);
+await h.page
+  .getByRole("button", { name: /watching this/i })
+  .first()
+  .waitFor({ timeout: 15_000 });
+await shot(h.page, "reveal");
+await h.page
+  .getByRole("button", { name: /watching this/i })
+  .first()
+  .click();
+await shot(h.page, "decided");
 await browser.close();
 console.log("wrote", fs.readdirSync(out).join(", "));

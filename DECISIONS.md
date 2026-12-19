@@ -102,6 +102,7 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 
 **Date** 18 Dec 2026 · **By** Claude, at Rigved's request for real films
 **Decision** `catalog/real/selection.csv` holds 103 hand-picked Hindi and English films with blurbs written by Claude. `npm run catalog:import -- catalog/real/selection.csv --tmdb` adds only TMDB id, runtime and poster path and writes `catalog/real/catalog.json`, which the app uses unless `FLICKSY_CATALOG=demo` (all tests). TMDB terms checked 18 Dec 2026 (last updated 20 Oct 2023): at most six months of caching (we refresh at 150 days), attribution with the terms' wording, no use with AI systems. So the importer writes TMDB data straight to disk and prints only counts. Posters load from image.tmdb.org. Streaming availability stays unknown.
+**Pitch materials (19 Dec 2026)** Rigved asked for real, popular films in the friends' PDF instead of the demo catalogue. The PDF names famous films that Claude typed from general knowledge, after a script confirmed each is in the catalogue and printed yes or no only. They appear as our own type-only title cards. TMDB posters and synopses are never used in pitch material: studio artwork isn't ours to hand out, and Claude must be able to check every page. App screenshots use `pitch/showcase-catalog.json` (ten of those films, our own blurbs, no posters). The demo catalogue stays for automated tests only.
 
 ### D-015 · About 1,500 well-known films, added by script
 
