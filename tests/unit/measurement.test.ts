@@ -102,9 +102,51 @@ describe("measurement report against a known sequence", () => {
     expect(r.roomsAbandoned).toMatchObject({ n: 2, of: 3 });
     // A: 3 people (each counted once despite two rounds and retries). B: host only.
     expect(r.activatedPeople).toBe(4);
+    // Sprint measures (Flicksy-Next.md §6). A: confirmed in round 2, well within 180 s; B voted, never decided.
+    expect(r.confirmedWithin180s).toMatchObject({ n: 1, of: 2 });
+    expect(r.medianSecondsToFirstGuest).not.toBeNull();
+    // Only A's round 1 completed as a first round: three people, every card vetoed, nothing Seen.
+    expect(r.firstRounds.all.rounds).toBe(1);
+    expect(r.firstRounds["3-4"].rounds).toBe(1);
+    expect(r.firstRounds["2"].rounds).toBe(0);
+    expect(r.firstRounds.all.seenAffected.n).toBe(0);
+    expect(r.firstRounds.all.seenAffected.of).toBeGreaterThan(0);
+    expect(r.firstRounds.all.enthusiastic).toMatchObject({ n: 0, of: 1 });
+    expect(r.firstRounds.all.noMatch).toMatchObject({ n: 1, of: 1 });
+    expect(r.firstRounds.all.recoverableWithoutSeen).toMatchObject({ n: 0, of: 1 });
+    expect(Object.values(r.deckPolicies).reduce((x, y) => x + y, 0)).toBe(3);
+    expect(r.rescueRounds).toMatchObject({ n: 0, of: 1 });
+    expect(r.playback).toMatchObject({ yes: 1, no: 0, later: 0, unknown: 0 });
 
     // Other traffic classes are separate.
     expect((await buildReport(sql, { ...window, traffic: ["pilot"] })).roomsCreated).toBe(0);
+  });
+
+  it("reports Seen-affected rounds, the rescue round and a playback No with its reason", async () => {
+    // Two people. Round 1: everyone has seen everything. Rescue round: both want everything.
+    const a = await newRoom("S-host");
+    const g = new Browser();
+    await join(g, a.invite, "SG");
+    await rooms.startRound(sql, a.invite, a.host.cred);
+    for (const b of [a.host, g]) await voteAll(b, a.invite, () => "seen");
+    const rec = await snap(a.host, a.invite);
+    expect(rec.recovery?.rescueAvailable).toBe(true);
+    await rooms.startRound(sql, a.invite, a.host.cred, { rescue: true });
+    for (const b of [a.host, g]) await voteAll(b, a.invite, () => "want");
+    const s = await snap(a.host, a.invite);
+    await rooms.confirmMovie(sql, a.invite, a.host.cred, { round: 2, movieId: s.result!.ranked[0].movieId });
+    await rooms.recordFollowup(sql, a.invite, a.host.cred, { answer: "no", reason: "unavailable" });
+
+    const r = await buildReport(sql, window);
+    const f = r.firstRounds["2"];
+    expect(f.rounds).toBe(1);
+    expect(f.seenAffected.n).toBe(f.seenAffected.of); // every dealt card blocked only by Seen
+    expect(f.noMatch).toMatchObject({ n: 1, of: 1 });
+    expect(f.recoverableWithoutSeen).toMatchObject({ n: 1, of: 1 });
+    expect(r.firstRounds["5-6"].rounds).toBe(0);
+    expect(r.rescueRounds).toMatchObject({ n: 1, of: 1 });
+    expect(r.rescueRoundsDecided).toMatchObject({ n: 1, of: 1 });
+    expect(r.playback).toMatchObject({ yes: 0, no: 1, unknown: 0, noReasons: { unavailable: 1 } });
   });
 
   it("events never hold names, invite tokens, credentials or votes", async () => {

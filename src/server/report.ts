@@ -36,7 +36,31 @@ export interface Report {
   /** First completed ballot per person per room in a multiplayer round (D: VISION.md activation). */
   activatedPeople: number;
   activationNote: string;
+  /** Primary outcome (Flicksy-Next.md §6): confirmed within 180 s of room creation, of rooms that voted. */
+  confirmedWithin180s: Ratio;
+  medianSecondsToFirstGuest: number | null;
+  /** Completed first rounds, by group size: "2", "3-4", "5-6", plus "all". */
+  firstRounds: Record<string, FirstRoundStats>;
+  deckPolicies: Record<string, number>;
+  deckFallbackRounds: number;
+  rescueRounds: Ratio;
+  rescueRoundsDecided: Ratio;
+  /** One answer per confirmed room; "unknown" = no answer. */
+  playback: { yes: number; no: number; later: number; unknown: number; noReasons: Record<string, number> };
 }
+
+export interface FirstRoundStats {
+  rounds: number;
+  /** Titles blocked by Seen only or by Seen and No, over cards dealt. */
+  seenAffected: Ratio;
+  /** Rounds with at least one eligible film that someone wanted. */
+  enthusiastic: Ratio;
+  /** No-match rounds with a Seen-only title and no eligible title (diagnostic only). */
+  recoverableWithoutSeen: Ratio;
+  noMatch: Ratio;
+}
+
+const sizeBucket = (n: number) => (n <= 2 ? "2" : n <= 4 ? "3-4" : "5-6");
 
 const median = (xs: number[]) => {
   if (!xs.length) return null;
@@ -58,7 +82,7 @@ export async function buildReport(
       SELECT room_ref FROM app.events
       WHERE type = 'room_created' AND traffic IN ${sql(opts.traffic)} AND at >= ${opts.from} AND at < ${opts.to}
     )
-    SELECT e.type, e.room_ref, e.member_ref, e.props FROM app.events e JOIN rooms r USING (room_ref)`;
+    SELECT e.type, e.room_ref, e.member_ref, e.props, e.at FROM app.events e JOIN rooms r USING (room_ref)`;
   const by = (t: string) => rows.filter((r) => r.type === t);
   const props = (r: (typeof rows)[number]) => r.props as Record<string, unknown>;
   const roomsOf = (t: string) => new Set(by(t).map((r) => r.room_ref as string));
@@ -84,6 +108,60 @@ export async function buildReport(
       .filter((r) => Number(props(r).groupSize) >= 2)
       .map((r) => `${r.room_ref}:${r.member_ref}`),
   );
+
+  // First completed rounds, classified per dealt film at reveal (aggregate counts only).
+  const firstDone = [...by("reveal"), ...by("no_match")].filter((r) => Number(props(r).round) === 1);
+  const firstRounds: Record<string, FirstRoundStats> = {};
+  for (const key of ["all", "2", "3-4", "5-6"]) {
+    const rs = firstDone.filter((r) => key === "all" || sizeBucket(Number(props(r).groupSize)) === key);
+    const num = (r: (typeof rows)[number], k: string) => Number(props(r)[k] ?? 0);
+    const nm = rs.filter((r) => r.type === "no_match");
+    firstRounds[key] = {
+      rounds: rs.length,
+      seenAffected: ratio(
+        rs.reduce((a, r) => a + num(r, "seenOnly") + num(r, "bothBlocked"), 0),
+        rs.reduce((a, r) => a + num(r, "deckSize"), 0),
+      ),
+      enthusiastic: ratio(rs.filter((r) => num(r, "wantEligible") > 0).length, rs.length),
+      recoverableWithoutSeen: ratio(
+        nm.filter((r) => num(r, "seenOnly") > 0 && num(r, "allFine") + num(r, "wantEligible") === 0).length,
+        nm.length,
+      ),
+      noMatch: ratio(nm.length, rs.length),
+    };
+  }
+
+  // Time from room creation to the first guest's explicit Join.
+  const createdAt = new Map(by("room_created").map((r) => [r.room_ref as string, Number(r.at)]));
+  const firstGuest = new Map<string, number>();
+  for (const r of by("joined")) {
+    if (props(r).host !== false) continue;
+    const t = Number(r.at);
+    const prev = firstGuest.get(r.room_ref);
+    if (prev === undefined || t < prev) firstGuest.set(r.room_ref, t);
+  }
+  const guestSecs = [...firstGuest].map(([room, t]) => (t - (createdAt.get(room) ?? t)) / 1000);
+
+  const deckPolicies: Record<string, number> = {};
+  for (const r of roundStarts) {
+    const k = String(props(r).deckPolicy ?? "a");
+    deckPolicies[k] = (deckPolicies[k] ?? 0) + 1;
+  }
+  const rescueStarts = roundStarts.filter((r) => props(r).rescue === true);
+  const rescueRounds = new Set(rescueStarts.map((r) => `${r.room_ref}:${props(r).round}`));
+  const confirmedRooms = new Set(confirmed.map((r) => r.room_ref as string));
+  const noReasons: Record<string, number> = {};
+  const reasonOf = new Map<string, string>();
+  for (const r of playback)
+    if (props(r).answer === "no" && props(r).reason) reasonOf.set(r.room_ref, String(props(r).reason));
+  for (const [room, a] of lastAnswer) {
+    if (a === "no") {
+      const k = reasonOf.get(room) ?? "none given";
+      noReasons[k] = (noReasons[k] ?? 0) + 1;
+    }
+  }
+  const answers = [...confirmedRooms].map((room) => lastAnswer.get(room) ?? "unknown");
+  const countA = (a: string) => answers.filter((x) => x === a).length;
 
   return {
     traffic: opts.traffic,
@@ -118,6 +196,26 @@ export async function buildReport(
     activatedPeople: activated.size,
     activationNote:
       "Approximate. Counted once per person per room: the same person in two rooms counts twice, because there is no cross-room identifier yet.",
+    confirmedWithin180s: ratio(
+      confirmed.filter((r) => Number(props(r).msSinceCreated) <= 180_000).length,
+      started.size,
+    ),
+    medianSecondsToFirstGuest: median(guestSecs) === null ? null : Math.round(median(guestSecs)!),
+    firstRounds,
+    deckPolicies,
+    deckFallbackRounds: roundStarts.filter((r) => props(r).deckFallback === true).length,
+    rescueRounds: ratio(rescueRounds.size, by("retry").length),
+    rescueRoundsDecided: ratio(
+      confirmed.filter((r) => rescueRounds.has(`${r.room_ref}:${props(r).round}`)).length,
+      rescueRounds.size,
+    ),
+    playback: {
+      yes: countA("yes"),
+      no: countA("no"),
+      later: countA("later"),
+      unknown: countA("unknown"),
+      noReasons,
+    },
   };
 }
 
@@ -141,5 +239,28 @@ export function formatReport(r: Report): string {
     `Guests joined ${r.guestsJoined} · median group ${r.medianGroupSize ?? "-"} · excluded ${r.guestsExcluded}`,
     `Provider clicks ${r.providerClicks} · "Did you start it?" yes ${p(r.playbackYes)}`,
     `Activated people ${r.activatedPeople}  (${r.activationNote})`,
+    ``,
+    `PRIMARY: confirmed within 180 s of room creation, of rooms that voted   ${p(r.confirmedWithin180s)}`,
+    `Median seconds to the first guest joining   ${r.medianSecondsToFirstGuest ?? "-"}`,
+    ``,
+    `Completed first rounds (aggregate classes; diagnostics, not targets)`,
+    `  group   rounds  Seen-affected cards   with a wanted film   no match   no match only from Seen`,
+    ...["all", "2", "3-4", "5-6"].map((k) => {
+      const f = r.firstRounds[k];
+      return `  ${k.padEnd(6)}  ${String(f.rounds).padEnd(6)}  ${p(f.seenAffected).padEnd(20)}  ${p(f.enthusiastic).padEnd(19)}  ${p(f.noMatch).padEnd(9)}  ${p(f.recoverableWithoutSeen)}`;
+    }),
+    ``,
+    `Deck policy by round   ${
+      Object.entries(r.deckPolicies)
+        .map(([k, v]) => `${k.toUpperCase()} ${v}`)
+        .join(" · ") || "-"
+    }   (C fell back to B: ${r.deckFallbackRounds})`,
+    `Retries that were rescue rounds ("less obvious picks")   ${p(r.rescueRounds)} · rescue rounds decided ${p(r.rescueRoundsDecided)}`,
+    `"Did you start it?" (per confirmed room)   yes ${r.playback.yes} · no ${r.playback.no} · later ${r.playback.later} · no answer ${r.playback.unknown}`,
+    `  reasons for no   ${
+      Object.entries(r.playback.noReasons)
+        .map(([k, v]) => `${k} ${v}`)
+        .join(" · ") || "-"
+    }`,
   ].join("\n");
 }

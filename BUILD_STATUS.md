@@ -4,9 +4,19 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-Discovery sprint (branch `feat/discovery`, 19 Dec 2026) is in review on a preview: policy B decks, the Seen rescue round, one count rule, the fixed deck control and Return to room. Report: [docs/discovery/REPORT.md](docs/discovery/REPORT.md). The catalogue is now 3,261 films (D-019, approved by Rigved). Next: (1) Rigved does the blinded review (`npm run decks:blind`) and checks the decks aren't now too unfamiliar; (2) the five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)) on the preview or after merge; (3) `CRON_SECRET` on Vercel (needs Rigved's OK).
+The discovery sprint is **in production** (PR #9, merged 19 Dec 2026): policy B decks, the Seen rescue round, one count rule, the fixed deck control, Return to room and the 3,261-film catalogue (D-019). Verified on production: the build log shows `applied 0003_deck_policy.sql`, and the live deck-count API reports 3,261 films. No rooms were created on production to check this. Report: [docs/discovery/REPORT.md](docs/discovery/REPORT.md).
 
-## Discovery sprint (19 Dec 2026, `feat/discovery`)
+Follow-up branch `fix/stranded-and-report`:
+- It carries a reveal styling fix that was pushed to `feat/redesign` after PR #8 had merged, so it never reached `main`. Without it, production shows the reveal's Want/Fine tally unstyled.
+- `npm run report` now shows the sprint's measures: the primary outcome (confirmed within 180 s of room creation, of rooms that started voting), time to first guest, and Seen classes for completed first rounds by group size (2, 3–4, 5–6). It also shows deck policy, fallback and rescue use, and "Did you start it?" yes/no/later/no answer, with reasons kept separate.
+
+Next, waiting on Rigved:
+1. The blinded review (`npm run decks:blind`): check the decks aren't now too unfamiliar.
+2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then `npm run report -- --traffic internal`.
+3. `CRON_SECRET` on Vercel (needs his OK).
+4. Whether to approve the ~120 MB model download for policy C. I recommend not prioritising it.
+
+## Discovery sprint (19 Dec 2026, `feat/discovery`, merged as PR #9)
 
 | What | Where | Evidence |
 |---|---|---|
