@@ -9,12 +9,12 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). In review: a private founder analytics dashboard (branch `feat/founder-analytics`, [D-020](DECISIONS.md)). Next: the first five-phone test |
-| **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), three pages for friends, with screens from the current app |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). Next: the first five-phone test |
+| **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), five phone-sized pages for friends: what Flicksy is, how it works, how the pick is decided, “the film we almost watched”, and what’s coming next. Famous real films appear as our own title cards. `node scripts/make-pitch.mjs --posters` makes a private edition with the real posters, which is not committed. Its QR code is tagged `?src=warm`. `node scripts/make-pitch.mjs --stories` also writes 1080 × 1920 images for WhatsApp status |
 
 ## Try it
 
-1. Open the live link on a laptop, type a name, press **Start a movie night**.
+1. Open the live link on a laptop, type a name, press **Start a movie night**. The poster fan on the home page deals in a new film every 10 seconds, drawn from the most-voted Hindi and English films, and every visit gets its own line-up ([D-021](DECISIONS.md)).
 2. Press **Invite on WhatsApp** or let friends scan the QR code. They press **Join**. Filters (language, length, mood, genres, era) are optional; if too few films fit, Flicksy offers the smallest change as a one-tap preview.
 3. The host presses **Start with N**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**. If nothing works because the group had seen most of the films, the host can deal **Same mood, less obvious picks**.

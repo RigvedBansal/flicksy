@@ -4,14 +4,14 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**Founder analytics** is built on branch `feat/founder-analytics` (D-020). It is not merged and not in production. The preview build ran migration 0004 on the staging database. Production database untouched.
+**Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
+
+**Friends' vision PDF, five pages** (branch `feat/vision-live-hero`): 9:16 pages that each fill a phone screen. They cover the cover, how it works, the rules and how the pick is decided (a worked example), "the film we almost watched" (labelled as an idea), and a "Coming soon" programme where each act has a sign it's working and waits for the last. Only real, famous films are shown (Rigved's request), as our own title cards (D-014). At Rigved's request a separate poster edition swaps in the real posters (see Pitch for friends). The phone screens are the real app running `pitch/showcase-catalog.json`. The plan is a document only. Nothing beyond the pilot is approved for building.
 
 Waiting on Rigved, in order:
-1. Review the preview: `/admin/analytics/demo` shows fictional sample data.
-2. Merge. `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` were set on Vercel Production on 19 Dec 2026 with Rigved's OK. They take effect on the next production deploy.
-3. `FLICKSY_TRAFFIC` was already `pilot` on Production, so earlier real rooms (including friend tests) were pilot traffic.
-4. **Privacy fix to ship soon.** Production cleanup has never run (no `CRON_SECRET`, no fallback), so expired rooms' names and votes have probably not been deleted on schedule. After merge, the first room created triggers cleanup and clears the backlog.
-5. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)).
+1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
+2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
+3. Share the new four-page vision PDF with friends.
 
 ## Founder analytics (19 Dec 2026, `feat/founder-analytics`)
 
@@ -33,6 +33,12 @@ Checks run 19 Dec 2026 on Rigved's Mac:
 - The rollback SQL was run on the test database and the migration re-applied.
 
 All browser tests are simulated in headless Chromium, not physical phones. The old event-based report was removed. Its assertions moved to dashboard tests.
+
+## Home page poster rotation (19 Dec 2026, branch `feat/vision-live-hero`, D-021)
+
+The home page fan used to show the same five hand-picked posters all day. It now samples 12 of the 40 most-voted films with posters in each language on every visit, alternates Hindi and English, and deals in a new poster every 10 seconds. It holds still for reduced motion, while hovered and in a hidden tab, and preloads only the next poster.
+
+Evidence: 4 new unit tests (only top-40 films by votes, languages alternate, different line-up per visit, demo catalogue still works) and 3 new browser tests (rotates, holds still for reduced motion, new line-up per visit). Full suite: 109 unit and 25 browser tests passing; lint, types, format and build clean. Visual check was on the demo catalogue only, because Claude can't view real posters (D-014). **Rigved should glance at the real line-up on the preview.**
 
 ## Discovery sprint (19 Dec 2026, `feat/discovery`, merged as PR #9)
 
@@ -134,7 +140,22 @@ Tests: 58 unit, including a known sequence with a retry, a returning user and an
 
 ## Pitch for friends
 
-`pitch/Flicksy-vision.pdf` (3 pages, A5, about 2 MB), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs --preview`. Remade 19 Dec 2026 in the redesigned look (the app's colours and typefaces). It shows phone screens from the live app on its sample films (`node scripts/pitch-screens.mjs` against a server with `FLICKSY_CATALOG=demo`, so no TMDB posters). It covers the discovery work and the Seen rescue, and ends with the movie-night questions. Every number comes from the repository: 3,261 films; 8% of cards from the old famous set in simulated default decks (D-019); a 7.5 average rating. "Three minutes" is labelled as the goal, not a result.
+`pitch/Flicksy-vision.pdf` (5 pages, 108 × 192 mm, about 3.8 MB), built from `pitch/pitch.html` with `node scripts/make-pitch.mjs --preview --stories`. The PDF is assembled from high-resolution page renders with links on top, because Chrome's vector output showed tile seams in some viewers. `--stories` writes 1080 × 1920 PNGs for WhatsApp status.
+
+Films: only real, famous Hindi and English titles. Each was typed by hand and checked present in the catalogue by a script that prints yes or no only. They appear as our own type-only title cards. Phone screens come from the real app running `FLICKSY_CATALOG=pitch/showcase-catalog.json`: ten of those films with our own blurbs and no posters, captured by `node scripts/pitch-screens.mjs`. Numbers come from the repository: 3,261 films; deletion a day after a room closes; 2–6 people. "Three minutes" is the promise, not a measured result.
+
+**Poster edition** (Rigved's call, DECISIONS.md "Poster edition"): `node scripts/make-pitch.mjs --posters --stories` writes `pitch/out/Flicksy-vision-posters.pdf` and Story images with every title card replaced by the film's real poster. The phone screens are recaptured with posters first:
+
+1. `node scripts/pitch-showcase-posters.mjs` writes `pitch/.cache/showcase-posters.json`.
+2. Run the server with `FLICKSY_CATALOG=pitch/.cache/showcase-posters.json`.
+3. Run `PITCH_SCREENS_OUT=pitch/.cache/screens node scripts/pitch-screens.mjs`.
+
+All output is git-ignored. Claude never opens it (D-014). Evidence that it worked, from 19 Dec 2026:
+- Layout checked on the grey-box copy (`--blind`).
+- 41 of 41 films matched a poster.
+- 62 of 62 images loaded (56 wall cards, 3 fan cards, 3 phone screens).
+
+Rigved is the first person to see the real posters.
 
 ## Bugs found and fixed during testing
 

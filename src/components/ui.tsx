@@ -191,40 +191,107 @@ export function useToast() {
   return { show, el };
 }
 
+type FanFilm = { id: string; title: string; year?: number | null; poster: string | null };
+
 /** Fanned stack of posters: the visual signature of Flicksy. */
 export function Fan({
   films,
   height,
+  leaving,
+  live,
   children,
 }: {
-  films: { id: string; title: string; year?: number | null; poster: string | null }[];
+  films: FanFilm[];
   height?: number;
+  /** In a live fan, the poster that just left on the left, kept for its fade-out. */
+  leaving?: FanFilm | null;
+  /** Posters slide between places instead of re-dealing; all load at one size so none reloads. */
+  live?: boolean;
   children?: React.ReactNode;
 }) {
   const n = films.length;
   const mid = (n - 1) / 2;
+  const card = (f: FanFilm, offset: number, out = false) => {
+    const style = {
+      "--rot": `${offset * 9}deg`,
+      "--delay": `${Math.abs(offset) * 70}ms`,
+      zIndex: out ? 0 : 10 - Math.round(Math.abs(offset) * 2),
+    } as React.CSSProperties;
+    return (
+      <div
+        className={`p${offset === 0 ? " hero" : ""}${out ? " out" : ""}`}
+        key={f.id}
+        style={style}
+        data-film={live ? f.id : undefined}
+      >
+        <Poster
+          src={f.poster}
+          title={f.title}
+          year={f.year}
+          size={live || offset === 0 ? "w342" : "w185"}
+          eager={live || offset === 0}
+        />
+      </div>
+    );
+  };
   return (
-    <div className="fan" style={height ? ({ "--fan-h": `${height}px` } as React.CSSProperties) : undefined}>
-      {films.map((f, i) => {
-        const offset = i - mid;
-        const style = {
-          "--rot": `${offset * 9}deg`,
-          "--delay": `${Math.abs(offset) * 70}ms`,
-          zIndex: 10 - Math.round(Math.abs(offset) * 2),
-        } as React.CSSProperties;
-        return (
-          <div className={`p ${offset === 0 ? "hero" : ""}`} key={f.id} style={style}>
-            <Poster
-              src={f.poster}
-              title={f.title}
-              year={f.year}
-              size={offset === 0 ? "w342" : "w185"}
-              eager={offset === 0}
-            />
-          </div>
-        );
-      })}
+    <div
+      className={`fan${live ? " live" : ""}`}
+      style={height ? ({ "--fan-h": `${height}px` } as React.CSSProperties) : undefined}
+    >
+      {leaving ? card(leaving, -mid - 1, true) : null}
+      {films.map((f, i) => card(f, i - mid))}
       {children}
+    </div>
+  );
+}
+
+/**
+ * The home page fan, dealing in a new poster every 10 seconds from `pool` (five on show). Holds
+ * still for reduced motion, while hovered and while the tab is hidden. Preloads only the next poster.
+ */
+export function LiveFan({
+  pool,
+  every = 10_000,
+  children,
+}: {
+  pool: FanFilm[];
+  every?: number;
+  children?: React.ReactNode;
+}) {
+  const [start, setStart] = useState(0); // counts up; positions wrap round the pool
+  const hovering = useRef(false);
+  const shown = Math.min(5, pool.length);
+  const rotates = pool.length > shown + 1;
+  const at = (k: number) => pool[(((start + k) % pool.length) + pool.length) % pool.length];
+
+  useEffect(() => {
+    if (!rotates || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden && !hovering.current) setStart((s) => s + 1);
+    }, every);
+    return () => window.clearInterval(id);
+  }, [rotates, pool.length, every]);
+
+  const next = rotates ? at(shown) : null;
+  useEffect(() => {
+    const url = next ? posterUrl(next.poster, "w342") : null;
+    if (url) new Image().src = url;
+  }, [next]);
+
+  return (
+    <div
+      className="live-fan"
+      onPointerEnter={() => (hovering.current = true)}
+      onPointerLeave={() => (hovering.current = false)}
+    >
+      <Fan
+        live
+        films={Array.from({ length: shown }, (_, k) => at(k))}
+        leaving={rotates && start > 0 ? at(-1) : null}
+      >
+        {children}
+      </Fan>
     </div>
   );
 }
