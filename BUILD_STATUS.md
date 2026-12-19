@@ -4,7 +4,15 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**Single-screen pilot** (D-024, local branch `feat/movie-battle`, not pushed). Quick Pick and Movie Battle are built behind `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, and both are off in production. Rigved: play it at `http://127.0.0.1:3400` (launch config `flicksy-pilot-demo`). Then decide whether to push for a Vercel preview with both switches on for Preview only, and observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Deploying to production waits for his word.
+**Single-screen pilot** (D-024, PR #18, draft, stacked on #17). Quick Pick and Movie Battle are built behind `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, and both are off in production.
+- At Rigved's request both switches are on for **Preview on `feat/movie-battle` only**. Other previews and Production are unchanged.
+- Preview (real films, phones can open it): https://flicksy-git-feat-movie-battle-rigvedkbansal-9730s-projects.vercel.app
+- Local demo films: `http://127.0.0.1:3400` (launch config `flicksy-pilot-demo`).
+
+Rigved:
+1. Play one Quick Pick and one Battle on the preview (Claude can't view real films, D-014).
+2. Observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
+3. Merging, and any production switch, waits for his word. Merge #15 → #16 → #17 → #18 in order.
 
 **More Hindi films** (D-023, accepted by Rigved, [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md)). Three stacked pull requests, merge in order:
 1. #15 (deck policy D).
@@ -38,12 +46,17 @@ Waiting on Rigved, in order:
 
 Screens (demo films): [docs/pilot/screens](docs/pilot/screens), made by `npx tsx scripts/pilot-screens.ts` against the local demo. Checks run 19 Dec 2026, local only: `npm run check` (format, lint, types, 216 unit and service tests, production build, 53 browser tests across four servers: switches off, both on, Quick Pick only, Battle only). All browser tests are simulated Chromium (Pixel 7 profile with set viewports), not physical phones. Nothing is pushed or deployed.
 
+Vercel preview checks, 19 Dec 2026 (status codes and test results only, D-014):
+- The first deployment, built before the switches were set, is the switches-off check: `/` 200 with the old homepage, `/pick` and `/battle` 404, room links resolve, and `pilot-switches.spec.ts` passed 2 with 1 skipped.
+- The redeploy with both switches on: `/`, `/pick`, `/battle`, `POST /api/pilot/pick` and `/search` all return 200, and the homepage is the new one. `pilot-switches.spec.ts` passed 3 of 3, including a host and guest private room on staging.
+- Staging has migration `0005_solo_sessions.sql` applied, and the table exists with 0 rows.
+
 **Open issues**
 - No physical-phone or group test yet.
 - Real-catalogue Battle and Quick Pick were not viewed by Claude (D-014). Rigved should play one round on real films before observing groups.
 - Battle search matches titles and years only, so a film known by another name won't be found.
 - Placement biases first taps toward Quick Pick (D-024). Compare modes on what happens after the tap.
-- The local demo is bound to 127.0.0.1, so phones can't reach it. A phone test needs a Vercel preview with the switches set for Preview.
+- The local demo is bound to 127.0.0.1, so phones can't reach it. Use the preview link for phones.
 
 ## Hindi supply (19 Dec 2026, `feat/hindi-supply` and `feat/hindi-apply`, D-023)
 

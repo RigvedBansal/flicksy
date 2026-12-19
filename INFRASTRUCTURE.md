@@ -79,8 +79,8 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
 | `FLICKSY_DECK`          | not set              | not set                  | not set           | Deck policy. Unset = `d` (D-022). `b` rolls back to the previous default. `e` adds local tags when a valid artifact is bundled |
-| `FLICKSY_QUICK_PICK`    | `on` in the pilot demo | not set                | not set           | `on` shows **Show us 3 films** and serves `/pick` (D-024). Unset or `off` = 404 and the old homepage |
-| `FLICKSY_BATTLE`        | `on` in the pilot demo | not set                | not set           | `on` shows **Movie Battle** and serves `/battle` (D-024). Unset or `off` = 404 |
+| `FLICKSY_QUICK_PICK`    | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | not set | `on` shows **Show us 3 films** and serves `/pick` (D-024). Unset or `off` = 404 and the old homepage |
+| `FLICKSY_BATTLE`        | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | not set | `on` shows **Movie Battle** and serves `/battle` (D-024). Unset or `off` = 404 |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |
 | `SENTRY_DSN`            | not set              | later                    | later             | Deferred                                         |
 
