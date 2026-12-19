@@ -1,8 +1,10 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (Hindi supply applied).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (single-screen pilot built locally, D-024).
 
 ## Next action
+
+**Single-screen pilot** (D-024, local branch `feat/movie-battle`, not pushed). Quick Pick and Movie Battle are built behind `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, and both are off in production. Rigved: play it at `http://127.0.0.1:3400` (launch config `flicksy-pilot-demo`). Then decide whether to push for a Vercel preview with both switches on for Preview only, and observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Deploying to production waits for his word.
 
 **More Hindi films** (D-023, accepted by Rigved, [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md)). Three stacked pull requests, merge in order:
 1. #15 (deck policy D).
@@ -21,6 +23,27 @@ Waiting on Rigved, in order:
 1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
 2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
 3. Share the new four-page vision PDF with friends.
+
+## Single-screen pilot (19 Dec 2026, `feat/movie-battle`, D-024)
+
+| What | Where | Evidence |
+|---|---|---|
+| Homepage "Still deciding what to watch?" with **Show us 3 films** (prominent), **Movie Battle** and **Vote privately**. The old homepage renders when both switches are off | `app/page.tsx` | Browser tests for each switch combination: off, both on, Quick Pick only and Battle only. All three actions fit at 360×740 and 390×844 |
+| Quick Pick: 3 films from policy D, a one-line reason each, swap one, three more, Undo, no repeats across settings changes, exhaustion message, confirm with copy title and playback question | `/pick`, `src/components/pilot/QuickPick.tsx`, `src/server/picks.ts`, `app/api/pilot/[action]` | Unit tests for 0/1/2/3/10 films, swap in place, exhaustion over all 40 demo films and settings changes. Browser tests: swap, Undo, double tap, reload, Hindi filter, confirm, reload. On a laptop (1024×768, 1280×800, 1440×900) all three choices sit in one row above the pinned bar |
+| Movie Battle lineup: search by title or year, nominate, deal wildcards, duplicate refused, clashes flagged with Keep or Remove, short pools explained (no 4-film bracket) | `/battle`, `Battle.tsx`, `searchFilms`, `checkField` | Unit tests for 0/5/8 nominations, 5 + exactly 3 wildcards, same-name films and tiny pools. Browser test for same-name films, the duplicate, a clash and a 3-film pool |
+| Bracket: a pure reducer replayed from (field, seed, log). Pick, coin flip, rule out, send through, rule out too. Undo, and no double advance | `src/lib/bracket.ts`, `battle-state.ts` | 12 reducer tests, including the brief's A–H draw (7 decisions, champion H) and coin fairness. Browser test of A–H with reloads at the semi-final and after the reveal |
+| Champion reveal with a truthful path, wildcard line only if it won, whole bracket, We're watching this, Just played for fun, Play again and Share (public link only) | `Battle.tsx`, `app/globals.css` | Browser tests for path text, confirm lock after reload, share text and a new session on replay. "Nothing landed this time" when everything is ruled out |
+| Measurement: `mode` counts in `daily_metrics`, deduplicated by `app.solo_sessions` (hashed random ref, marks only), 24 h cleanup, dashboard section, `npm run report` line | `src/server/solo.ts`, `0005_solo_sessions.sql`, `dashboard.ts` | Unit tests for dedupe, 180 s, playback correction, replay, expiry, a failed write and analytics off. Browser tests read the session marks |
+| Demo fixtures: d38 and d39 share the title "Second Innings", d40 has a very long title, and d35–d37 have no poster | `scripts/gen-demo-catalog.mjs`, `catalog/demo-catalog.json` | Long-title browser test at 360×740, 390×844 and 1280×800 |
+
+Screens (demo films): [docs/pilot/screens](docs/pilot/screens), made by `npx tsx scripts/pilot-screens.ts` against the local demo. Checks run 19 Dec 2026, local only: `npm run check` (format, lint, types, 216 unit and service tests, production build, 53 browser tests across four servers: switches off, both on, Quick Pick only, Battle only). All browser tests are simulated Chromium (Pixel 7 profile with set viewports), not physical phones. Nothing is pushed or deployed.
+
+**Open issues**
+- No physical-phone or group test yet.
+- Real-catalogue Battle and Quick Pick were not viewed by Claude (D-014). Rigved should play one round on real films before observing groups.
+- Battle search matches titles and years only, so a film known by another name won't be found.
+- Placement biases first taps toward Quick Pick (D-024). Compare modes on what happens after the tap.
+- The local demo is bound to 127.0.0.1, so phones can't reach it. A phone test needs a Vercel preview with the switches set for Preview.
 
 ## Hindi supply (19 Dec 2026, `feat/hindi-supply` and `feat/hindi-apply`, D-023)
 

@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). In review: deck policy D, which picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). Also in review: 182 more Hindi films through a lower vote floor for Hindi only, which takes the catalogue to 3,443 ([docs/recs/hindi-supply.md](docs/recs/hindi-supply.md), [D-023](DECISIONS.md)). Next: the first five-phone test |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). In review: deck policy D, which picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). Also in review: 182 more Hindi films through a lower vote floor for Hindi only, which takes the catalogue to 3,443 ([docs/recs/hindi-supply.md](docs/recs/hindi-supply.md), [D-023](DECISIONS.md)). Built locally, not deployed: a **single-screen pilot** with *Quick Pick* (three films to talk about) and *Movie Battle* (an 8-film knockout the group argues out loud), behind two switches that are off in production ([D-024](DECISIONS.md), [docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Next: the first five-phone test and three observed groups |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), five phone-sized pages for friends: what Flicksy is, how it works, how the pick is decided, “the film we almost watched”, and what’s coming next. Famous real films appear as our own title cards. `node scripts/make-pitch.mjs --posters` makes a private edition with the real posters, which is not committed. Its QR code is tagged `?src=warm`. `node scripts/make-pitch.mjs --stories` also writes 1080 × 1920 images for WhatsApp status |
 
 ## Try it
@@ -19,6 +19,23 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 3. The host presses **Start with N**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**. If nothing works because the group had seen most of the films, the host can deal **Same mood, less obvious picks**.
 5. Lost the tab? The home page shows **Return to your room** in the same browser.
+
+## Single-screen pilot (switches, off in production)
+
+Some groups enjoy arguing about what to watch. The pilot tests whether one shared screen can make that argument fun and still end with a film ([D-024](DECISIONS.md)). With `FLICKSY_QUICK_PICK=on` and `FLICKSY_BATTLE=on` the homepage asks "Still deciding what to watch?" and offers three ways in:
+
+- **Show us 3 films** (`/pick`): three films with one plain reason each. *Seen it · swap* replaces one film, *Three more* replaces all three, and *Undo* reverses the last change. A film already shown is never dealt again.
+- **Movie Battle** (`/battle`): everyone backs a film, Flicksy deals wildcards up to 8, then a knockout of seven matches. The group argues, and the person holding the device taps the winner, flips a coin or rules a film out. It ends with *Tonight's champion* and the path it took.
+- **Vote privately**: the existing room, unchanged.
+
+With both switches off the homepage and rooms are exactly as before. Counts per mode appear on the founder dashboard; no titles, searches or brackets are stored.
+
+```bash
+# local pilot demo: demo films, both switches on, http://127.0.0.1:3400
+export PILOT_DB=postgres://localhost:5432/flicksy_pilot
+createdb flicksy_pilot && DATABASE_URL_UNPOOLED=$PILOT_DB npx tsx scripts/migrate.ts
+DATABASE_URL=$PILOT_DB DATABASE_URL_UNPOOLED=$PILOT_DB FLICKSY_CATALOG=demo FLICKSY_QUICK_PICK=on FLICKSY_BATTLE=on npx next dev -H 127.0.0.1 -p 3400
+```
 
 ## How it's built
 
@@ -34,6 +51,7 @@ One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumb
 | [docs/discovery/REPORT.md](docs/discovery/REPORT.md) | Why decks felt obvious, deck policies A/B/C compared, what to pilot |
 | [docs/recs/REPORT.md](docs/recs/REPORT.md) | Deck policy D: root cause, before and after, blind test, local tags, rollback |
 | [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md) | How many more Hindi films TMDB could add, by genre and length (counts only), and the proposal |
+| [docs/pilot/observation-plan.md](docs/pilot/observation-plan.md) | Five minutes with each of three groups using the single-screen pilot |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Environments, deploys, secrets handling, recovery |
 
 ## Founder dashboard

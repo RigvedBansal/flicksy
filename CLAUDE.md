@@ -28,12 +28,12 @@ We succeed when people actually settle on something. A beautifully animated deck
 
 ### Constraints for version one
 
-- Two to six people, including the host. One browser per person. India first. English interface with Hindi and English movie options initially.
+- Two to six people, including the host. One browser per person in a private room; the single-screen pilot modes (Quick Pick, Movie Battle, D-024) run on one shared screen behind switches. India first. English interface with Hindi and English movie options initially.
 - One shared screen for playback, so only ask which services are available on that screen. Any service is the default. Never collect streaming credentials.
 - Link and QR entry. No account, email, app install, contacts access or onboarding quiz. A nickname is optional. Generate a guest label when blank.
 - One shared set of up to ten titles. Private reactions. One recommendation with a reason and at most two alternatives. One person confirms the group decision after asking the room.
 - The product should work without a commercial language model. Use explicit feedback and measurable ranking. Do not claim the system has learned a person's taste after a handful of taps.
-- Exclude solo mode, special date mode, social feeds, permanent profiles, chat, trailers, payments, TV series, friend graphs, push notifications and native apps. Two friends already work in a regular room.
+- Exclude solo mode (a personal profile or taste quiz; one shared screen for a group is the D-024 pilot, not solo mode), special date mode, social feeds, permanent profiles, chat, trailers, payments, TV series, friend graphs, push notifications and native apps. Two friends already work in a regular room.
 
 ## Milestone 1 | A complete decision on two devices
 

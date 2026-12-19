@@ -124,6 +124,31 @@ test("Quick Pick: swap, undo, three more, reload, settings, confirm", async ({ p
   expect(await noSideScroll(page)).toBe(true);
 });
 
+test("Quick Pick on a laptop: three side by side, every choice above the pinned bar", async ({ page }) => {
+  for (const vp of [
+    { width: 1024, height: 768 },
+    { width: 1280, height: 800 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto("/pick");
+    await expect(page.getByRole("heading", { name: "Three to talk about" })).toBeVisible();
+    await expect(page.locator(".qp-card")).toHaveCount(3);
+    const watch = page.getByRole("button", { name: /^We're watching this: / });
+    const barTop = (await page.locator(".qp-bar").boundingBox())!.y;
+    const tops = new Set<number>();
+    for (let i = 0; i < 3; i++) {
+      expect(await inView(page, watch.nth(i))).toBe(true);
+      const box = (await watch.nth(i).boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(barTop);
+      tops.add(Math.round(box.y));
+    }
+    expect(tops.size).toBe(1); // one row
+    expect(await inView(page, page.getByRole("button", { name: "Three more" }))).toBe(true);
+    expect(await noSideScroll(page)).toBe(true);
+  }
+});
+
 test("Quick Pick: a small pool shows what exists and says when it runs out", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto("/pick");

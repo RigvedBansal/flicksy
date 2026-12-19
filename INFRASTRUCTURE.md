@@ -79,6 +79,8 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
 | `FLICKSY_DECK`          | not set              | not set                  | not set           | Deck policy. Unset = `d` (D-022). `b` rolls back to the previous default. `e` adds local tags when a valid artifact is bundled |
+| `FLICKSY_QUICK_PICK`    | `on` in the pilot demo | not set                | not set           | `on` shows **Show us 3 films** and serves `/pick` (D-024). Unset or `off` = 404 and the old homepage |
+| `FLICKSY_BATTLE`        | `on` in the pilot demo | not set                | not set           | `on` shows **Movie Battle** and serves `/battle` (D-024). Unset or `off` = 404 |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |
 | `SENTRY_DSN`            | not set              | later                    | later             | Deferred                                         |
 
@@ -166,7 +168,7 @@ Sources: [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), 
 
 ## Daily cleanup (Milestone 4)
 
-Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `vercel.json`. Vercel sends `Authorization: Bearer $CRON_SECRET`, and the route refuses without it. Hobby plan crons run once a day, at some point within the scheduled hour. To run it by hand against a database: `DATABASE_URL=... npm run db:cleanup`. Check results in Vercel → Logs, filtered to `[flicksy] cleanup`.
+Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `vercel.json`. It also deletes single-screen pilot session rows (`app.solo_sessions`, D-024) 24 hours after their two hours are up; the daily counts stay. Vercel sends `Authorization: Bearer $CRON_SECRET`, and the route refuses without it. Hobby plan crons run once a day, at some point within the scheduled hour. To run it by hand against a database: `DATABASE_URL=... npm run db:cleanup`. Check results in Vercel → Logs, filtered to `[flicksy] cleanup`.
 
 ## Measurement and the founder dashboard (D-020)
 
@@ -194,3 +196,12 @@ ALTER TABLE app.decisions DROP COLUMN prior_use;
 DELETE FROM app.schema_migrations WHERE name = '0004_analytics.sql';
 ```
 Old home-view event rows are not restored. They are already counted in `daily_metrics`.
+
+## Single-screen pilot switches (D-024)
+
+Quick Pick (`/pick`) and Movie Battle (`/battle`) run on one shared screen, behind `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`. Both are read at request time, so a change takes effect on the next deploy without a code change. With both off the homepage is exactly the previous one, and room links are untouched either way.
+
+- **Local demo:** launch configuration `flicksy-pilot-demo` (`.claude/launch.json`) runs `next dev` on `127.0.0.1:3400`. It uses the database `flicksy_pilot`, the demo catalogue and both switches on. It is bound to loopback only, so it isn't reachable from a phone. To try it on a phone, use a Vercel preview with the switches set for Preview, after Rigved approves.
+- **Data:** migration `0005_solo_sessions.sql` (additive) adds `app.solo_sessions`, one short-lived row per session for deduplication. Counts go to `app.daily_metrics` under `dim = 'mode'`. No titles, film ids, search text or bracket history are stored.
+- **Rollback:** unset both variables (or set them to `off`) and redeploy. To remove the table after reverting the code: `DROP TABLE app.solo_sessions; DELETE FROM app.schema_migrations WHERE name = '0005_solo_sessions.sql';`. The `mode` rows in `daily_metrics` can stay, because the dashboard ignores them without the code.
+- **Browser tests:** `playwright.config.ts` starts three extra `next start` servers on the same build and database: 3101 with both on, 3102 with Quick Pick only and 3103 with Battle only. The main server on 3100 keeps both off, as in production. Against a deployment (`E2E_BASE_URL`), add `E2E_QUICK_PICK=on` and/or `E2E_BATTLE=on` when that deployment has them on.

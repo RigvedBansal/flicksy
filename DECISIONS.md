@@ -294,3 +294,60 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 
 **Rollback** Revert the `catalog/real/*.json` files from that change.
 **Revisit** After the five-phone test and the first Hindi pilot rooms. If Hindi rooms show more No or Seen it on the new films than on the old ones, go back to 50 : 6.5 and hand-pick instead.
+
+### D-024 · Single-screen pilot: Quick Pick and Movie Battle, behind two switches
+
+**Status** Built 19 Dec 2026 on the local branch `feat/movie-battle` at Rigved's request. It is not pushed, deployed or merged. Both switches are off unless set, so production keeps the current homepage.
+**Date** 19 Dec 2026 · **By** Rigved (brief `Flicksy-Movie-Battle.md`, written after feedback from potential users). Claude designed and built it
+**Assumption under test** Flicksy so far assumed groups want the "what do we watch" talk to end. Some people enjoy that talk. The pilot tests whether making the choice entertaining, social and quick on *one* screen settles more nights than private voting on every phone.
+**Decision**
+- **Homepage.** "Still deciding what to watch?" and three ways in, in a fixed order:
+  1. **Show us 3 films** (One screen · No setup). This is the prominent lime button.
+  2. **Movie Battle** (8 films · 1 winner).
+  3. **Vote privately** (Everyone joins by link). This starts the existing room.
+
+  New modes show no names, headcounts, logins, QR codes or rooms. With both switches off the original homepage renders unchanged. Room links (`/r/…`) never pass through the chooser.
+- **Quick Pick (`/pick`).** Three films from the existing deck selector (policy D, D-022) with the room's filters. Each has one sentence built from its metadata: the genre or mood fit, its length against the filter, its year or language. Unknown facts are omitted. There are no percentages and no invented availability.
+  - "Seen it · swap" replaces one card in place. "Three more" replaces the set.
+  - A film shown once is never dealt again in that session, including after a settings change.
+  - Undo reverses the last swap or refresh.
+  - Replies carry a sequence number, so a slow or stale reply can't overwrite a newer screen.
+  - With fewer films than three it shows what exists. When it runs out it keeps the cards and says so. It never widens filters by itself.
+- **Movie Battle (`/battle`).** "What's everyone backing?" builds an 8-film lineup.
+  - People search by title or year and nominate. "Deal all 8" or "Fill remaining spots (N)" adds wildcards from the same selector. A duplicate is refused.
+  - A nomination that clashes with the settings is flagged and never removed silently: the operator chooses "Keep it" or "Remove".
+  - Starting needs 8 distinct films. With a smaller pool it shows the count and offers settings or Quick Pick. There is no 4-film bracket.
+  - The field is frozen and shuffled once by a seed: 4 quarter-finals, 2 semi-finals and a final, so 7 decisions.
+  - Each match shows both films with one reason each, chosen against the other film ("Shorter by 22 min", "The older one, from 1998").
+  - Every advance is a labelled tap: "This one wins", "Flip a coin" or "Rule it out". Opening details never advances.
+  - A coin flip is a hash of the seed and the match. It is shown plainly, and Undo then flipping again gives the same answer, so a reroll is impossible.
+  - Ruling a film out asks whether to send the other through or rule it out too. Empty pairings are skipped. If everything goes, the screen reads "Nothing landed this time", never a fake champion.
+- **Champion.** "Tonight's champion", with the path told truthfully: who it beat, any coin flip or walkover, and a wildcard mention only if the winner was one. The whole bracket is one tap away.
+  - The buttons are "We're watching this", "Just played for fun" and "Play again".
+  - Share text: "Our movie night champion was [title]. What wins yours?" The link is to the public homepage (`/?from=share`), never to a session.
+  - Reduced motion removes every animation. There is no sound.
+- **State.** The bracket is a pure reducer replayed from (field, seed, action log), so reloads, Undo, double taps and stale tabs are deterministic and can't advance twice. The tab keeps the snapshot in `sessionStorage`. The server validates every film, nomination and deal. A session lasts 2 hours.
+- **Measurement** goes into the existing anonymous daily counts (`app.daily_metrics`) under dimension `mode` (`quick`, `battle`):
+  - entries, starts, first matchup resolved, champion reached, nothing landed, confirmations, confirmations within 180 s, playback yes, no or later, played for fun, and replays;
+  - deduplicated through a short-lived `app.solo_sessions` row: a hashed random id, mode, traffic class, two server times and true/false marks;
+  - no titles, film ids, search text or bracket history are stored;
+  - rows are deleted 24 hours after expiry, with the room cleanup;
+  - a replay counts as `replay`, never as a new entry or person;
+  - a failed or switched-off analytics write never breaks the game;
+  - the founder dashboard and `npm run report` show a "Single-screen pilot" section.
+- **Switches.** `FLICKSY_QUICK_PICK=on` and `FLICKSY_BATTLE=on`, read at request time. Off means the page and its API return 404 and the homepage drops the action. Both are off unless set.
+
+**Why the homepage order matters** Position and emphasis drive clicks more than names do. The first, brightest button gets most first taps whatever it says. So "Show us 3 films" will look most popular partly because it is on top. Compare modes on what happens *after* the tap (confirmed ÷ starts, within 180 s, playback yes), not on share of taps. If Battle needs a fair test of interest, swap the order for a week rather than reading tap share.
+**The clock is different** A room's 180 s clock starts when the host creates the room. A single-screen session's clock starts when the page opens, and for Battle that includes building the lineup. The two "within 180 s" numbers aren't comparable one to one.
+**Conflict with CLAUDE.md, and Rigved's call** CLAUDE.md's version-one constraints said "Exclude solo mode" and "One browser per person". Rigved chose to test one-screen play because users said they like the discussion. These modes are one shared screen for a group, not a solo profile or taste quiz, so the MVP's other exclusions still hold: no accounts, chat, feeds or AI. CLAUDE.md's constraint lines are updated to say so.
+**Claude's challenge** One screen gives up private vetoes, which D-001 relied on. The quietest person may not get heard. The observation plan watches for exactly that, who holds the device and whether anyone goes quiet, and the private room stays one tap away.
+**Rejected**
+- A 4-film bracket for small pools: it is three decisions, too short to be fun and too thin to trust.
+- Automatic coin flips for ties: the group must ask for one.
+- Reviving ruled-out films to fill a hole.
+- Scores or "match" percentages.
+- A live model for reasons. Metadata sentences are explainable and cost nothing.
+
+**Zero cost** No new provider, model, paid API, job, public endpoint or service. It uses the same app, database and catalogue.
+**Rollback** Unset `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, or set them to `off`, and redeploy. Migration `0005_solo_sessions.sql` is additive and can stay.
+**Revisit** After observing 3 groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Recommend the next experiment only from what was seen.

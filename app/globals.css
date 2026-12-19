@@ -3055,7 +3055,9 @@ main.pilot {
     border-top: 0;
   }
 
+  /* The poster follows the screen's height, so the choice stays above the bar on a 1280×800 laptop. */
   .qp-art {
+    width: min(100%, max(200px, calc((100vh - 470px) / 1.5)));
     border-radius: var(--r-s);
   }
 
@@ -3080,17 +3082,23 @@ main.pilot {
     align-self: end;
   }
 
+  /* Pinned like on a phone: "Three more" and Undo are always in reach of whoever holds the laptop. */
   .qp-bar {
-    position: static;
-    margin: var(--s6) 0 0;
-    padding: var(--s4) 0 0;
+    margin: var(--s5) 0 0;
+    padding: var(--s3) 0 calc(var(--s3) + var(--safe-b));
     grid-template-columns: 1fr auto;
     align-items: center;
-    background: none;
   }
 
   .qp-bar-actions .qp-more {
     min-width: 200px;
+  }
+}
+
+/* Wide enough for the two card buttons on one line. */
+@media (min-width: 980px) {
+  .qp-actions {
+    grid-template-columns: 1.25fr 1fr;
   }
 }
 

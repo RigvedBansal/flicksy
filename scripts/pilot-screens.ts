@@ -8,6 +8,8 @@ const ORIGIN = process.argv[2] || "http://127.0.0.1:3400";
 const OUT = "docs/pilot/screens";
 
 async function settle(page: Page) {
+  // The dev server's corner badge isn't part of the product.
+  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   await page.waitForTimeout(300);
 }
@@ -23,7 +25,10 @@ async function main() {
     await demo.context().close();
 
     // 1. Quick Pick on a laptop, where the three films sit side by side.
-    const laptop = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+    const laptop = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      deviceScaleFactor: 1.5,
+    });
     const qp = await laptop.newPage();
     await qp.goto(`${ORIGIN}/pick`);
     await qp.getByRole("heading", { name: "Three to talk about" }).waitFor();
@@ -34,7 +39,7 @@ async function main() {
     // 2 and 3. Movie Battle on a phone: a quarter-final, then the champion.
     const phone = await browser.newContext({
       viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 3,
+      deviceScaleFactor: 2,
       isMobile: true,
       hasTouch: true,
     });
