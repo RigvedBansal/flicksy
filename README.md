@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). Next: the first five-phone test, measured with `npm run report` |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). In review: a private founder analytics dashboard (branch `feat/founder-analytics`, [D-020](DECISIONS.md)). Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), three pages for friends, with screens from the current app |
 
 ## Try it
@@ -22,7 +22,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 
 ## How it's built
 
-One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumbai. Rooms poll a small snapshot every couple of seconds. The voting rules are enforced inside database transactions, so seats, votes and the final decision stay correct when many people tap at once. No AI services and no third-party tracking.
+One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumbai. Rooms poll a small snapshot every couple of seconds. The voting rules are enforced inside database transactions, so seats, votes and the final decision stay correct when many people tap at once. No AI services and no third-party tracking. Analytics lives in the same database as daily counts with no identifiers (see "Founder dashboard" below).
 
 | Read this | For |
 |---|---|
@@ -33,6 +33,17 @@ One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumb
 | [DECISIONS.md](DECISIONS.md) | Decisions, reasons and rejected alternatives |
 | [docs/discovery/REPORT.md](docs/discovery/REPORT.md) | Why decks felt obvious, deck policies A/B/C compared, what to pilot |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Environments, deploys, secrets handling, recovery |
+
+## Founder dashboard
+
+A private, phone-friendly dashboard at `/admin/analytics` answers: how many groups chose a film, where groups drop out, how many said they pressed play, which link brought the groups that finished, and what to check next. It covers acquisition, recommendations, timing and data quality, with every rate shown as "n of d".
+
+- **Access:** owner passphrase (`FLICKSY_ADMIN_KEY`, set on Vercel), entered once on `/admin/login`. Without the key the admin area doesn't exist (404).
+- **Sample:** `/admin/analytics/demo` shows clearly labelled fictional data.
+- **Sources:** share `/?src=ig`, `/?src=warm` or `/?src=partner`; guests' "Host your own" link is `/?src=next`.
+- **Terminal:** `npm run report` prints the same readout.
+
+How it counts, what it never measures, rollout and rollback: [DECISIONS.md D-020](DECISIONS.md) and [INFRASTRUCTURE.md](INFRASTRUCTURE.md#measurement-and-the-founder-dashboard-d-020). Screens: [docs/analytics](docs/analytics).
 
 ## Develop locally
 
@@ -52,6 +63,7 @@ Checks (also run by GitHub Actions on every pull request):
 npm test             # unit + service tests on Postgres
 npm run test:e2e     # Playwright, separate browser contexts
 npm run lint && npm run typecheck && npm run format:check
+npm run report       # founder readout (add --range 30d, --internal or --csv)
 ```
 
 Deck experiments (no code edits needed):

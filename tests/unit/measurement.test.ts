@@ -2,8 +2,8 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { connect } from "@/server/db";
 import * as rooms from "@/server/rooms";
 import { cleanup, RETENTION_AFTER_EXPIRY_MS } from "@/server/maintenance";
-import { buildReport } from "@/server/report";
 import { rateLimit, LIMITS } from "@/server/ratelimit";
+import { ref } from "@/server/measure";
 import type { Choice } from "@/lib/types";
 
 const sql = connect(process.env.DATABASE_URL!);
@@ -42,113 +42,14 @@ async function voteAll(b: Browser, invite: string, pick: (i: number) => Choice) 
   await rooms.submitBallot(sql, invite, b.cred, { round: s.round!.number });
   await rooms.submitBallot(sql, invite, b.cred, { round: s.round!.number }); // retried submit
 }
-const window = { traffic: ["demo"], from: 0, to: Date.now() + 3_600_000 };
 
 beforeEach(async () => {
   await sql`TRUNCATE app.rooms CASCADE`;
-  await sql`TRUNCATE app.events, app.rate_limits`;
+  await sql`TRUNCATE app.events, app.rate_limits, app.daily_metrics`;
 });
 
-describe("measurement report against a known sequence", () => {
-  it("counts a retry, a returning user and an abandoned room correctly, once each", async () => {
-    // Room A: three people. Round 1 all veto (no match), retry, round 2 everyone Fine, confirmed, played.
-    const a = await newRoom("A-host");
-    const g1 = new Browser();
-    const g2 = new Browser();
-    await join(g1, a.invite, "G1");
-    await join(g2, a.invite, "G2");
-    // Returning user: g1 reloads on another tab with the same join key and joins again.
-    g1.jar.clear();
-    await join(g1, a.invite, "G1");
-    await rooms.startRound(sql, a.invite, a.host.cred);
-    await rooms.startRound(sql, a.invite, a.host.cred); // duplicate tap
-    for (const b of [a.host, g1, g2]) await voteAll(b, a.invite, () => "no");
-    expect((await snap(a.host, a.invite)).phase).toBe("recovery");
-    await rooms.startRound(sql, a.invite, a.host.cred);
-    for (const b of [a.host, g1, g2]) await voteAll(b, a.invite, () => "fine");
-    const s = await snap(a.host, a.invite);
-    await rooms.confirmMovie(sql, a.invite, a.host.cred, { round: 2, movieId: s.result!.ranked[0].movieId });
-    await rooms.recordFollowup(sql, a.invite, a.host.cred, { answer: "later" });
-    await rooms.recordFollowup(sql, a.invite, a.host.cred, { answer: "yes" });
-
-    // Room B: two people start voting and never finish (abandoned).
-    const b = await newRoom("B-host");
-    const gb = new Browser();
-    await join(gb, b.invite, "GB");
-    await rooms.startRound(sql, b.invite, b.host.cred);
-    await voteAll(b.host, b.invite, () => "want");
-
-    // Room C: created, nobody joins.
-    await newRoom("C-host");
-
-    // Everything expires; cleanup runs twice (idempotent).
-    const later = Date.now() + 3 * 3_600_000;
-    await cleanup(sql, later);
-    await cleanup(sql, later);
-
-    const r = await buildReport(sql, window);
-    expect(r.roomsCreated).toBe(3);
-    expect(r.roomsStartedVoting).toMatchObject({ n: 2, of: 3 });
-    expect(r.roomsDecided).toMatchObject({ n: 1, of: 2 });
-    expect(r.decidedInUnder3Min).toMatchObject({ n: 1, of: 1 });
-    expect(r.decidedInFirstRound).toMatchObject({ n: 0, of: 1 });
-    expect(r.roundsStarted).toBe(3);
-    expect(r.retries).toBe(1);
-    expect(r.noMatchRounds).toMatchObject({ n: 1, of: 2 });
-    expect(r.everyoneOpenDecisions).toMatchObject({ n: 1, of: 1 });
-    expect(r.guestsJoined).toBe(3); // g1 counted once despite rejoining
-    expect(r.medianGroupSize).toBe(3);
-    expect(r.playbackYes).toMatchObject({ n: 1, of: 1 });
-    expect(r.roomsAbandoned).toMatchObject({ n: 2, of: 3 });
-    // A: 3 people (each counted once despite two rounds and retries). B: host only.
-    expect(r.activatedPeople).toBe(4);
-    // Sprint measures (Flicksy-Next.md §6). A: confirmed in round 2, well within 180 s; B voted, never decided.
-    expect(r.confirmedWithin180s).toMatchObject({ n: 1, of: 2 });
-    expect(r.medianSecondsToFirstGuest).not.toBeNull();
-    // Only A's round 1 completed as a first round: three people, every card vetoed, nothing Seen.
-    expect(r.firstRounds.all.rounds).toBe(1);
-    expect(r.firstRounds["3-4"].rounds).toBe(1);
-    expect(r.firstRounds["2"].rounds).toBe(0);
-    expect(r.firstRounds.all.seenAffected.n).toBe(0);
-    expect(r.firstRounds.all.seenAffected.of).toBeGreaterThan(0);
-    expect(r.firstRounds.all.enthusiastic).toMatchObject({ n: 0, of: 1 });
-    expect(r.firstRounds.all.noMatch).toMatchObject({ n: 1, of: 1 });
-    expect(r.firstRounds.all.recoverableWithoutSeen).toMatchObject({ n: 0, of: 1 });
-    expect(Object.values(r.deckPolicies).reduce((x, y) => x + y, 0)).toBe(3);
-    expect(r.rescueRounds).toMatchObject({ n: 0, of: 1 });
-    expect(r.playback).toMatchObject({ yes: 1, no: 0, later: 0, unknown: 0 });
-
-    // Other traffic classes are separate.
-    expect((await buildReport(sql, { ...window, traffic: ["pilot"] })).roomsCreated).toBe(0);
-  });
-
-  it("reports Seen-affected rounds, the rescue round and a playback No with its reason", async () => {
-    // Two people. Round 1: everyone has seen everything. Rescue round: both want everything.
-    const a = await newRoom("S-host");
-    const g = new Browser();
-    await join(g, a.invite, "SG");
-    await rooms.startRound(sql, a.invite, a.host.cred);
-    for (const b of [a.host, g]) await voteAll(b, a.invite, () => "seen");
-    const rec = await snap(a.host, a.invite);
-    expect(rec.recovery?.rescueAvailable).toBe(true);
-    await rooms.startRound(sql, a.invite, a.host.cred, { rescue: true });
-    for (const b of [a.host, g]) await voteAll(b, a.invite, () => "want");
-    const s = await snap(a.host, a.invite);
-    await rooms.confirmMovie(sql, a.invite, a.host.cred, { round: 2, movieId: s.result!.ranked[0].movieId });
-    await rooms.recordFollowup(sql, a.invite, a.host.cred, { answer: "no", reason: "unavailable" });
-
-    const r = await buildReport(sql, window);
-    const f = r.firstRounds["2"];
-    expect(f.rounds).toBe(1);
-    expect(f.seenAffected.n).toBe(f.seenAffected.of); // every dealt card blocked only by Seen
-    expect(f.noMatch).toMatchObject({ n: 1, of: 1 });
-    expect(f.recoverableWithoutSeen).toMatchObject({ n: 1, of: 1 });
-    expect(r.firstRounds["5-6"].rounds).toBe(0);
-    expect(r.rescueRounds).toMatchObject({ n: 1, of: 1 });
-    expect(r.rescueRoundsDecided).toMatchObject({ n: 1, of: 1 });
-    expect(r.playback).toMatchObject({ yes: 0, no: 1, unknown: 0, noReasons: { unavailable: 1 } });
-  });
-
+// The room-outcome counts (formerly the event report) are tested in analytics.test.ts.
+describe("measurement privacy", () => {
   it("events never hold names, invite tokens, credentials or votes", async () => {
     const a = await newRoom("Secret Name");
     const g = new Browser();
@@ -166,7 +67,7 @@ describe("measurement report against a known sequence", () => {
 });
 
 describe("cleanup", () => {
-  it("deletes room data 24 h after expiry and keeps pseudonymous events", async () => {
+  it("deletes room data and its event trail 24 h after expiry, keeping only daily counts", async () => {
     const fresh = await newRoom("Keep");
     const old = await newRoom("Old");
     const g = new Browser();
@@ -189,8 +90,13 @@ describe("cleanup", () => {
       expect(n).toBe(0);
     }
     expect((await sql`SELECT 1 FROM app.rooms WHERE id = ${fresh.roomId}`).length).toBe(1);
-    const types = (await sql`SELECT type FROM app.events`).map((r) => r.type);
-    expect(types).toContain("ballot_submitted");
+    // The old room's temporary event trail went with it; its outcome survives as daily counts.
+    const [{ n: left }] =
+      await sql`SELECT count(*)::int AS n FROM app.events WHERE room_ref = ${ref(old.roomId)}`;
+    expect(left).toBe(0);
+    const [{ n: counted }] =
+      await sql`SELECT count(*)::int AS n FROM app.daily_metrics WHERE metric = 'created'`;
+    expect(counted).toBeGreaterThan(0);
     // An expired invite now explains itself.
     await expect(rooms.getSnapshot(sql, old.invite, old.host.cred, "http://t")).rejects.toMatchObject({
       status: 404,

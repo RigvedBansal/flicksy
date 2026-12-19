@@ -64,9 +64,19 @@ export async function record(
   at: number,
   opts: { memberId?: string; props?: Record<string, number | boolean | string | null> } = {},
 ) {
-  await tx`
+  // FLICKSY_ANALYTICS=off is the single switch for every analytics write (D-020).
+  if (process.env.FLICKSY_ANALYTICS === "off") return;
+  const insert = (db: Tx) => db`
     INSERT INTO app.events (id, type, at, room_ref, member_ref, browser_ref, traffic, experiment, catalog_version, props)
     VALUES (${`${type}:${ref(key)}`}, ${type}, ${at}, ${room.id ? ref(room.id) : null}, ${opts.memberId ? ref(opts.memberId) : null}, NULL,
-            ${room.traffic}, ${room.experiment}, ${room.catalog_version}, ${tx.json((opts.props ?? {}) as never)})
+            ${room.traffic}, ${room.experiment}, ${room.catalog_version}, ${db.json((opts.props ?? {}) as never)})
     ON CONFLICT (id) DO NOTHING`;
+  // A failed measurement write must never undo the action it describes: inside a transaction it runs
+  // in a savepoint, so only the event is rolled back.
+  try {
+    if ("savepoint" in tx) await (tx as postgres.TransactionSql).savepoint((sp) => insert(sp));
+    else await insert(tx);
+  } catch {
+    console.warn(`[flicksy] measurement write failed: ${type}`);
+  }
 }

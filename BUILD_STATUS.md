@@ -1,20 +1,37 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026.
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (founder analytics).
 
 ## Next action
 
-The discovery sprint is **in production** (PR #9, merged 19 Dec 2026): policy B decks, the Seen rescue round, one count rule, the fixed deck control, Return to room and the 3,261-film catalogue (D-019). Verified on production: the build log shows `applied 0003_deck_policy.sql`, and the live deck-count API reports 3,261 films. No rooms were created on production to check this. Report: [docs/discovery/REPORT.md](docs/discovery/REPORT.md).
+**Founder analytics** is built on branch `feat/founder-analytics` (D-020). It is not merged and not in production. Nothing was changed on Vercel or in either Supabase database.
 
-Follow-up branch `fix/stranded-and-report`:
-- It carries a reveal styling fix that was pushed to `feat/redesign` after PR #8 had merged, so it never reached `main`. Without it, production shows the reveal's Want/Fine tally unstyled.
-- `npm run report` now shows the sprint's measures: the primary outcome (confirmed within 180 s of room creation, of rooms that started voting), time to first guest, and Seen classes for completed first rounds by group size (2, 3–4, 5–6). It also shows deck policy, fallback and rescue use, and "Did you start it?" yes/no/later/no answer, with reasons kept separate.
+Waiting on Rigved, in order:
+1. Review the preview: `/admin/analytics/demo` shows fictional sample data.
+2. Approve setting `FLICKSY_ADMIN_KEY` and `CRON_SECRET` on Vercel Production, then merge.
+3. Set `FLICKSY_TRAFFIC=pilot` on Production before any marketing.
+4. **Privacy fix to ship soon.** Production cleanup has never run (no `CRON_SECRET`, no fallback), so expired rooms' names and votes have probably not been deleted on schedule. After merge, the first room created triggers cleanup and clears the backlog.
+5. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)).
 
-Next, waiting on Rigved:
-1. The blinded review (`npm run decks:blind`): check the decks aren't now too unfamiliar.
-2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then `npm run report -- --traffic internal`.
-3. `CRON_SECRET` on Vercel (needs his OK).
-4. Whether to approve the ~120 MB model download for policy C. I recommend not prioritising it.
+## Founder analytics (19 Dec 2026, `feat/founder-analytics`)
+
+| What | Where | Evidence |
+|---|---|---|
+| Room outcomes derived from room state, folded once into daily counts at close, live rows for open rooms | `src/server/analytics.ts`, migration `0004` | 8-room fixture: funnel 8→7→6→5→4→3, 14 participations, decision 3/6, fast 2/6, first-round no match 2/5 (1 of 2 recovered), playback 1/1/1, median 180 s. Identical live, aggregated (twice), and after deletion |
+| Cleanup: count, then delete at 24 h regardless; gaps recorded; opportunistic every 10 min; concurrency-safe | `src/server/maintenance.ts` | Tests: concurrent and repeated cleanup, failed aggregation → gap 1 and deletion still happens |
+| Event writes can't break the game; kill switch | `src/server/measure.ts` (savepoint), `FLICKSY_ANALYTICS=off` | Test: a trigger that rejects every event; room still reaches "decided" |
+| Sources and best-effort client signals | `CreateRoom.tsx`, `/api/m`, `RoomClient.tsx` | Invalid sources become `direct`, never overwritten; fresh rooms direct |
+| Owner login, dashboard, aggregate CSV, sample view | `src/server/owner.ts`, `app/admin/*`, `app/api/admin/*`, `src/components/admin/*` | Browser tests: redirect without session, 404 export, forged cookie, wrong passphrase, keyboard login at 390 px, no-store and noindex headers, 320 px sample view |
+| Dashboard maths, windows, readout | `src/server/dashboard.ts` | Windows in India time (last 7 complete days, Mon–Sun week, equal prior period); six-card classes 2/1/1/1/1 with Seen 3 of 6; cross-midnight retry counted on creation day |
+| Optional repeat-use question (off), playback "Change answer" | `rooms.ts recordPriorUse`, `RoomClient.tsx` | Host-only, 404 when off, 403 for guests |
+
+Checks run 19 Dec 2026 on Rigved's Mac:
+- `npm test`: 104 passed (22 new).
+- `npm run test:e2e`: 22 passed (3 new), including the existing 2- and 5-person flows.
+- Lint, types and the production build: clean.
+- The rollback SQL was run on the test database and the migration re-applied.
+
+All browser tests are simulated in headless Chromium, not physical phones. The old event-based report was removed. Its assertions moved to dashboard tests.
 
 ## Discovery sprint (19 Dec 2026, `feat/discovery`, merged as PR #9)
 

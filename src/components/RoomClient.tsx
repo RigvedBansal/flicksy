@@ -189,7 +189,7 @@ function Phase({ snap, invite, act }: { snap: RoomSnapshot; invite: string; act:
     case "reveal":
       return <Reveal snap={snap} act={act} invite={invite} />;
     case "recovery":
-      return <Recovery snap={snap} act={act} />;
+      return <Recovery snap={snap} act={act} invite={invite} />;
     case "decided":
       return <Decided snap={snap} act={act} invite={invite} />;
   }
@@ -392,8 +392,10 @@ function PrefsSheet({
   act,
   open,
   onClose,
+  invite,
   title = "Tonight's deck",
 }: {
+  invite: string;
   snap: RoomSnapshot;
   act: Act;
   open: boolean;
@@ -404,6 +406,16 @@ function PrefsSheet({
   const [draft, setDraft] = useState<RoomSettings>(snap.settings);
   const { busy, run, errorEl } = useAction(act);
   const { limit, pending } = useDeckCount(draft);
+  // The one-tap suggestion the host tried, so a save can be counted as "suggestion accepted".
+  const [tried, setTried] = useState<RoomSettings | null>(null);
+  const warned = useRef(false);
+  useEffect(() => {
+    // Best-effort, once per sheet (the server keeps one flag per room): too few films fit.
+    if (limit && !pending && !limit.ready && !warned.current) {
+      warned.current = true;
+      track("pool_warning", { invite });
+    }
+  }, [limit, pending, invite]);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -422,7 +434,14 @@ function PrefsSheet({
       </div>
       <Filters value={draft} onChange={setDraft} servicesAvailable={snap.servicesAvailable} disabled={busy} />
       <div className="sheet-foot">
-        <MatchCount limit={limit} pending={pending} onTry={setDraft} />
+        <MatchCount
+          limit={limit}
+          pending={pending}
+          onTry={(s) => {
+            setDraft(s);
+            setTried(s);
+          }}
+        />
         <div className="btn-row">
           <button
             className="btn ghost"
@@ -438,6 +457,9 @@ function PrefsSheet({
             onClick={async () => {
               if (!changed) return onClose();
               const r = await run("settings", { settings: draft });
+              if (r.ok && tried && JSON.stringify(tried) === JSON.stringify(draft)) {
+                track("suggestion", { invite });
+              }
               if (r.ok) onClose();
             }}
           >
@@ -526,7 +548,9 @@ function Lobby({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: st
           </span>
           {isHost && <span className="edit">Edit</span>}
         </button>
-        {isHost && sheet && <PrefsSheet snap={snap} act={act} open={sheet} onClose={() => setSheet(false)} />}
+        {isHost && sheet && (
+          <PrefsSheet snap={snap} act={act} invite={invite} open={sheet} onClose={() => setSheet(false)} />
+        )}
       </div>
 
       <div className="side">
@@ -883,7 +907,7 @@ function Reveal({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: s
 // No match
 // ---------------------------------------------------------------------------
 
-function Recovery({ snap, act }: { snap: RoomSnapshot; act: Act }) {
+function Recovery({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: string }) {
   const { busy, run, errorEl } = useAction(act);
   const [sheet, setSheet] = useState(false);
   const rec = snap.recovery!;
@@ -945,6 +969,7 @@ function Recovery({ snap, act }: { snap: RoomSnapshot; act: Act }) {
             <PrefsSheet
               snap={snap}
               act={act}
+              invite={invite}
               open={sheet}
               onClose={() => setSheet(false)}
               title="Change the deck"
@@ -980,6 +1005,103 @@ const REASONS: [string, string][] = [
   ["couldnt_agree", "We couldn't agree"],
   ["other", "Something else"],
 ];
+
+type Run = ReturnType<typeof useAction>["run"];
+type DecisionView = NonNullable<RoomSnapshot["decision"]>;
+
+/** "Did you start it?" Optional, never blocks playback. A corrected answer replaces the previous one. */
+function Followup({ d, busy, run }: { d: DecisionView; busy: boolean; run: Run }) {
+  const [editing, setEditing] = useState(false);
+  const answered = d.followup === "yes" || (d.followup === "no" && !!d.followupReason);
+  if (answered && !editing) {
+    return (
+      <div className="followup" style={{ textAlign: "left" }}>
+        <p>
+          {d.followup === "yes"
+            ? "Enjoy the film. Thanks for telling us."
+            : "Thanks. That helps us improve the picks."}
+        </p>
+        <button className="btn link" disabled={busy} onClick={() => setEditing(true)}>
+          Change answer
+        </button>
+      </div>
+    );
+  }
+  const answer = async (body: Record<string, string>) => {
+    const r = await run("followup", body);
+    if (r.ok && (body.answer === "yes" || body.reason)) setEditing(false);
+  };
+  return (
+    <div className="followup" style={{ textAlign: "left" }}>
+      {d.followup === "no" && !d.followupReason ? (
+        <>
+          <p>What happened? (optional)</p>
+          <div className="chips">
+            {REASONS.map(([k, label]) => (
+              <button
+                key={k}
+                className="chip"
+                disabled={busy}
+                onClick={() => answer({ answer: "no", reason: k })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <p>{d.followup === "later" ? "Did you start it? Tell us when you know." : "Did you start it?"}</p>
+          <div className="chips">
+            <button className="chip" disabled={busy} onClick={() => answer({ answer: "yes" })}>
+              Yes
+            </button>
+            <button className="chip" disabled={busy} onClick={() => answer({ answer: "no" })}>
+              No
+            </button>
+            <button
+              className="chip"
+              aria-pressed={d.followup === "later"}
+              disabled={busy}
+              onClick={() => answer({ answer: "later" })}
+            >
+              Later
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const PRIOR_USE_OPTIONS: [string, string][] = [
+  ["first", "First time"],
+  ["guest", "A guest with another group"],
+  ["same_group", "With this group"],
+  ["other", "Other"],
+];
+
+/** Optional, self-reported repeat-use question (feature-flagged). Shown after the playback question. */
+function PriorUse({ d, busy, run }: { d: DecisionView; busy: boolean; run: Run }) {
+  if (d.priorUse !== "unanswered") {
+    return <p className="hint">Thanks for answering.</p>;
+  }
+  return (
+    <div className="followup" style={{ textAlign: "left" }}>
+      <p>One more, optional: last time you used Flicksy, were you…</p>
+      <div className="chips">
+        {PRIOR_USE_OPTIONS.map(([k, label]) => (
+          <button key={k} className="chip" disabled={busy} onClick={() => run("prior_use", { answer: k })}>
+            {label}
+          </button>
+        ))}
+        <button className="chip" disabled={busy} onClick={() => run("prior_use", { answer: "skip" })}>
+          Skip
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function findMovie(snap: RoomSnapshot, id: string): Movie | undefined {
   return snap.round?.movies.find((m) => m.id === id);
@@ -1082,63 +1204,8 @@ function Decided({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: 
             <Icon name="share" /> Share tonight&apos;s pick
           </button>
 
-          {isHost && (
-            <div className="followup" style={{ textAlign: "left" }}>
-              {d.followup === "yes" ? (
-                <p>Enjoy the film. Thanks for telling us.</p>
-              ) : d.followup === "no" && d.followupReason ? (
-                <p>Thanks. That helps us improve the picks.</p>
-              ) : d.followup === "no" ? (
-                <>
-                  <p>What happened? (optional)</p>
-                  <div className="chips">
-                    {REASONS.map(([k, label]) => (
-                      <button
-                        key={k}
-                        className="chip"
-                        disabled={busy}
-                        onClick={() => run("followup", { answer: "no", reason: k })}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p>
-                    {d.followup === "later"
-                      ? "Did you start it? Tell us when you know."
-                      : "Did you start it?"}
-                  </p>
-                  <div className="chips">
-                    <button
-                      className="chip"
-                      disabled={busy}
-                      onClick={() => run("followup", { answer: "yes" })}
-                    >
-                      Yes
-                    </button>
-                    <button
-                      className="chip"
-                      disabled={busy}
-                      onClick={() => run("followup", { answer: "no" })}
-                    >
-                      No
-                    </button>
-                    <button
-                      className="chip"
-                      aria-pressed={d.followup === "later"}
-                      disabled={busy}
-                      onClick={() => run("followup", { answer: "later" })}
-                    >
-                      Later
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
+          {isHost && <Followup d={d} busy={busy} run={run} />}
+          {isHost && d.priorUse !== null && d.followup !== null && <PriorUse d={d} busy={busy} run={run} />}
 
           <hr className="perf" />
           {isHost ? (
@@ -1148,7 +1215,7 @@ function Decided({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: 
           ) : (
             <div className="stack">
               <p className="meta center">Liked that? Run the next one with your own crew.</p>
-              <Link className="btn paper" href="/?from=guest" onClick={() => track("host_cta", { invite })}>
+              <Link className="btn paper" href="/?src=next" onClick={() => track("host_cta", { invite })}>
                 Host your own movie night
               </Link>
               <button

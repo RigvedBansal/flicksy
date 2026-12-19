@@ -156,3 +156,39 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Risk** English decks under B now hold almost none of the most famous films. That may feel too unfamiliar and bring more No votes. The blinded review and the five-phone test should check for this. If it does, the next lever is a small guaranteed share of familiar films in B, not a smaller catalogue. Rollback: revert the `catalog/real/*.json` files from this change.
 **Revisit** After the five-phone test. Hindi needs hand curation, or other Indian languages.
 
+
+### D-020 · Founder analytics: counts from room state, owner-only dashboard
+
+**Date** 19 Dec 2026 · **By** Claude, from Rigved's brief (Flicksy-Analytics.md)
+**Audit of what existed**
+- `app.events` was written inside each action's transaction. A failed event write would have rolled back the player's action.
+- Events kept hashed room and member refs **forever**, which the brief rules out.
+- No room source. No owner login. Home views were counted once per tab session, not per page load.
+- **Production cleanup has never run.** The cron route refuses without `CRON_SECRET`, which was never set, and room creation did not clean up either, despite what INFRASTRUCTURE.md said. So the homepage's "deleted a day after a room closes" promise has probably not been kept on production. This branch fixes it without the secret (see below), and it should still be set.
+
+**Decision**
+- *Source of truth.* The room tables are the source of truth while a room exists. Outcomes (funnel stage, timings, playback, first-round Seen/No classes) are derived from them by `outcomesFor`, never from the event stream.
+- *Counting closed rooms.* When a room closes, its outcome is added once to `app.daily_metrics`, keyed by creation day (India time), traffic class, dimension and metric. No identifiers of any kind. `rooms.aggregated_at` stops double counting, and row locks make concurrent runs safe.
+- *Live dashboard.* It sums stored counts for closed rooms plus live derivations for unaggregated rooms. Open rooms are marked provisional and never counted as lost.
+- *Cleanup order.* Count closed rooms (may fail), then delete rooms 24 h after expiry regardless. A room that could not be counted becomes a `lost_unaggregated` gap, never a guess.
+- *Opportunistic cleanup.* It now runs at most every 10 minutes, after room creation (`after()`), so the deadline holds even without the cron.
+- *Events.* They are now a short-lived trail: deleted when the room is counted, or after 3 days at most. Every event write runs in a savepoint, so a failure only loses the event. `FLICKSY_ANALYTICS=off` stops all analytics writes.
+- *Source.* `?src=ig|warm|partner|next` on the homepage, else `direct`. It is carried in sessionStorage only to a room created in that tab, set once and never overwritten. Rooms from before the migration are `unmeasured`. Guests' "Host your own" link is now `/?src=next`.
+- *Best-effort client signals, no identifiers.* Home views (once per visible page load) and Start taps are daily counters per source. Whether a room used WhatsApp, Copy or Share, saw a too-few-films warning, or took a suggested filter is stored as a true/false flag on the room, deleted with it.
+- *Owner access.* `FLICKSY_ADMIN_KEY` (24+ characters, server-only). `/admin/login` sets a 30-day http-only, SameSite=Strict cookie signed with HMAC over its expiry; rotating the key signs everyone out. Login is rate limited (8 per 15 min per address).
+- *Admin pages.* Without a key the admin pages and API answer 404. There is no public fallback. They are dynamic, `private, no-store`, `noindex`.
+- *Owner traffic.* Rooms started while signed in are `internal` (an explicit sign-in, not device tracking). The live view shows `pilot` only, with a toggle to include `internal`. `test` and `demo` never appear.
+- *Sample view.* `/admin/analytics/demo` is fictional, deterministic and generated in memory through the same code. It is open on preview and local builds, owner-only in production, and labelled "Sample data".
+- *Optional repeat-use question.* "Last time you used Flicksy, were you…" sits behind `FLICKSY_PRIOR_USE_SURVEY=on` (off by default): host only, after the playback question, one answer per room, labelled self-reported. Playback answers can now be changed ("Change answer"); the latest replaces the previous.
+- *Report and export.* `npm run report` now prints the dashboard readout. The old event-based report (`src/server/report.ts`) is removed, because events no longer live long enough to report on. The CSV export is aggregate-only.
+
+**Why**
+- Accuracy over breadth: the outcome comes from the same tables the game uses.
+- No third party, no new cost, nothing to maintain beyond the existing cleanup.
+- The privacy promises stay true: nothing links people across rooms, and nothing survives a room except counts.
+
+**Not measured, by design** Unique people, daily actives, retention, guest-to-host conversion, messages actually sent, QR scans, which Reel someone saw.
+**Needs Rigved**
+- Set `FLICKSY_ADMIN_KEY` (Production, and Preview if wanted).
+- Set `CRON_SECRET`.
+- Set `FLICKSY_TRAFFIC=pilot` on Production before marketing.

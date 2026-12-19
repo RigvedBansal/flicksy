@@ -10,6 +10,8 @@ export const LIMITS = {
   create: { max: 40, windowMs: 10 * 60_000 },
   join: { max: 150, windowMs: 10 * 60_000 },
   write: { max: 3000, windowMs: 10 * 60_000 },
+  // Owner sign-in attempts: slows passphrase guessing to a crawl.
+  login: { max: 8, windowMs: 15 * 60_000 },
 } as const;
 export type Bucket = keyof typeof LIMITS;
 

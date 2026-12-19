@@ -34,6 +34,7 @@ const ACTIONS: Record<string, Handler> = {
   close: (s, i, c) => rooms.closeRoom(s, i, c),
   exclude: (s, i, c, b) => rooms.excludeMember(s, i, c, b),
   followup: (s, i, c, b) => rooms.recordFollowup(s, i, c, b),
+  prior_use: (s, i, c, b) => rooms.recordPriorUse(s, i, c, b),
   provider: (s, i, c) => rooms.recordProviderClick(s, i, c),
 };
 

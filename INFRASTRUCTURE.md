@@ -11,7 +11,7 @@ How Flicksy is built, hosted, deployed and recovered. No secrets live in this fi
 | Database | Supabase Postgres, free plan, region Mumbai `ap-south-1` | `flicksy-staging` (ref `tveynarusrrsnwghftwy`) and `flicksy-prod` (ref `ltjjevthtxyvrpwjbqkz`) created and migrated. Data API cannot see schema `app` (verified). Two older unrelated paused projects untouched |
 | Local database | Homebrew PostgreSQL 17 | Running as a login service. Databases `flicksy_dev`, `flicksy_test`, `flicksy_e2e` |
 | Movie data       | Bundled fictional catalogue now, TMDB-assisted curated catalogue later      | Fictional catalogue written. No TMDB key                |
-| Analytics        | Own `events` table plus local report. PostHog deferred (DECISIONS.md D-006) | Not built yet                                           |
+| Analytics        | Own database: daily counts plus owner-only dashboard (D-020). PostHog deferred (D-006) | Built on `feat/founder-analytics`, not yet in production. Needs `FLICKSY_ADMIN_KEY` |
 | Error monitoring | Sentry, deferred until the first preview deploy                             | Not set up                                              |
 
 ## Architecture
@@ -73,7 +73,10 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_TRAFFIC`       | `internal`           | `internal`               | `pilot`           | Separates test from real traffic                 |
 | `FLICKSY_CATALOG`       | `demo`               | `demo` or curated file   | curated file      | Demo data is always labelled                     |
 | `FLICKSY_EXPERIMENT`    | `baseline-v1`        | `baseline-v1`            | `baseline-v1`     | Attached to every event                          |
-| `CRON_SECRET`           | any value            | generated                | generated         | Protects the cleanup endpoint                    |
+| `CRON_SECRET`           | any value            | generated                | generated         | Protects the cleanup endpoint. **Not yet set on Vercel** |
+| `FLICKSY_ADMIN_KEY`     | optional             | optional                 | generated         | Owner passphrase for `/admin/analytics`, 24+ characters. Unset = admin area answers 404 |
+| `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
+| `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |
 | `SENTRY_DSN`            | not set              | later                    | later             | Deferred                                         |
 
@@ -100,7 +103,7 @@ E2E_BASE_URL=https://<preview-url> npx playwright test
 
 ## Scheduled jobs
 
-- `/api/cron/cleanup` runs once a day via Vercel Cron (the Hobby plan allows daily jobs). It deletes room details and ballots for rooms that expired, and closes rooms past expiry. Room creation also triggers an opportunistic cleanup, so deletion normally happens well within 24 hours of expiry.
+- `/api/cron/cleanup` runs once a day via Vercel Cron (the Hobby plan allows daily jobs). It first adds every closed room's outcome to the daily counts, then deletes room details and ballots 24 hours after expiry (even if counting failed). Since D-020, room creation also triggers the same cleanup at most every 10 minutes (`maybeCleanup`), so deletion holds whenever the app is used. Before D-020 neither ran on production, because `CRON_SECRET` was never set.
 - The same job keeps the production Supabase project active, which matters because free projects pause after a week without activity.
 
 ## Free tier limits and what we will hit first
@@ -159,6 +162,30 @@ Sources: [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), 
 
 Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `vercel.json`. Vercel sends `Authorization: Bearer $CRON_SECRET`, and the route refuses without it. Hobby plan crons run once a day, at some point within the scheduled hour. To run it by hand against a database: `DATABASE_URL=... npm run db:cleanup`. Check results in Vercel → Logs, filtered to `[flicksy] cleanup`.
 
-## Measurement
+## Measurement and the founder dashboard (D-020)
 
-`DATABASE_URL=<prod session URL from ~/.config/flicksy/secrets.env> npm run report -- --days 7` (read only). Set `FLICKSY_TRAFFIC=pilot` on Vercel Production when the real pilot starts. Until then, production rooms count as `internal`.
+**Dashboard:** `https://flicksy-wheat.vercel.app/admin/analytics` once `FLICKSY_ADMIN_KEY` is set on Production and the branch is merged. Sign in once with the passphrase, then stay signed in for 30 days on that browser. Add it to the phone's home screen. Sample view with fictional data: `/admin/analytics/demo` (open on previews, owner-only on production).
+
+**Terminal:** `DATABASE_URL=<prod session URL from ~/.config/flicksy/secrets.env> npm run report -- --range 7d` (read only, but it also folds closed rooms into counts, as the dashboard does). Options: `--range today|7d|30d|week|all`, `--internal`, `--csv`.
+
+**Traffic classes:** the live view shows `pilot` rooms only. Production must have `FLICKSY_TRAFFIC=pilot` before marketing, otherwise every real room is `internal` and only shows with "Include my test rooms". Rooms Rigved starts while signed in are always `internal`.
+
+**Source links:** `/?src=ig` (Instagram bio), `/?src=warm` (personal messages), `/?src=partner` (a partner page), `/?src=next` (set automatically on guests' "Host your own"). Anything else counts as Direct / unknown.
+
+**Tables:** `app.daily_metrics` (day, traffic, dim, key, metric, value; no identifiers) and `app.analytics_meta` (coverage start, last count, last error). Rooms carry `source`, `signals` and `aggregated_at`; decisions carry `prior_use`.
+
+**Retention:** room data and its event trail are deleted 24 hours after the room closes. Daily counts are kept for the disclosed pilot period. Delete them with `TRUNCATE app.daily_metrics` when it ends.
+
+**Rollout:** merging runs migration `0004_analytics.sql` in the Vercel build. It is additive: existing rooms become source `unmeasured` and old home-view rows are folded into counts. Then:
+1. Set `FLICKSY_ADMIN_KEY` and `CRON_SECRET` on Production.
+2. Set `FLICKSY_TRAFFIC=pilot` on Production.
+3. Redeploy.
+
+**Rollback:** set `FLICKSY_ANALYTICS=off` and redeploy to stop analytics writes instantly; the game is unaffected. To remove the schema, after reverting the code:
+```sql
+DROP TABLE app.daily_metrics, app.analytics_meta;
+ALTER TABLE app.rooms DROP CONSTRAINT rooms_source_chk, DROP COLUMN source, DROP COLUMN signals, DROP COLUMN aggregated_at;
+ALTER TABLE app.decisions DROP COLUMN prior_use;
+DELETE FROM app.schema_migrations WHERE name = '0004_analytics.sql';
+```
+Old home-view event rows are not restored. They are already counted in `daily_metrics`.
