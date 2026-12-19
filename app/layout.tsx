@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: "Flicksy · Pick tonight's movie together",
   description:
-    "Send one link. Everyone votes on the same ten films on their own phone. Flicksy finds the one nobody vetoed. No signup, no app.",
+    "Send one link. Everyone votes privately on up to 10 films. Flicksy finds the one nobody vetoed. No signup, no app.",
   referrer: "no-referrer",
   openGraph: {
     title: "Flicksy · Pick tonight's movie together",
-    description: "Ten quick votes on your phone. No signup, no app.",
+    description: "Up to 10 quick votes on your phone. No signup, no app.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Flicksy: five friends, ten films, one pick" }],
     type: "website",
   },

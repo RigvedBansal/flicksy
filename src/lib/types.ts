@@ -156,6 +156,10 @@ export interface RoundResult {
   vetoedCount: number;
   /** Titles someone had seen (and nobody vetoed). */
   seenCount: number;
+  /** Every dealt title in exactly one class. Aggregate counts only, never per film or per person. */
+  blocks?: { seenOnly: number; noOnly: number; both: number; allFine: number; wantEligible: number };
+  /** Titles with at least one Seen skip (seenOnly + both). */
+  seenAffected?: number;
 }
 
 export interface MemberView {
@@ -177,6 +181,12 @@ export interface DeckLimit {
   /** How many films would be available if that filter were removed. */
   withoutFilter: number | null;
   message: string;
+  /** Cards a round would deal now: 0 below the minimum, else min(eligible, 10). */
+  playable: number;
+  /** Whether these filters can start a round (participants are checked separately). */
+  ready: boolean;
+  /** Smallest single change that would make the deck playable, offered as a one-tap preview. */
+  suggestion: null | { label: string; settings: RoomSettings; count: number };
 }
 
 export interface RoomSnapshot {
@@ -219,6 +229,10 @@ export interface RoomSnapshot {
     vetoedCount: number;
     seenCount: number;
     deckSize: number;
+    /** Titles with any Seen skip. When at least half the deck, offer "less obvious picks". */
+    seenAffected: number;
+    /** Whether a short rescue round of less familiar films can be dealt. */
+    rescueAvailable: boolean;
   };
   decision: null | {
     movie: Movie;

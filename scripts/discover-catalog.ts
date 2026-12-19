@@ -1,19 +1,22 @@
 /**
  * Scripted discovery of well-known films from TMDB (DECISIONS.md D-015).
  *
- *   npm run catalog:discover -- --hi 500 --en 1000
+ *   npm run catalog:discover -- --hi 500 --en 1000 --hi-deep 2000 --en-deep 4000
  *
  * Picks the most-rated released feature films per original language (TMDB vote count, a proxy for
- * "people have heard of it"), then fetches runtime, genres, collection and synopsis for each.
+ * "people have heard of it"). Then, further down the same vote-ordered list (to the --*-deep rank),
+ * adds well-rated films: at least 50 votes and an average of 6.5 or more (D-019). These are the
+ * "less obvious but well-supported" films the discovery deck needs. Fetches runtime, genres,
+ * collection and synopsis for each.
  * Writes catalog/real/discovered.json. Then run `npm run catalog:import -- catalog/real/selection.csv`
  * to merge it with the hand-picked films (hand-picked rows always win).
  *
  * TMDB data goes straight to disk and only counts are printed: TMDB's terms bar using their content
  * with AI systems, and Claude runs this script. Facts must be refreshed within six months.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import os from "node:os";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
+import { tmdb } from "./lib/tmdb";
 import { mapGenres, moodsFor, shortBlurb, tagsFor } from "../src/server/importer";
 
 const args = process.argv.slice(2);
@@ -22,37 +25,11 @@ const arg = (name: string, d: number) => {
   return i >= 0 ? Number(args[i + 1]) : d;
 };
 const TARGETS: Record<string, number> = { hi: arg("hi", 500), en: arg("en", 1000) };
+// Rank to which the well-rated pass reaches (0 turns it off).
+const DEEP: Record<string, number> = { hi: arg("hi-deep", 2000), en: arg("en-deep", 4000) };
+const DEEP_MIN_VOTES = arg("deep-min-votes", 50);
+const DEEP_MIN_RATING = arg("deep-min-rating", 6.5);
 const OUT = path.resolve("catalog/real/discovered.json");
-
-function credential(): { header?: string; query?: string } {
-  const file = path.join(os.homedir(), ".config/flicksy/secrets.env");
-  const env: Record<string, string> = {};
-  if (existsSync(file)) {
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
-      if (m) env[m[1]] = m[2];
-    }
-  }
-  if (env.TMDB_READ_TOKEN) return { header: `Bearer ${env.TMDB_READ_TOKEN}` };
-  if (env.TMDB_API_KEY) return { query: `api_key=${encodeURIComponent(env.TMDB_API_KEY)}` };
-  throw new Error("No TMDB credential. Run: sh scripts/set-tmdb-token.sh");
-}
-const cred = credential();
-
-async function tmdb<T>(p: string, params: Record<string, string>): Promise<T> {
-  const qs = new URLSearchParams(params).toString();
-  const url = `https://api.themoviedb.org/3${p}?${qs}${cred.query ? `&${cred.query}` : ""}`;
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(url, { headers: cred.header ? { Authorization: cred.header } : {} });
-    if (res.status === 429 || res.status >= 500) {
-      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
-      continue;
-    }
-    if (!res.ok) throw new Error(`TMDB ${p} answered ${res.status}`);
-    return (await res.json()) as T;
-  }
-  throw new Error(`TMDB ${p} kept failing`);
-}
 
 interface DiscoverResult {
   id: number;
@@ -60,6 +37,8 @@ interface DiscoverResult {
   original_language: string;
   release_date: string;
   genre_ids: number[];
+  vote_count: number;
+  vote_average: number;
   adult?: boolean;
   video?: boolean;
 }
@@ -84,6 +63,8 @@ export interface DiscoveredFilm {
   blurb: string;
   franchise: string | null;
   posterPath: string | null;
+  /** "top" = within the most-voted N; "deep" = the well-rated pass further down. */
+  source: "top" | "deep";
 }
 
 async function main() {
@@ -95,7 +76,8 @@ async function main() {
   for (const [lang, target] of Object.entries(TARGETS)) {
     const candidates: DiscoverResult[] = [];
     // Over-fetch: some candidates are dropped (TV films, no runtime, no synopsis).
-    for (let page = 1; candidates.length < target * 1.3 && page <= 100; page++) {
+    const depth = Math.max(DEEP[lang] ?? 0, Math.ceil(target * 1.3));
+    for (let page = 1; candidates.length < depth && page <= 500; page++) {
       const r = await tmdb<{ results: DiscoverResult[]; total_pages: number }>("/discover/movie", {
         with_original_language: lang,
         sort_by: "vote_count.desc",
@@ -109,14 +91,14 @@ async function main() {
       if (page >= r.total_pages) break;
       await new Promise((res) => setTimeout(res, 120));
     }
-    let kept = 0;
-    for (let i = 0; i < candidates.length && kept < target; i += 6) {
-      const batch = candidates.slice(i, i + 6);
+    // Fetch details for a batch and keep the films that pass the checks.
+    const take = async (batch: DiscoverResult[], source: "top" | "deep", room: number) => {
       const details = await Promise.all(
         batch.map((c) => tmdb<Details>(`/movie/${c.id}`, { language: "en-US" }).catch(() => null)),
       );
+      let added = 0;
       batch.forEach((c, j) => {
-        if (kept >= target) return;
+        if (added >= room) return;
         const d = details[j];
         if (!d) return drop("details unavailable");
         if (d.status !== "Released") return drop("not released");
@@ -140,11 +122,29 @@ async function main() {
           blurb,
           franchise: d.belongs_to_collection ? `tmdb-collection-${d.belongs_to_collection.id}` : null,
           posterPath: d.poster_path,
+          source,
         });
-        kept++;
+        added++;
       });
-      process.stdout.write(`\r${lang}: ${kept}/${target}`);
       await new Promise((res) => setTimeout(res, 150));
+      return added;
+    };
+
+    let kept = 0;
+    let next = 0;
+    for (; next < candidates.length && kept < target; next += 6) {
+      kept += await take(candidates.slice(next, next + 6), "top", target - kept);
+      process.stdout.write(`\r${lang}: ${kept}/${target}`);
+    }
+    process.stdout.write("\n");
+
+    const deep = candidates
+      .slice(next, DEEP[lang] ?? 0)
+      .filter((c) => c.vote_count >= DEEP_MIN_VOTES && c.vote_average >= DEEP_MIN_RATING);
+    let deepKept = 0;
+    for (let i = 0; i < deep.length; i += 6) {
+      deepKept += await take(deep.slice(i, i + 6), "deep", Infinity);
+      process.stdout.write(`\r${lang} well-rated: ${deepKept}/${deep.length} candidates`);
     }
     process.stdout.write("\n");
   }

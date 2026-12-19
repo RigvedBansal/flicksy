@@ -434,3 +434,62 @@ describe("absence and follow-up (Milestone 2)", () => {
     expect((await snap(r.host, r.invite)).nextInvite).toBe(f.invite);
   });
 });
+
+describe("Seen rescue round (Flicksy-Next.md §5)", () => {
+  it("a round lost to Seen offers five less obvious films, excludes old cards and leaks nothing", async () => {
+    const { host, invite, roomId } = await newRoom("Host");
+    const guest = new Browser();
+    await join(guest, invite, "Guest");
+    await rooms.startRound(sql, invite, host.cred);
+    const first = (await snap(host, invite)).round!.movies.map((m) => m.id);
+    // Host wants everything; guest has seen everything: nobody vetoed, Seen blocked all.
+    await voteAll(host, invite, () => "want");
+    await voteAll(guest, invite, () => "seen");
+
+    const hs = await snap(host, invite);
+    expect(hs.phase).toBe("recovery");
+    expect(hs.recovery).toMatchObject({ seenAffected: first.length, rescueAvailable: true });
+    const gs = await snap(guest, invite);
+    // The guest sees the same aggregate, and nothing names a film as a near miss.
+    expect(gs.recovery!.seenAffected).toBe(first.length);
+    expect(JSON.stringify(gs)).not.toMatch(/seed|nearMiss/i);
+
+    await expectRoomError(rooms.startRound(sql, invite, guest.cred, { rescue: true }), 403);
+    await rooms.startRound(sql, invite, host.cred, { rescue: true });
+    const r2 = await snap(host, invite);
+    expect(r2.round!.number).toBe(2);
+    expect(r2.round!.movies).toHaveLength(5);
+    expect(r2.round!.movies.some((m) => first.includes(m.id))).toBe(false);
+    const [row] =
+      await sql`SELECT deck_policy, rescue FROM app.rounds WHERE room_id = ${roomId} AND number = 2`;
+    expect(row).toMatchObject({ deck_policy: "b", rescue: true });
+    const [ev] = await sql`SELECT props FROM app.events WHERE type = 'no_match' ORDER BY at DESC LIMIT 1`;
+    expect(ev.props).toMatchObject({ seenOnly: first.length, noOnly: 0, seenAffected: first.length });
+  });
+
+  it("a round lost to No votes offers a fresh deck, not the rescue", async () => {
+    const { host, invite } = await newRoom("Host");
+    const guest = new Browser();
+    await join(guest, invite, "Guest");
+    await rooms.startRound(sql, invite, host.cred);
+    await voteAll(host, invite, () => "no");
+    await voteAll(guest, invite, () => "fine");
+    const hs = await snap(host, invite);
+    expect(hs.recovery).toMatchObject({ seenAffected: 0, rescueAvailable: false });
+    // A rescue request without a Seen-heavy round quietly deals a normal deck.
+    await rooms.startRound(sql, invite, host.cred, { rescue: true });
+    expect((await snap(host, invite)).round!.movies).toHaveLength(10);
+  });
+});
+
+describe("return to room", () => {
+  it("finds this browser's open room from its own cookie, and nothing for strangers", async () => {
+    const { host, invite, roomId } = await newRoom("Host");
+    const cred = host.jar.get(roomId)!;
+    expect(await rooms.activeRoomFor(sql, [{ roomId, credential: cred }])).toBe(invite);
+    expect(await rooms.activeRoomFor(sql, [{ roomId, credential: "wrong" }])).toBeNull();
+    expect(await rooms.activeRoomFor(sql, [])).toBeNull();
+    await sql`UPDATE app.rooms SET expires_at = 0 WHERE id = ${roomId}`;
+    expect(await rooms.activeRoomFor(sql, [{ roomId, credential: cred }])).toBeNull();
+  });
+});

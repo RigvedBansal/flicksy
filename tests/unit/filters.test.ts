@@ -46,7 +46,7 @@ describe("genre and era filters", () => {
   it("names the filter that is limiting most", () => {
     const lim = describeLimit(movies, s({ avoidGenres: ["comedy", "drama"], eras: ["new"] }), new Set(), 0);
     expect(lim.eligibleCount).toBe(0);
-    expect(lim.message).toMatch(/^No films match\. Loosening/);
+    expect(lim.message).toMatch(/^No films match\. A round needs at least 5\. The tightest filter/);
   });
   it("never builds a deck that breaks the avoid list", () => {
     const many = Array.from({ length: 40 }, (_, i) =>

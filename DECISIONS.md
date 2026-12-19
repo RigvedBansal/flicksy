@@ -109,7 +109,7 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Decision** `npm run catalog:discover -- --hi 500 --en 1000` takes the most-rated released feature films per original language on TMDB and fetches runtime, genres, collection and synopsis. The 103 hand-picked films keep their own descriptions and always win. Discovered films get tags and moods derived from their genres, and TMDB's official synopsis shortened to 160 characters on sentence boundaries, credited to TMDB. TV films, films without a runtime between 60 and 300 minutes, and films without a synopsis are dropped. Franchises use TMDB collections, so the two-per-franchise cap still works.
 **Why** A 10-card deck drawn from 10,000 films is mostly titles nobody in the group knows, which means more "Seen it" and "No" and slower decisions. 103 films ran dry under common filters (Hindi, up to 2 hours, no horror left 3). ~1,500 well-known films fix the filters without filling decks with obscure titles.
 **Changes CLAUDE.md's rule** CLAUDE.md asked for original descriptions. For scripted films that is impossible at this scale, so they use TMDB's synopsis with attribution. Synopses can contain mild spoilers. Hand-picked films keep original blurbs.
-**Revisit** After pilot data: whether vote-count order matches what Indian groups recognise. Consider weighting decks toward hand-picked films.
+**Revisit** After pilot data: whether vote-count order matches what Indian groups recognise. Consider weighting decks toward hand-picked films. Extended by D-019 (well-rated films below the top set).
 
 ### D-016 · Measurement, cleanup and rate limits (Milestone 4)
 
@@ -125,3 +125,34 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 - Rate limits are per hashed address in Postgres: 40 rooms, 150 joins and 3,000 writes per 10 minutes. They are generous because a whole hostel can share one address. Reads aren't limited, so polling stays cheap.
 **Why** CLAUDE.md Milestone 4. Keeping it in our own database avoids a third-party tracker (PostHog deferred, D-006).
 **Needs Rigved** A `CRON_SECRET` on Vercel (any random string) so only Vercel can trigger the cleanup. Without it, the endpoint refuses to run.
+
+### D-017 · Redesign "Late show"
+
+**Date** 18 Dec 2026 · **By** Rigved asked for a full product and design overhaul; Claude chose the direction
+**Decision** Poster-led home with one-tap start, names and filters moved to the lobby, swipe ballot with the same three buttons, cinematic reveal. Shipped as PR #8. Audit and rejected directions in [docs/redesign/AUDIT.md](docs/redesign/AUDIT.md).
+
+### D-018 · Discovery deck (policy B), Seen rescue, one count rule
+
+**Date** 19 Dec 2026 · **By** Claude, from Rigved's sprint brief (Flicksy-Next.md) after he found decks full of films the group had seen
+**Finding** The deck selector wasn't the cause. It samples uniformly from the eligible pool, and the pool *is* the 500 Hindi and 1,000 English most-voted films on TMDB (D-015). Even 102 of the 103 hand-picked films are in that top set. Policy A already deals hits at their share of the pool (~10%). Every card is "well-known" by construction.
+**Decision**
+- Offline signals (`npm run catalog:signals`, `catalog/real/signals.json`): TMDB vote count, average and popularity, never sent to browsers. Exposure is a percentile of 0.75 × votes + 0.25 × popularity within language and broad era, over the whole catalogue before room filters (eras under 40 films fall back to the language). Quality is a shrunk rating with prior weight m = the cohort's median vote count. m = ¼ median gave nearly identical decks, so the simpler standard stays.
+- Policy B (`src/server/deck.ts`): same hard filters and franchise cap. Relevance = mood + quality as a floor (stops counting above the 75th percentile, because top-rated ≈ most-seen) − 0.5 × exposure + seeded jitter. At most two films from the top exposure decile, about two well-supported less familiar films, none of the hits in the first three cards. Backfill reasons are traced in development (`FLICKSY_DECK_TRACE=1`).
+- One server setting, `FLICKSY_DECK=a|b|c`, default `b`. Each round records its policy (`rounds.deck_policy`, migration 0003). **Rollback: set `FLICKSY_DECK=a` on Vercel and redeploy.**
+- Policy C (offline semantic, `npm run semantic:build`) is built but **untested**: running the model needs a one-time ~120 MB download, which needs Rigved's OK. TMDB synopses may not be embedded (D-014), so for 1,397 of 1,500 films the descriptor is only our genre/mood/tag fields. C therefore can't add much on this catalogue. Without an index, C runs as B and says so.
+- Seen rescue: every reveal classifies each dealt film once (Seen only / No only / both / all Fine / eligible with a Want), stored as aggregate counts only. If at least half the deck had a Seen skip, recovery offers **Same mood, less obvious picks**: five films, no hits, discovery-weighted. Films that someone wanted, nobody vetoed and someone had seen become private, room-only near-miss seeds for the next round, capped, never sent to any browser. A declined result is never a seed.
+- One count rule (`describeLimit`): eligible, playable (0 below five, exact for 5–9, ten above) and ready, used by the editor, lobby, start and retry. Drafts that can't make a deck can't be saved. The smallest single change is offered as a one-tap preview ("Try Up to 2 h · 8 choices"). Public text says "up to 10". Runtime labels say "Up to 1 h 40" because the limit is inclusive.
+- Return to room: the home page checks the browser's existing room cookies and links to `/return`, which redirects. No new identifier and no token on the page.
+**Why not more** B alone moves familiarity only a few points on narrow filters, because there is nothing unfamiliar to deal. The real lever is the catalogue: about 1,700 well-rated English films (≥ 50 votes, ≥ 6.5) sit just outside it, against only 52 Hindi ones. That reverses part of D-015, so it is Rigved's call (see docs/discovery/REPORT.md). He approved it: D-019.
+**Revisit** After the five-phone test and the blinded review (`npm run decks:blind`).
+
+### D-019 · Add well-rated films below the most-voted set
+
+**Date** 19 Dec 2026 · **By** Claude proposed it in the discovery report, and Rigved said "Yes, add them"
+**Decision** `npm run catalog:discover` keeps the 500 Hindi and 1,000 English most-voted films (D-015). It also adds every film further down the same vote-ordered TMDB list, to rank 2,000 for Hindi and 4,000 for English, that has at least 50 votes and an average of 6.5 or more. The same checks apply: released, not a TV film, runtime 60–300 minutes, a synopsis. The catalogue grows from 1,500 to 3,261 films: 549 Hindi (+49) and 2,712 English (+1,712). All films have a runtime and a poster. Each discovered film records `source: top | deep` in `discovered.json`. `catalog.json` grows from 0.9 MB to 2.0 MB (server only). Signals were refreshed for all 3,261 films.
+**Why** The discovery report showed that policy B can't deal unfamiliar films that aren't in the catalogue. The rating gate keeps the new films well-supported rather than obscure.
+**Evidence** (synthetic decks, 200 rooms, `scripts/compare-catalogues.ts`). For English and mixed filters, under B the share of dealt cards from the old most-voted 1,500 falls from 100% to 0–18%. The median TMDB vote count of a dealt card falls from about 7,500 to about 2,500, and the mean rating holds at about 7.5. Hindi barely changes (89–80% still old films), because TMDB has almost no well-rated Hindi films left to add.
+**Partly reverses D-015**, which chose well-known films so decks would not be full of titles nobody knows.
+**Risk** English decks under B now hold almost none of the most famous films. That may feel too unfamiliar and bring more No votes. The blinded review and the five-phone test should check for this. If it does, the next lever is a small guaranteed share of familiar films in B, not a smaller catalogue. Rollback: revert the `catalog/real/*.json` files from this change.
+**Revisit** After the five-phone test. Hindi needs hand curation, or other Indian languages.
+

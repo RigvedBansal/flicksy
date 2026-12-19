@@ -21,6 +21,7 @@ export function rankRound(
   const eligible: (RankedTitle & { order: number })[] = [];
   let vetoedCount = 0;
   let seenCount = 0;
+  const blocks = { seenOnly: 0, noOnly: 0, both: 0, allFine: 0, wantEligible: 0 };
 
   deck.forEach((movieId, order) => {
     let want = 0;
@@ -38,6 +39,12 @@ export function rankRound(
     if (no > 0) vetoedCount++;
     else if (seen > 0) seenCount++;
     else eligible.push({ movieId, want, fine, everyoneOpen: want === 0, order });
+    // Each dealt film lands in exactly one class (Flicksy-Next.md §6).
+    if (seen > 0 && no > 0) blocks.both++;
+    else if (seen > 0) blocks.seenOnly++;
+    else if (no > 0) blocks.noOnly++;
+    else if (want > 0) blocks.wantEligible++;
+    else blocks.allFine++;
   });
 
   eligible.sort((a, b) => b.want - a.want || a.order - b.order);
@@ -52,5 +59,31 @@ export function rankRound(
     deckSize: deck.length,
     vetoedCount,
     seenCount,
+    blocks,
+    seenAffected: blocks.seenOnly + blocks.both,
   };
+}
+
+/**
+ * Private near-miss clue for the next round, kept inside the room (Flicksy-Next.md §5): films that at
+ * least one person wanted, nobody said No to, but someone had already seen. Never sent to anyone.
+ */
+export function nearMisses(
+  deck: string[],
+  roster: string[],
+  choices: Map<string, Map<string, Choice>>,
+  declined: Set<string> = new Set(),
+): string[] {
+  return deck.filter((movieId) => {
+    if (declined.has(movieId)) return false;
+    let want = 0;
+    let seen = 0;
+    for (const member of roster) {
+      const c = choices.get(member)?.get(movieId);
+      if (c === "no") return false;
+      if (c === "want") want++;
+      if (c === "seen") seen++;
+    }
+    return want > 0 && seen > 0;
+  });
 }

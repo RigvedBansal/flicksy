@@ -20,7 +20,8 @@ import {
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 const genreName = (g: Genre) => GENRE_LABELS[g] ?? g;
-const runtimeName = (m: number) => (m === 150 ? "Under 2½ h" : m === 120 ? "Under 2 h" : "Under 1 h 40");
+/** Runtime limits are inclusive: a 100-minute film fits "Up to 1 h 40". */
+const runtimeName = (m: number) => (m === 150 ? "Up to 2½ h" : m === 120 ? "Up to 2 h" : "Up to 1 h 40");
 
 /** Genres most often ruled out, shown first in "Not tonight". */
 const AVOID_FIRST: Genre[] = ["horror", "romance", "musical", "animation", "sports", "family"];
@@ -41,18 +42,22 @@ export function summarise(raw: RoomSettings): string {
   return parts.join(" · ");
 }
 
-/** Live count of films the draft filters allow (debounced). */
+/**
+ * Live count of films the draft filters allow, from the server's own rule (debounced).
+ * `pending` is true while the shown count belongs to older filters, so it is never presented as current.
+ */
 export function useDeckCount(s: RoomSettings) {
-  const [limit, setLimit] = useState<DeckLimit | null>(null);
   const key = JSON.stringify(s);
+  const [state, setState] = useState<{ key: string; limit: DeckLimit } | null>(null);
   useEffect(() => {
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
         const res = await fetch(`/api/deck-count?s=${encodeURIComponent(key)}`, { signal: ctrl.signal });
-        if (res.ok) setLimit(await res.json());
+        // Only a reply for the filters still on screen may replace the count.
+        if (res.ok && !ctrl.signal.aborted) setState({ key, limit: await res.json() });
       } catch {
-        /* the count is a convenience; the server checks again on start */
+        /* the count is a convenience; the server checks again on save and start */
       }
     }, 180);
     return () => {
@@ -60,21 +65,52 @@ export function useDeckCount(s: RoomSettings) {
       ctrl.abort();
     };
   }, [key]);
-  return limit;
+  const pending = !state || state.key !== key;
+  return { limit: pending ? null : state.limit, pending };
 }
 
-export function MatchCount({ limit }: { limit: DeckLimit | null }) {
-  if (!limit) return <p className="match-count">&nbsp;</p>;
-  const low = limit.eligibleCount < 5;
+const plural = (n: number, one: string, many: string) =>
+  `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
+
+export function MatchCount({
+  limit,
+  pending = false,
+  onTry,
+}: {
+  limit: DeckLimit | null;
+  pending?: boolean;
+  /** Preview the suggested smallest change (host can still save or cancel). */
+  onTry?: (settings: RoomSettings) => void;
+}) {
+  if (pending || !limit)
+    return (
+      <p className="match-count pending" aria-live="polite">
+        Counting films…
+      </p>
+    );
+  if (!limit.ready) {
+    return (
+      <div className="match-count low" aria-live="polite">
+        <p>{limit.message}</p>
+        {limit.suggestion && onTry && (
+          <button
+            type="button"
+            className="btn small suggest"
+            onClick={() => onTry(limit.suggestion!.settings)}
+          >
+            Try {limit.suggestion.label} · {plural(limit.suggestion.count, "choice", "choices")}
+          </button>
+        )}
+      </div>
+    );
+  }
   return (
-    <p className={`match-count ${low ? "low" : ""}`} aria-live="polite">
-      {low ? (
-        limit.message
-      ) : (
-        <>
-          <strong>{limit.eligibleCount.toLocaleString("en-IN")}</strong> films fit. We&apos;ll deal ten.
-        </>
-      )}
+    <p className="match-count" aria-live="polite">
+      <strong>{limit.eligibleCount.toLocaleString("en-IN")}</strong>
+      <span>
+        {limit.eligibleCount === 1 ? "film fits" : "films fit"}.{" "}
+        {limit.playable < 10 ? `A round would deal all ${limit.playable}.` : "A round deals ten."}
+      </span>
     </p>
   );
 }

@@ -362,7 +362,9 @@ main.wide {
   text-decoration-color: var(--paper-2);
 }
 
-.btn .icon {
+/* Every inline icon gets a fixed box. Without it an SVG with only a viewBox grows to fill its
+   container (the lobby's deck button rendered a 592 px slider icon at desktop width). */
+.icon {
   width: 20px;
   height: 20px;
   flex: none;
@@ -668,6 +670,27 @@ dialog.sheet::backdrop {
 .match-count.low,
 .match-count.low strong {
   color: var(--no);
+}
+
+.match-count.low {
+  display: grid;
+  gap: var(--s2);
+  justify-items: start;
+}
+
+.match-count.pending {
+  color: var(--paper-2);
+  opacity: 0.7;
+}
+
+.match-count .suggest {
+  color: var(--paper);
+  border-color: var(--lime);
+}
+
+/* Long deck summaries and large text wrap instead of squeezing the column. */
+.prefs .what > span {
+  overflow-wrap: anywhere;
 }
 
 details.more > summary {

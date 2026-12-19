@@ -19,7 +19,11 @@
     "catalog:import": "tsx scripts/import-catalog.ts",
     "catalog:discover": "tsx scripts/discover-catalog.ts",
     "db:cleanup": "tsx --env-file-if-exists=.env.local scripts/cleanup.ts",
-    "report": "tsx --env-file-if-exists=.env.local scripts/report.ts"
+    "report": "tsx --env-file-if-exists=.env.local scripts/report.ts",
+    "catalog:signals": "tsx scripts/catalog-signals.ts",
+    "decks:compare": "tsx scripts/compare-decks.ts",
+    "semantic:build": "tsx scripts/semantic-build.ts",
+    "decks:blind": "tsx scripts/blind-decks.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
