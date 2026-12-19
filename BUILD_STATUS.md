@@ -30,6 +30,7 @@ Waiting on Rigved, in order:
 | Real run shares the dry run's checks; `--hi-deep-min-votes` / `--hi-deep-min-rating` set the well-rated gate per language | same | Argument tests: the defaults reproduce D-015 and D-019. The real run was **not** re-run, because that would rewrite `catalog/real/` |
 | Counts for 7 Hindi gates against TMDB | `docs/recs/hindi-supply.md` | Run twice, to rank 4,000 and 6,000: identical tables. Every output line was checked against the counts-only format before reading |
 | Applied, `feat/hindi-apply`: `--only hi` for discover and signals, then a Hindi-only refresh at 20 : 6.5 | `scripts/lib/merge.ts`, `catalog/real/*.json`, `docs/recs/compare.md` | 3,443/3,443 valid, all with runtime and poster. English films, signals and census byte-identical. English compare rows identical apart from timing. 3 new unit tests |
+| Vercel preview (PR #17, staging) | `/api/deck-count`, Playwright | Count API: Hindi comedy up to 2 h gives 45 films (10 cards), up to 1 h 40 gives 5, Hindi up to 1 h 40 gives 31. Full suite: 25 passed, 4 skipped, 2 admin failures expected (owner area off on previews), the same as the PR #16 control run. Two earlier runs had extra failures where room creation hung on "Setting up your room…". The PR #16 preview passed in between, and a later re-run on PR #17 was clean, so those were staging slowness, not the catalogue |
 
 
 
