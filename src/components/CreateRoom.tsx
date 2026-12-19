@@ -35,7 +35,14 @@ let viewCounted = false;
  * One tap creates a room with defaults. Name and filters live in the lobby, where they can be changed
  * while friends are joining, instead of standing between a visitor and the first tap.
  */
-export default function CreateRoom({ label = "Start a movie night" }: { label?: string }) {
+export default function CreateRoom({
+  label = "Start a movie night",
+  sub,
+}: {
+  label?: string;
+  /** Pilot homepage only (D-024): a quieter, two-line button with a short explanation. */
+  sub?: string;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,10 +79,17 @@ export default function CreateRoom({ label = "Start a movie night" }: { label?: 
 
   return (
     <div className="stack">
-      <button className="btn primary" type="button" onClick={create} disabled={busy}>
-        {busy ? "Setting up your room…" : label}
-        {!busy && <Icon name="arrow" />}
-      </button>
+      {sub ? (
+        <button className="btn ghost mode-btn" type="button" onClick={create} disabled={busy}>
+          <span className="mode-name">{busy ? "Setting up your room…" : label}</span>
+          <span className="mode-sub">{sub}</span>
+        </button>
+      ) : (
+        <button className="btn primary" type="button" onClick={create} disabled={busy}>
+          {busy ? "Setting up your room…" : label}
+          {!busy && <Icon name="arrow" />}
+        </button>
+      )}
       {error && (
         <p className="error" role="alert">
           {error}

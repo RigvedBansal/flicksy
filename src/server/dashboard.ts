@@ -104,6 +104,27 @@ export interface Breakdown {
   withWant: Rate;
 }
 
+/**
+ * One single-screen mode in the pilot (D-024). A shared screen is one session of unknown attendance,
+ * so these are sessions and games, never people. Starts include replays; entries don't.
+ */
+export interface SoloMode {
+  key: "quick" | "battle";
+  label: string;
+  entries: number;
+  replays: number;
+  starts: number;
+  /** Battle only: first match settled, and games that reached a champion or ended with nothing. */
+  firstMatch: Rate;
+  champion: Rate;
+  empty: number;
+  confirmed: Rate;
+  /** Confirmed within 180 s of entering the mode (not of creating a room). */
+  fast: Rate;
+  fun: number;
+  playback: { yes: number; no: number; later: number; unanswered: number };
+}
+
 export interface Dashboard {
   window: Window;
   generatedAt: number;
@@ -179,6 +200,8 @@ export interface Dashboard {
   aggregationError: string | null;
   aggregationErrorAt: number | null;
   stale: boolean;
+  /** Single-screen pilot modes, from dim "mode". Separate from the room funnel above. */
+  solo: SoloMode[];
   observation: string;
   summary: string[];
 }
@@ -477,6 +500,28 @@ export function buildDashboard(input: {
     aggregationError: input.aggregationError,
     aggregationErrorAt: input.aggregationErrorAt ?? null,
     stale,
+    solo: (["quick", "battle"] as const).map((k) => {
+      const m = (metric: string) => sum(cur, "mode", k, metric);
+      const starts = m("start");
+      const confirmed = m("confirm");
+      const yes = m("playback_yes");
+      const no = m("playback_no");
+      const later = m("playback_later");
+      return {
+        key: k,
+        label: k === "quick" ? "Quick Pick" : "Movie Battle",
+        entries: m("entry"),
+        replays: m("replay"),
+        starts,
+        firstMatch: { n: m("first_match"), d: starts },
+        champion: { n: m("champion"), d: starts },
+        empty: m("empty"),
+        confirmed: { n: confirmed, d: starts },
+        fast: { n: m("confirm_180"), d: starts },
+        fun: m("fun"),
+        playback: { yes, no, later, unanswered: Math.max(0, confirmed - yes - no - later) },
+      };
+    }),
     observation: "",
     summary: [],
   };
@@ -616,6 +661,23 @@ export function toCsv(d: Dashboard): string {
   rate("recommendations", "no_match_then_confirmed", "all", d.recs.recoveredOnRetry);
   if (d.medianConfirmSeconds !== null)
     count("timing", "median_confirm_seconds", "all", d.medianConfirmSeconds);
+  for (const m of d.solo) {
+    count("single_screen", "entries", m.key, m.entries);
+    count("single_screen", "replays", m.key, m.replays);
+    count("single_screen", "starts", m.key, m.starts);
+    if (m.key === "battle") {
+      rate("single_screen", "first_match_of_starts", m.key, m.firstMatch);
+      rate("single_screen", "champion_of_starts", m.key, m.champion);
+      count("single_screen", "nothing_landed", m.key, m.empty);
+      count("single_screen", "just_for_fun", m.key, m.fun);
+    }
+    rate("single_screen", "confirmed_of_starts", m.key, m.confirmed);
+    rate("single_screen", "confirmed_180s_of_starts", m.key, m.fast);
+    count("single_screen", "playback_yes", m.key, m.playback.yes);
+    count("single_screen", "playback_no", m.key, m.playback.no);
+    count("single_screen", "playback_later", m.key, m.playback.later);
+    count("single_screen", "playback_unanswered", m.key, m.playback.unanswered);
+  }
   const esc = (v: string | number) =>
     /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   return lines.map((l) => l.map(esc).join(",")).join("\n") + "\n";

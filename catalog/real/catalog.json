@@ -1,5 +1,5 @@
 {
-  "version": "real-2026-12-18",
+  "version": "real-2026-12-19",
   "demo": false,
   "source": "Curated by the Flicksy team. Runtime and posters from TMDB (themoviedb.org); this product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability not checked.",
   "tmdbFetchedBefore": "2026-12-18T15:22:01.663Z",
@@ -5054,7 +5054,7 @@
         "thrill"
       ],
       "blurb": "A flight attendant and her boyfriend must steal a cache of diamonds to clear an old debt — but the plan spins into a mayhem when the plane gets hijacked.",
-      "franchise": null,
+      "franchise": "tmdb-collection-1886205",
       "poster": "https://image.tmdb.org/t/p/w500/1MIDERaEUMw1rYDM99tGZPY80Ap.jpg",
       "availability": []
     },
@@ -12880,6 +12880,29 @@
       "availability": []
     },
     {
+      "id": "tmdb-1015981",
+      "title": "Jolly LLB 3",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 156,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh"
+      ],
+      "blurb": "The third part of the Jolly LLB trilogy brings back Jagdish Tyagi and Jagdishwar Mishra for the biggest face-off as penurious widow Janki Devi Solanki awaits…",
+      "franchise": "tmdb-collection-557748",
+      "poster": "https://image.tmdb.org/t/p/w500/bwRoU9p5GvjxgPfmIgsfcJ4ydng.jpg",
+      "availability": []
+    },
+    {
       "id": "tmdb-454776",
       "title": "Fukrey Returns",
       "year": 2017,
@@ -13988,6 +14011,4189 @@
       "blurb": "Maddy impersonates Rajeev, the person his love interest, Reena, is about to marry and attempts to woo her.",
       "franchise": null,
       "poster": "https://image.tmdb.org/t/p/w500/qTKDqkD5h5ADx9ZoBh6RWNz4DcV.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-54814",
+      "title": "Hum Hain Rahi Pyar Ke",
+      "year": 1993,
+      "language": "hi",
+      "runtime": 163,
+      "genres": [
+        "family",
+        "comedy",
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Family",
+        "Comedy"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh",
+        "think"
+      ],
+      "blurb": "Rahul has his hands full taking care of his late sister’s three children. He faces a new challenge when the kids sneak a runaway bride into the house.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ocEQInlignEoa8ztW7CSVSnsty3.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-45001",
+      "title": "Deewana",
+      "year": 1992,
+      "language": "hi",
+      "runtime": 163,
+      "genres": [
+        "action",
+        "comedy",
+        "crime",
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Action",
+        "Comedy"
+      ],
+      "moods": [
+        "thrill",
+        "laugh",
+        "think"
+      ],
+      "blurb": "A singer marries his biggest fan, but his uncle plans to kill him in order to gain his money.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/8liOcHgcghI3aQFxq8QCGKKqQKX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-16894",
+      "title": "Akele Hum Akele Tum",
+      "year": 1995,
+      "language": "hi",
+      "runtime": 160,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Rohit and wealthy Kiran Dayal meet each other and fall in love. They intend to marry, but Kiran's parents will not permit her to marry beneath her class.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xpCbEiAstlOOIhjbQhQrTHF4ZEg.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1339876",
+      "title": "Mardaani 3",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 131,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Officer Shivani Shivaji Roy returns to hunt down those behind the disappearance of young girls, risking everything to bring them back alive.",
+      "franchise": "tmdb-collection-736592",
+      "poster": "https://image.tmdb.org/t/p/w500/dHxLBtHw4InwsVumnthupZYz6NM.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1123960",
+      "title": "Sirf Ek Bandaa Kaafi Hai",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 127,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "An ordinary lawyer is out to fight an extraordinary case!",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/i8wMjVoQOyo9XUOrQk60WCcklCj.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-539036",
+      "title": "Soni",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 97,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Crime"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Soni, a young policewoman in Delhi, and her superintendent, Kalpana, have collectively taken on a growing crisis of violent crimes against women.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/gUczyiHIfi9kxme98T7yyIdyHFT.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-7504",
+      "title": "Earth",
+      "year": 1998,
+      "language": "hi",
+      "runtime": 101,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "In 1947, the borderlines between India and Pakistan are being drawn.",
+      "franchise": "tmdb-collection-1727256",
+      "poster": "https://image.tmdb.org/t/p/w500/hQtvQYlxfEHl45TR41lNSywrq4K.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1227136",
+      "title": "Bhakshak",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Crime"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "A struggling local journalist begins a dogged investigation into harrowing cases of abuse being covered up at a shelter for young girls.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2eCELoyf0l3njFKfn3oddo3JaRG.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-934419",
+      "title": "Qala",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Drama",
+        "Music"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Haunted by her past, a talented singer with a rising career copes with the pressure of success, a mother's disdain and the voices of doubt within her.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4d2xoBGXMpfeQ6QgpVI4qm34bKP.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-489852",
+      "title": "Soorma",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 131,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Soorma, a comeback story of the hockey legend Sandeep Singh is a biopic that chronicles the life and times of the famed hockey player.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/p9s0fTFQbfldhP757ykmidzNyFh.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-266038",
+      "title": "Titli",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 112,
+      "genres": [
+        "drama",
+        "action",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "A young man in Delhi tries to break free from his controlling, criminal brothers.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wY97sQ22x5k9zGwhWPFNuDsD9Sf.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-107745",
+      "title": "Saajan",
+      "year": 1991,
+      "language": "hi",
+      "runtime": 181,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Breaking conventional barriers, a poor, disabled orphan befriends the son of a wealthy businessman.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wg4WBjFhYZeLaaQhE3NeFyfTn2Y.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-16566",
+      "title": "Ab Tak Chhappan",
+      "year": 2004,
+      "language": "hi",
+      "runtime": 129,
+      "genres": [
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Following the fortunes of tough cop Sadhu Agashe both in his fight against crime and in his personal life.",
+      "franchise": "tmdb-collection-744686",
+      "poster": "https://image.tmdb.org/t/p/w500/4oiBsdFOy2Wuivznvq9r145x5PJ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1142127",
+      "title": "Bawaal",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 137,
+      "genres": [
+        "drama",
+        "romance",
+        "action"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood",
+        "thrill"
+      ],
+      "blurb": "Ajay Dixit, an ordinary history teacher in a high school, enjoys mini celebrityhood in his town courtesy of the fake image he has built.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kT0mA3kYzvl2UZGxhJnLyTUYa2z.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-824744",
+      "title": "Shiddat",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "Love-struck Jaggi can cross the seven seas for his dream girl, Kartika. Even if it means stopping her wedding as he doesn't want to be friend-zoned.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/dEXxQAspQzZsw9VEiuVWRDJnvvy.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-814215",
+      "title": "Sam Bahadur",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 150,
+      "genres": [
+        "drama",
+        "action"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Based on the life of Sam Manekshaw, who was the Chief of the Army Staff of the Indian Army during the Indo-Pakistani War of 1971, and the first Indian Army…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nFYf3g3CObjx9ri3PMWkK1lWFhr.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-526090",
+      "title": "Mulk",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 140,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "The youngest son of a Muslim family settled in Benaras gets involved in terrorist activities, leading to a bomb blast massacre.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2ylI1irPUIn0sz0f8I3Z2QtbJ24.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-142412",
+      "title": "Kaun?",
+      "year": 1999,
+      "language": "hi",
+      "runtime": 90,
+      "genres": [
+        "thriller",
+        "mystery"
+      ],
+      "tags": [
+        "Thriller",
+        "Mystery"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "While alone in the house, a woman hears news of serial killer on the loose. And then a stranger rings the doorbell...",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tNiBlJVAscbSHiWllhpksmnDFgC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1156202",
+      "title": "Stolen",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 94,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Thriller"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "The five-month-old baby of impoverished tribal woman Jhumpa Mahato is stolen.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xR5Endhjm4soY6fPgXY0jrpDZvL.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1137339",
+      "title": "Kesari Chapter 2: The Untold Story of Jallianwala Bagh",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 135,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A dramatization of the life story of C. Sankaran Nair, the lawyer who fought for the truth behind the Jallianwala Bagh massacre.",
+      "franchise": "tmdb-collection-1462446",
+      "poster": "https://image.tmdb.org/t/p/w500/94AkARSlhUj6r0j6GXjCpwvZPqV.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-743382",
+      "title": "Serious Men",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 115,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh"
+      ],
+      "blurb": "Tormented with his 'under-privileged' societal status, a father capitalizes on his son's newfound fame as a boy-genius.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vRrVmiXapjHAcc3tW7wvY5n3WLi.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-535144",
+      "title": "Sonchiriya",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 145,
+      "genres": [
+        "crime",
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Action"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Set in the Chambal valley, a legion of dreaded, warring dacoits who once terrorised the Indian heartlands splits apart into rival factions after their leader…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7ygikeDbneOlUFIQyvAmMrvi3vJ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-325389",
+      "title": "Rahasya",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "thriller",
+        "mystery"
+      ],
+      "tags": [
+        "Thriller",
+        "Mystery"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Only child of a doctor couple is murdered in her sleep inside their large duplex apartment.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kU5E9jP1a6IVmm8F3syqsKbF4W2.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-35751",
+      "title": "Seeta and Geeta",
+      "year": 1972,
+      "language": "hi",
+      "runtime": 151,
+      "genres": [
+        "comedy",
+        "romance",
+        "adventure"
+      ],
+      "tags": [
+        "Comedy",
+        "Romance"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "Long-suffering heiress Seeta is treated worse than a servant by her abusive money-grubbing aunt.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1ofB9r7lO3NS5JrsP2CQv33wbBf.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-21906",
+      "title": "Gupt: The Hidden Truth",
+      "year": 1997,
+      "language": "hi",
+      "runtime": 155,
+      "genres": [
+        "thriller",
+        "action",
+        "romance"
+      ],
+      "tags": [
+        "Thriller",
+        "Action"
+      ],
+      "moods": [
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "When Governor Jaisingh Sinha is murdered, the needle of suspicion points towards his estranged step-son, Sahil.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tMEDfqBRQTbRHMcnH7pMkQaSbPI.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-887109",
+      "title": "HIT: The First Case",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 136,
+      "genres": [
+        "thriller"
+      ],
+      "tags": [
+        "Thriller",
+        "Feature film"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Burdened by old demons, a troubled but brilliant detective sets out to solve two confounding abduction cases — one involving his own girlfriend.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/sKcbVK6QgxUjiHOE2xooRXTH0mz.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-80484",
+      "title": "Guide",
+      "year": 1965,
+      "language": "hi",
+      "runtime": 183,
+      "genres": [
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A tourist guide meets an unhappy married woman who wants to take up dancing.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/a31qY8UA4hsJdwFrollZ1iRzukC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-53767",
+      "title": "Kaagaz Ke Phool",
+      "year": 1959,
+      "language": "hi",
+      "runtime": 142,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The film tells, in flashback, the story of Suresh Sinha, a famous film director and his relationship with an aspiring actress.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/aBdEEAKEuzcvk8IKsHfbz3KSitZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1628367",
+      "title": "Kartavya",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 109,
+      "genres": [
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "With his family's safety at stake and menacing threats closing in, a police officer must decide how far he'll go to uphold his duty.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/doTwMyAphlDL5Z8WqE3elWWvj8M.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-606599",
+      "title": "Commando 3",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 133,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A mysterious man is on an impending mission to attack the country from his base in London.",
+      "franchise": "tmdb-collection-606601",
+      "poster": "https://image.tmdb.org/t/p/w500/ukxAjRADLYxUhCzg4KNhXux5BMH.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1417941",
+      "title": "Haq",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 136,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "In 1980s India, Shazia Bano takes her husband to court after he abandons her and their children, sparking a national battle over faith, women’s rights, and…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tO7OI5MyzPSiVmlXXnlBKlAJH92.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1086729",
+      "title": "Amar Singh Chamkila",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Drama",
+        "Music"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A humble singer's brash lyrics ignite fame and fury across Punjab as he grapples with soaring success and brutal criticism before his untimely death.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/lipzcJAVfRJsvXteDgvrjqjEL8D.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1020951",
+      "title": "Chandu Champion",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 143,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "9 bullet wounds (one still in the body), three different sports and an unshakable determination to fulfill the dream of an Olympic Gold later, Muralikant…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/AprEYzaWgMuSQtJXMxz1P5Z3e3P.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-540620",
+      "title": "Laila Majnu",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 139,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Laila is a free-spirited girl from a conservative family who firmly believes in living for the present.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/3dOJVDLoLRqzDNgToXFwjCSwqL3.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-413727",
+      "title": "Mukti Bhawan",
+      "year": 2016,
+      "language": "hi",
+      "runtime": 103,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "An ominous dream convinces 77-year-old Dayanand Kumar that his end could be near.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/d6IjizWfXAxwUXdwoUWyF4qrMss.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1378537",
+      "title": "Mirzapur: The Movie",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 197,
+      "genres": [
+        "action",
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Akhandanand Tripathi sits on the throne of Mirzapur. Munna Tripathi is heir apparent. Rati Shankar Shukla is the rival from Jaunpur.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tCyTNhOv8NB1iK3U95spJdCaQED.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1213898",
+      "title": "Border 2",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 201,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Three idealistic soldiers in the Indian army, navy and air force face grueling combat conditions in this film set during the 1971 Indo-Pak war.",
+      "franchise": "tmdb-collection-1370659",
+      "poster": "https://image.tmdb.org/t/p/w500/AmrCgmDPEJ6QxllS1rhjYwgO9Wb.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-627715",
+      "title": "Marjaavaan",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 133,
+      "genres": [
+        "romance",
+        "action"
+      ],
+      "tags": [
+        "Romance",
+        "Action"
+      ],
+      "moods": [
+        "feelgood",
+        "thrill"
+      ],
+      "blurb": "Raghu and Zoya are enjoying their lives together until a gang leader with harmful intentions turns their world upside down.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xILMQFZMQdJq3D7J6TuLrW6A3W5.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-399068",
+      "title": "Phobia",
+      "year": 2016,
+      "language": "hi",
+      "runtime": 112,
+      "genres": [
+        "drama",
+        "mystery",
+        "thriller",
+        "horror"
+      ],
+      "tags": [
+        "Drama",
+        "Mystery"
+      ],
+      "moods": [
+        "think",
+        "thrill",
+        "scare"
+      ],
+      "blurb": "A talented artist tries to curb her phobia of being in public places, only to be convinced that a malevolent spirit is haunting her.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/uZVIKQR2Oubdw2CobFQRHMNkAp6.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-114436",
+      "title": "Anjaam",
+      "year": 1994,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "crime",
+        "drama",
+        "thriller",
+        "romance"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "After mistaking a flight attendant's attention for love, a wealthy, spoiled man becomes obsessed with her and soon tears her life apart.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/srzXcZCnGx5oMFUzHgyZOLARdFu.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-20622",
+      "title": "Padosan",
+      "year": 1968,
+      "language": "hi",
+      "runtime": 157,
+      "genres": [
+        "comedy",
+        "musical",
+        "romance"
+      ],
+      "tags": [
+        "Comedy",
+        "Music"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A simple man from a village falls in love with his new neighbor.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/b3saYvaYdzuXCEfIfNJiKaO58qO.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-14751",
+      "title": "Dasvidaniya",
+      "year": 2008,
+      "language": "hi",
+      "runtime": 117,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "A man who loves to make \"to-do lists\" makes one last bucket list when he realizes he is about to die.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/c3NF5xlUPrHmTWzewhu8u0oLZnu.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1431068",
+      "title": "Main Vaapas Aaunga",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 167,
+      "genres": [
+        "romance",
+        "drama",
+        "mystery"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think",
+        "thrill"
+      ],
+      "blurb": "Haunted by a childhood romance and recollections of love lost during the 1947 Partition of India, 95-year-old Ishar Singh Grewal shares his story with his…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wHTNsZxvlfRAndc52hGlbdCUXKS.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-590404",
+      "title": "Chhapaak",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A true story based on acid attack survivor Malti's grueling and glorious journey from her medical treatment, court proceedings leading to her emotional healing.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cr5KqiolMMRUEJxrNLWESxyVVeU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-401552",
+      "title": "Sachin: A Billion Dreams",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 139,
+      "genres": [
+        "documentary",
+        "drama"
+      ],
+      "tags": [
+        "Documentary",
+        "Drama"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Sachin Tendulkar plays himself in this sports-docudrama that traces the life and times of one of the world’s biggest cricket phenomenas.​",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ysOy2g2NcDRszOM8YF14aru82fy.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-393421",
+      "title": "Sarbjit",
+      "year": 2016,
+      "language": "hi",
+      "runtime": 131,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Sarbjit accidentally crosses the Indo-Pak border in a drunken state and gets arrested by the Pakistani army who falsely accuse him to be an Indian spy.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/pJTWc13iJeLD0zWpjRBZMBGZwky.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-33145",
+      "title": "Satte Pe Satta",
+      "year": 1982,
+      "language": "hi",
+      "runtime": 166,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Comedy",
+        "Feature film"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "After the passing away of their parents, Ravi Anand, the eldest of seven brothers, takes it upon himself to raise them - albeit a little wild and kinda…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xBBHP0BUdu4RT1VTmQCsQ1csYmT.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-21984",
+      "title": "Angoor",
+      "year": 1982,
+      "language": "hi",
+      "runtime": 136,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Comedy",
+        "Feature film"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Two pairs of identical twins are separated following an unfortunate incident.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wijF2sW1MDq9c1u5m9ezealO9KC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1355228",
+      "title": "Gandhari",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 117,
+      "genres": [
+        "action",
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "When a mother loses her eyesight and her daughter in a kidnapping, she takes matters into her own hands to hunt down those responsible.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hCHei97aPYCCsh4vicz9X0wmdFV.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-277223",
+      "title": "City Lights",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 126,
+      "genres": [
+        "thriller",
+        "drama"
+      ],
+      "tags": [
+        "Thriller",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Deepak Singh was an ex army person and owned a small garment shop in a Rajasthani village.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/rrzypABFDyTpwbTLbmsXU9A8qEM.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-71562",
+      "title": "I Am Kalam",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 89,
+      "genres": [
+        "comedy",
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The film celebrates the survival of the human spirit against overwhelming odds and highlights the need for underprivileged children's education. J.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/zCl7XBbx8MfPFngcREwGH35J4yo.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-32295",
+      "title": "Khal Nayak",
+      "year": 1993,
+      "language": "hi",
+      "runtime": 190,
+      "genres": [
+        "action",
+        "musical"
+      ],
+      "tags": [
+        "Action",
+        "Music"
+      ],
+      "moods": [
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "Inspector Ram succeeds in nabbing notorious criminal Ballu. When Ballu's escape taints Ram's name, his fiancee, Ganga, decides to trap Ballu.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4mKDbADQt7kN1TEwH3ZDGZ29m0i.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-776557",
+      "title": "Writing with Fire",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 97,
+      "genres": [
+        "documentary",
+        "drama"
+      ],
+      "tags": [
+        "Documentary",
+        "Drama"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "In a cluttered news landscape dominated by men, emerges India’s only newspaper run by Dalit women.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/oM9og12G8vCNelCdM7bCW6pfrkW.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-444000",
+      "title": "Love Sonia",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 126,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Inspired by a real story of young girl's journey escape from the world of international sex trafficking.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/qiCMgBHncFnH9IGn5KPWRz0hEDv.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-45003",
+      "title": "Raju Ban Gaya Gentleman",
+      "year": 1992,
+      "language": "hi",
+      "runtime": 161,
+      "genres": [
+        "drama",
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "A young engineer, from a small town, moves to Mumbai, with big dreams.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/fKwlg9RaftVirIhuLya2fmJv8b2.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1093971",
+      "title": "Srikanth",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "In a world with odds stacked against him in every step of the way, Srikanth defies norms, blazing a trail from rural India to becoming the first visually…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nkWF1jIMQqWZSShNTAdBUqrdFsZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1046991",
+      "title": "Vadh",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 110,
+      "genres": [
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Crime",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Shambhunath Mishra, a retired middle school teacher is living a mundane middle-class life with his wife Manju Mishra in Gwalior.",
+      "franchise": "tmdb-collection-1627029",
+      "poster": "https://image.tmdb.org/t/p/w500/lgv1gGpX1Q9EjEiFYNJqC6nX1MF.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-965653",
+      "title": "Khuda Haafiz Chapter 2: Agni Pariksha",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "drama",
+        "action",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "Following a traumatic chapter in their lives, Sameer and Nargis try to lead a happy life by adopting Nandini, a friend's orphaned niece.",
+      "franchise": "tmdb-collection-1020946",
+      "poster": "https://image.tmdb.org/t/p/w500/dWYGHG6yIG8Fh8LwhbGnnaYNYyX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-360826",
+      "title": "Jazbaa",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "thriller",
+        "action"
+      ],
+      "tags": [
+        "Thriller",
+        "Action"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "After her daughter is kidnapped, a lawyer is forced to defend a criminal in exchange for her daughter's freedom.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/lasy6dL6VgII8EJzvCxNhNsneuS.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-44613",
+      "title": "Lafangey Parindey",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 126,
+      "genres": [
+        "action",
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The path of a street fighter and a dancer on skates, who are in love, is paved by friendship, grit and hope.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kJurtDFPuOaSYUJQvmvwGxL2ntP.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1269325",
+      "title": "Drishyam: The Conclusion",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 148,
+      "genres": [
+        "crime",
+        "thriller",
+        "mystery"
+      ],
+      "tags": [
+        "Crime",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Years after outsmarting the police, Vijay Salgaonkar's past resurfaces when a new evidence threatens to expose his secret.",
+      "franchise": "tmdb-collection-1029834",
+      "poster": "https://image.tmdb.org/t/p/w500/6IEboqn0dKnUbu1AlWPuXLzgEtu.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-870387",
+      "title": "Sharmaji Namkeen",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "Late Rishi Kapoor in his swansong plays B. G. Sharma, a 58-year old middle-class widower living in West Delhi.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xve92SlbFCl4eEESx78eutq6rjo.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-587317",
+      "title": "Bombay Rose",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 93,
+      "genres": [
+        "animation",
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Animated",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "Amidst the bustle of a magnetic and multifaceted city, the budding love between two dreamers is tested by duty and religious divides.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6dXPo495OANEEtzCk9u4wJVpfqw.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-53284",
+      "title": "Do Dooni Chaar",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 111,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh"
+      ],
+      "blurb": "A middle-class father in India struggles through a series of unexpected events for upholding respect and smiles.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/LeCB4YVGeabEEs0iuI4OapKrrX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-974025",
+      "title": "Gumraah",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 130,
+      "genres": [
+        "crime",
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Crime",
+        "Action"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A murder investigation becomes complicated after the cops discover a pair of lookalike suspects.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tFaQuuz26BKMXdcDxLrlmVNQlM7.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-761226",
+      "title": "Welcome Home",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 125,
+      "genres": [
+        "drama",
+        "horror",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Horror"
+      ],
+      "moods": [
+        "think",
+        "scare",
+        "thrill"
+      ],
+      "blurb": "Welcome Home is being touted as a psychological drama with lots of thrills. The movie follows a pregnant woman living in a house.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/bwYxdxIc3jUbivBB425MfhkBzw7.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-171879",
+      "title": "The Attacks of 26/11",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 116,
+      "genres": [
+        "action",
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Rakesh Maria, Mumbai's Joint Commissioner, recounts the events of 26/11, where ten Pakistani terrorists attacked the city",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/peDKpbfsQ4YdWjUllEQrUbGJLQW.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-161040",
+      "title": "David",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 155,
+      "genres": [
+        "action",
+        "crime",
+        "drama",
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The story is about three Davids living in different parts of India whose lives eventually come together in a twist of events, and who are about to take a step…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/8IxwMQCgL7kDfOF0cjOAqX5c7ki.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-103236",
+      "title": "Zanjeer",
+      "year": 1973,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "action",
+        "drama",
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A tough and honest police officer clashes with a crime boss who, unbeknownst to him, happens to be his parents' murderer.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/durMAVvVETtevu1EDv3VIcNs7gO.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-75744",
+      "title": "Saheb Biwi Aur Gangster",
+      "year": 2011,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "drama",
+        "action",
+        "thriller",
+        "crime",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill",
+        "feelgood"
+      ],
+      "blurb": "After the death of his first wife, wealthy Raja Aditya Pratap Singh, re-marries another woman, simply known as Chhoti Rani, who subsequently becomes mentally…",
+      "franchise": "tmdb-collection-256477",
+      "poster": "https://image.tmdb.org/t/p/w500/wadMSZ16EMmJkMcVwKapF6XaYwb.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-62201",
+      "title": "Shahenshah",
+      "year": 1988,
+      "language": "hi",
+      "runtime": 180,
+      "genres": [
+        "action"
+      ],
+      "tags": [
+        "Action",
+        "Feature film"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": ", and unable to prove his innocence, hangs himself, leaving behind his wife, and son, Vijay.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2ZUpj73MzEh2YwVzJNVUqBSu2LZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-16537",
+      "title": "Mumbai Meri Jaan",
+      "year": 2008,
+      "language": "hi",
+      "runtime": 119,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "When a series of bombs explode in train stations throughout Mumbai, a disparate group of locals are affected in different ways.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/pzxh642LtRJLpCksGjCdUk9aiIk.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1198208",
+      "title": "Veera Dheera Sooran: Part 2",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 162,
+      "genres": [
+        "action",
+        "crime",
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Kaali is a provision store owner and a loving husband and father, is brought back into the life of crime, when his former boss's son is being hunted by the…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6iiWsXJ31BVbypWwzvoPKx24NFQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-776303",
+      "title": "Kaagaz",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 109,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh"
+      ],
+      "blurb": "Kaagaz (transl. Paper) is a biographical drama about a farmer, Lal Bihari's 19-year struggle to make himself come alive again when he is declared dead in…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/wZq7tsSORRtIGAlf2QieWznXpeC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-636449",
+      "title": "Ujda Chaman",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 120,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "A balding 30-year-old bachelor in search of a beautiful wife is given a deadline to find one or remain celibate forever.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hybSFEHZcehPN8oRdb5YjaxRk2u.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-137439",
+      "title": "Dil Hai Ke Manta Nahin",
+      "year": 1991,
+      "language": "hi",
+      "runtime": 154,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Romance",
+        "Comedy"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Runaway heiress in search of her beloved falls in love with another man on the way.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ylyfnkNCVjW41GEFyuHUWEhHoMn.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-44827",
+      "title": "Dor",
+      "year": 2006,
+      "language": "hi",
+      "runtime": 124,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Two woman, from different backgrounds and living miles apart, are linked by tragedy.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/j29JyRQENX0JWYWBgeg7DlWsA7y.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-21462",
+      "title": "Masoom",
+      "year": 1983,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Drama",
+        "Family"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A loving husband and father's joyful family life is rocked to its core upon the discovery that he has a young son borne from a past extramarital affair.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/a2PVNqiTbALVhyQVuqDMROy21Pt.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-744991",
+      "title": "Tribhanga",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 95,
+      "genres": [
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Drama",
+        "Family"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "When her estranged mother falls into a coma, a self-made single mom grapples with regret and resentment while reflecting on their strained relationship.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6OWTh12f8gmZ8uo4O2rE5TPKvzc.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-656007",
+      "title": "Panga",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 131,
+      "genres": [
+        "romance"
+      ],
+      "tags": [
+        "Romance",
+        "Feature film"
+      ],
+      "moods": [
+        "feelgood"
+      ],
+      "blurb": "'Panga' follows the triumphs and struggle of a national level Kabbadi player from India who receives the love and support from her family to help achieve her…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/Ap8NRozS7wlWCMmsd3RIDP1xzGP.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-523278",
+      "title": "Saand Ki Aankh",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Following the exciting story of the world's oldest sharpshooters Chandro and Prakashi Tomar, the drama marks the directorial debut of acclaimed scriptwriter…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/y2W3FuqjIQO83ZQxcW8pM6HP7D7.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-56534",
+      "title": "Knock Out",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 110,
+      "genres": [
+        "crime",
+        "action",
+        "thriller",
+        "mystery"
+      ],
+      "tags": [
+        "Crime",
+        "Action"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A businessman in a phone-booth is held hostage by a sniper.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/biCktF7ea5f16T8JITOpM6PeLLA.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-49028",
+      "title": "Rakht Charitra",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "action",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Based on the life of Paritala Ravindra, the film follows his life from just a college student to being a politician in the state of Andhra Pradesh.",
+      "franchise": "tmdb-collection-228335",
+      "poster": "https://image.tmdb.org/t/p/w500/cPFW3LMUKUNfj5jaPJVPXZP5U06.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-31235",
+      "title": "Shaan",
+      "year": 1980,
+      "language": "hi",
+      "runtime": 181,
+      "genres": [
+        "action",
+        "crime",
+        "drama",
+        "romance",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "DSP Shiv Kumar returns home to his wife Sheetal and their young daughter and announces that he has been transferred to Bombay.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ba0dM3b0FGV3XXwxa8RPNH5hT8V.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1114114",
+      "title": "IB 71",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 117,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A two- front war between Indian intelligence agencies and the Pakistani establishment.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/n3tDKjw14Ig3suHOx8GSBtCxEX7.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-621003",
+      "title": "Laal Kaptaan",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 155,
+      "genres": [
+        "drama",
+        "action"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "In 18th century India, a Naga Sadhu sets out on a journey across Bundelkhand to seek revenge for an injustice committed in the past.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/9uaSeQ2PTy1BVCERBL8qextdOTj.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-71756",
+      "title": "Chhoti Si Baat",
+      "year": 1976,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "drama",
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "Arun is a timid accountant in Bombay who dreams of romancing Prabha, but is too shy to share his feelings.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hNM2zk1iWGPyM6z4hhFqJDKFEeD.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-64879",
+      "title": "Lamhe",
+      "year": 1991,
+      "language": "hi",
+      "runtime": 187,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Viren falls for Pallavi, but she marries Siddharth.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/cPO3btLrT5EpxwrhppqVEybaoZr.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-54081",
+      "title": "Aakrosh",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 145,
+      "genres": [
+        "action",
+        "drama",
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "The Central Bureau of Investigation deputes two officers to investigate the disappearance of three medical students, which they believe to be an incident of…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ya8x3bI2MkvVfu4ZKzkgKSTsDaU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-46379",
+      "title": "The Blue Umbrella",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 90,
+      "genres": [
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Drama",
+        "Family"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Young Biniya lives a poor lifestyle in a small village in the mountainous and snowy region of Himachal Pradesh in India along with her widowed mom and…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tyfyLg2pGzSsrim0pFijDL8bNl1.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-20769",
+      "title": "Chandni Bar",
+      "year": 2001,
+      "language": "hi",
+      "runtime": 150,
+      "genres": [
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "The gritty life of the Mumbai underworld, including prostitution, dance bars and gun crime.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/x714ESupc6VL0Y7Kdgwqdp389IR.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1196946",
+      "title": "Ikkis",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 148,
+      "genres": [
+        "drama",
+        "action"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Second Lieutenant and India's youngest Param Vir Chakra recipient, Arun Khetarpal, gave his life fighting for his battalion and the country during the 1971…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/dtdZ6QhcPyxGhpwamo8W8Yeiguh.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-734780",
+      "title": "Sardar Ka Grandson",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 140,
+      "genres": [
+        "comedy",
+        "drama",
+        "romance",
+        "family"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A devoted grandson's mission to reunite his ailing grandmother with her ancestral home turns into a complicated, comic cross-border affair.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nlQFKybBpJrpKS65wd7lhiSpnkt.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-668340",
+      "title": "Maidaan",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 181,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Inspired by the Indian national football team coach and manager Syed Abdul Rahim, who is regarded as the architect of Indian football, encapsulating the…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/eKbAVKQf6choCfasNWuYoSTOPBP.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-58045",
+      "title": "Parinda",
+      "year": 1989,
+      "language": "hi",
+      "runtime": 154,
+      "genres": [
+        "action",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Brothers Kishan and Karan grow up in Bombay.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5iVDKpzPr1egzNsKjIDL2maVEe5.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-46619",
+      "title": "Yaadon Ki Baaraat",
+      "year": 1973,
+      "language": "hi",
+      "runtime": 164,
+      "genres": [
+        "musical",
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Music",
+        "Action"
+      ],
+      "moods": [
+        "feelgood",
+        "thrill",
+        "think"
+      ],
+      "blurb": "Three brothers are separated after their parents are murdered by a gangster. Years later, they find their paths intertwined around a family song.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/zcR2CY07gUYvpuK3wkBqBbmF1LS.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1252457",
+      "title": "Vijay 69",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 112,
+      "genres": [
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh"
+      ],
+      "blurb": "An adventurous, foul-mouthed former swimming coach reaches for record-breaking glory when he attempts a triathlon at 69 years old.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tSQzRaYyKEjM8gEyhqayU4rhbdU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1065426",
+      "title": "Metro... In Dino",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 159,
+      "genres": [
+        "drama",
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Follows interconnected stories of several different couples, each facing a crossroads at different stages in their lives and relationships.",
+      "franchise": "tmdb-collection-1374119",
+      "poster": "https://image.tmdb.org/t/p/w500/AlmzM8CNm2fRJQW2iA9Ittwv0ig.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-643807",
+      "title": "Ramprasad Ki Tehrvi",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 106,
+      "genres": [
+        "drama",
+        "family",
+        "comedy"
+      ],
+      "tags": [
+        "Drama",
+        "Family"
+      ],
+      "moods": [
+        "think",
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Ramprasad's entire family gathers under one roof for 13 days after his death, to perform and observe the Hindu traditions and rituals called the tehrvi.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/isiZRJmqQ0Wu7ELJrBdqD8P2HI6.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-172817",
+      "title": "Saheb Biwi Aur Gangster Returns",
+      "year": 2013,
+      "language": "hi",
+      "runtime": 139,
+      "genres": [
+        "thriller",
+        "drama",
+        "action",
+        "crime"
+      ],
+      "tags": [
+        "Thriller",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "The Royal Scandal, the war for power and fight for money continues with the return of Saheb Biwi Aur Gangster.",
+      "franchise": "tmdb-collection-256477",
+      "poster": "https://image.tmdb.org/t/p/w500/cDMmAwGVYbKMF9GZVEceYeuvx47.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-72127",
+      "title": "Ram Lakhan",
+      "year": 1989,
+      "language": "hi",
+      "runtime": 174,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Sharda vows vengeance when her husband is murdered by his two evil cousins, Bhishamber and Bhanu, and she and her two young sons are thrown out on the street.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nDqAx0z6u8KJ4arJy40eaKTXB8M.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-71481",
+      "title": "404: Error Not Found",
+      "year": 2011,
+      "language": "hi",
+      "runtime": 121,
+      "genres": [
+        "drama",
+        "mystery",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Mystery"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "A brilliant student starts hallucinating after moving into a room that was occupied by another who committed suicide.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1B1jyibEUknWeeoUc5OpsitQyAO.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-71308",
+      "title": "Ghayal",
+      "year": 1990,
+      "language": "hi",
+      "runtime": 163,
+      "genres": [
+        "action",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Ajay is framed by Balwant Rai for his brother's murder and sent to prison. Later, he befriends three convicts and sets out to seek revenge against Balwant Rai.",
+      "franchise": "tmdb-collection-912964",
+      "poster": "https://image.tmdb.org/t/p/w500/1zkH6PPyC0oOHTY9wwbDi8FgRcv.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-60397",
+      "title": "Pyaar To Hona Hi Tha",
+      "year": 1998,
+      "language": "hi",
+      "runtime": 156,
+      "genres": [
+        "comedy",
+        "romance"
+      ],
+      "tags": [
+        "Comedy",
+        "Romance"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "Sanjana is desperate to revive her hopeless relationship with Rahul.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7AxLqNWoZIzvqdNAyb62JwDHr4W.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-25803",
+      "title": "Amal",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 101,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Autorickshaw driver Amal is content with the small, but vital, role he serves - driving customers around New Delhi as quickly and safely as possible.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/9VlgLuSE7QRote3WnAtCF4Sb7vQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1709391",
+      "title": "Hanuman Ansh",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 150,
+      "genres": [
+        "family",
+        "drama"
+      ],
+      "tags": [
+        "Family",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1155818",
+      "title": "Satluj",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 164,
+      "genres": [
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Triggered by the search for his missing aunt, human rights activist Jaswant Singh Khalra takes on a broken system in a courageous fight to uncover the…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4hBI1IHMVgisZkiBPjIH9MgyNzK.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-838145",
+      "title": "A Night of Knowing Nothing",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 99,
+      "genres": [
+        "documentary"
+      ],
+      "tags": [
+        "Documentary",
+        "True story"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "L, a student in India witness to the government's violent response to university protests, writes letters to her estranged lover while he is away.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/34tv7dVLl1arMD1ZB4v07GYqsAb.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-665685",
+      "title": "Jhund",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 178,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A retired sports teacher transforms a bunch of teenage slum goons into disciplined football players against all odds.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/A5rzrjzdzEuPX7Gcc4KphutBejj.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-542460",
+      "title": "Pataakha",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "action",
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Comedy"
+      ],
+      "moods": [
+        "thrill",
+        "laugh",
+        "think"
+      ],
+      "blurb": "In a dusty Rajasthan village, two sisters, Badki and Chhutki, are constantly at each other's throats over trivial matters.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kG9T9y7eN8FGBK9jESJNlmuRdyR.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-134841",
+      "title": "Makdee",
+      "year": 2002,
+      "language": "hi",
+      "runtime": 90,
+      "genres": [
+        "family",
+        "horror",
+        "adventure"
+      ],
+      "tags": [
+        "Family",
+        "Horror"
+      ],
+      "moods": [
+        "feelgood",
+        "scare"
+      ],
+      "blurb": "One half of an identical set of twins, the mischievous Chunni is known in her hometown for the pranks she plays, notably on her father, the schoolteacher and…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1HuLZToYLNaeDDwZCbWV3UP12gF.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-108016",
+      "title": "Trishul",
+      "year": 1978,
+      "language": "hi",
+      "runtime": 167,
+      "genres": [
+        "action",
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Vijay Kumar is the illegitimate son of a construction baron, Raj Kumar Gupta and his first love, Shanti, whom Raj had given up in order to marry a wealthy…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/tmxAyMFJRYDambW54HnSs5lqfpY.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-78442",
+      "title": "Mujhse Fraaandship Karoge",
+      "year": 2011,
+      "language": "hi",
+      "runtime": 106,
+      "genres": [
+        "romance",
+        "comedy"
+      ],
+      "tags": [
+        "Romance",
+        "Comedy"
+      ],
+      "moods": [
+        "feelgood",
+        "laugh"
+      ],
+      "blurb": "Two rival college students begin an unconventional online romance when they pretend to be each other's crushes on social media.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/oew8lhCSVVw44vttJ8vCFVdyfHn.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-60389",
+      "title": "Bawarchi",
+      "year": 1972,
+      "language": "hi",
+      "runtime": 130,
+      "genres": [
+        "comedy",
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Desperate for a cook, the disgruntled Sharmas are relieved when a multi-talented man, Raghu, takes up the job.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/34zBSGpu8MnUlIF74PcWfrZZAG1.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-46618",
+      "title": "Umrao Jaan",
+      "year": 2006,
+      "language": "hi",
+      "runtime": 188,
+      "genres": [
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "Bollywood film about the famous courtesan of the title. Aishwarya Rai stars in the lead role. P.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ttSoeSxv1OfbM0R0Xy3s6ZowmA5.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-19980",
+      "title": "99",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 141,
+      "genres": [
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Comedy",
+        "Crime"
+      ],
+      "moods": [
+        "laugh",
+        "thrill"
+      ],
+      "blurb": "Two unlucky delinquents stumble into a series of random misadventures when they attempt to collect a debt for their boss.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/yML3mwCpXrUj0Ye5Jo6ZuB6RJEy.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1131409",
+      "title": "Mission Raniganj",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "drama",
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Action"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "A real-life story of additional chief mining engineer Jaswant Singh Gill who helped in the rescue of people when a coal mine in Raniganj, West Bengal, was…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/3804yFLTPlMqG6Jxsm20aqcFEfU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-652049",
+      "title": "Chintu Ka Birthday",
+      "year": 2019,
+      "language": "hi",
+      "runtime": 83,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "During US invasion of Iraq some illegal migrants are waiting to get back home to India.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6Lb6Gy0clsxsfSKDZ0syKM3X7tx.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-547865",
+      "title": "Jalebi",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 112,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "An estranged couple happen to meet on a train journey where they independently reflect on what went wrong in their relationship and whether they will truly be…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/pIJYLvMMWTsEpNFVxU6YwTzdOzL.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-475250",
+      "title": "Omertà",
+      "year": 2018,
+      "language": "hi",
+      "runtime": 96,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A dramatization of the complex and dangerous life of Omar Sheikh.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/47YDdPKM5qmuOWjxwOcQJtobpqa.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-117361",
+      "title": "Return Of Hanuman",
+      "year": 2007,
+      "language": "hi",
+      "runtime": 120,
+      "genres": [
+        "animation",
+        "family",
+        "action",
+        "adventure"
+      ],
+      "tags": [
+        "Animated",
+        "Family"
+      ],
+      "moods": [
+        "feelgood",
+        "thrill"
+      ],
+      "blurb": "A young boy, Minku, ridiculed by his friends, begs the gods to send him down to Earth, and his wish is granted.",
+      "franchise": "tmdb-collection-1141913",
+      "poster": "https://image.tmdb.org/t/p/w500/sBPYBOiyYnlCZdTKZvi4FLdWFh6.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-54352",
+      "title": "Two Acres of Land",
+      "year": 1953,
+      "language": "hi",
+      "runtime": 125,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "After falling for a cunning landlord’s scheme, a farmer (Balraj Sahni) and his young son (Ratan Kumar) travel to Calcutta in search of work to save money and…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/uFCgOvfHfqRd6N4fBXqaSKS9Rlm.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1264800",
+      "title": "Savi",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Savi, a simple housewife, attempts a daring jailbreak to get her husband out of one of England's high-security prisons consisting of 400 inmates, 75 armed…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/adI8MKbKMViJe4KACtRhKufxNiv.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-138934",
+      "title": "Damini",
+      "year": 1993,
+      "language": "hi",
+      "runtime": 175,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Crime"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "The theme revolves around the character Damini who represents truth and innocence.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/qHLHZG9aVO2zg3q5k5BIjvaEAsZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-103931",
+      "title": "Duvidha",
+      "year": 1973,
+      "language": "hi",
+      "runtime": 82,
+      "genres": [
+        "adventure",
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Adventure",
+        "Romance"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A newly-married merchant’s son is sent away for business.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/kYxz3sthJKw8NOhJScICX9F4H5o.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-97449",
+      "title": "Khamoshi: The Musical",
+      "year": 1996,
+      "language": "hi",
+      "runtime": 159,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The daughter of deaf-mute parents seeks their understanding when she discovers a love for music.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/lhOkmrXgbk3U8vZkd5bkynmvdyT.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-64880",
+      "title": "Tum Bin",
+      "year": 2001,
+      "language": "hi",
+      "runtime": 158,
+      "genres": [
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "Shekhar, a businessman, accidentally kills his associate Amar, and ridden with guilt, decides to watch over Amar's company and take care of his family and…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7T8EZ7M6cFYwAnzRxuiT023PgId.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1213777",
+      "title": "Dhadak 2",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 146,
+      "genres": [
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "When Neelesh, an idealistic law student from a marginalised section of society, steps into a prestigious institution, he is thrust into a world that doesn't…",
+      "franchise": "tmdb-collection-1359612",
+      "poster": "https://image.tmdb.org/t/p/w500/1XoyvBhNNdDlN5HKxWEAzhIOYSU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-674531",
+      "title": "Bob Biswas",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 132,
+      "genres": [
+        "crime",
+        "thriller",
+        "action"
+      ],
+      "tags": [
+        "Crime",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Bob Biswas, a hitman-for-hire, comes out of a prolonged coma and struggles to recall his identity but suffers a moral dilemma when the memories of his past…",
+      "franchise": "tmdb-collection-499115",
+      "poster": "https://image.tmdb.org/t/p/w500/5CikkLfMxtKXjCDkNnzVfTwwpIL.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-287637",
+      "title": "Tigers",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 90,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Thriller"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Ayan, a pharmaceutical salesman in Pakistan, takes on the multinational health care corporation he works for after he realizes they knowingly marketed a baby…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/u69px1ixznJXaGTjQkd11jHfSuO.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-143889",
+      "title": "Nagina",
+      "year": 1986,
+      "language": "hi",
+      "runtime": 138,
+      "genres": [
+        "romance",
+        "adventure",
+        "action",
+        "horror",
+        "mystery"
+      ],
+      "tags": [
+        "Romance",
+        "Adventure"
+      ],
+      "moods": [
+        "feelgood",
+        "thrill",
+        "scare"
+      ],
+      "blurb": "The story follows Rajni, a shape-shifting cobra (Ichchadhari Naagin) who marries a civilian, Rajiv, to avenge the death of her spouse at the hands of an evil…",
+      "franchise": "tmdb-collection-1071059",
+      "poster": "https://image.tmdb.org/t/p/w500/zzv7ZAwTEDyVgcmbEOZMjqBpG9F.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-127763",
+      "title": "Matrubhoomi: A Nation Without Women",
+      "year": 2005,
+      "language": "hi",
+      "runtime": 99,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "A woman, attended by two midwives, is giving birth in a small village in India.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5cBn5q6mt3wiKM2Etafx6Qn23nY.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-23715",
+      "title": "Karz",
+      "year": 1980,
+      "language": "hi",
+      "runtime": 159,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Ravi Verma is killed by his wife Kamini in a plot to steal his family's wealth and property.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hetcyXaRfZPXAInkltGtlNHAJof.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-18609",
+      "title": "Shaurya",
+      "year": 2008,
+      "language": "hi",
+      "runtime": 145,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Thriller"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Maj. Siddhant Chaudhary, an Indian Army lawyer, attempts to defend Capt. Javed Khan who is accused of killing a decorated officer.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/6hOVoMggX597V7FpreS1UP3elLC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1525484",
+      "title": "Ek Chatur Naar",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 134,
+      "genres": [
+        "drama",
+        "comedy",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh",
+        "thrill"
+      ],
+      "blurb": "Abhishek Verma, a fund consultant, gets trapped in a web of lies, deception and blackmail after a good-for-nothing but cunning woman, failing to make ends…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/apMb2Oz9uvqA19dawmeglKM7THX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-946652",
+      "title": "Kaun Pravin Tambe?",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 133,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Mumbai-born leg-spinner Pravin Tambe made his debut in professional cricket at the age of 41 in the IPL for Rajasthan Royals in 2013 not having played any…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/w6t4nzjbmlGDAYnNvUeo6zxMySC.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-671909",
+      "title": "Yeh Ballet",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 117,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Discovered by an eccentric ballet master, two gifted but underprivileged Mumbai teens face bigotry and disapproval as they pursue their dancing dreams.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/1gFRvSUJ3u7WFAY9TuE3gl6JTLo.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-534081",
+      "title": "Sandeep Aur Pinky Faraar",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 126,
+      "genres": [
+        "thriller",
+        "drama"
+      ],
+      "tags": [
+        "Thriller",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Sandeep, a bank executive & Pinky, a suspended cop, are marked for a kill. Phones tapped, accounts blocked, they escape but escaping is not freedom.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4SgBOvxCApH0T4zdsKzEGQoQ60U.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-462405",
+      "title": "Zakir Khan: Haq Se Single",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 92,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Comedy",
+        "Feature film"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "In Haq Se Single, Zakir's narrative takes you through his own journey of becoming the ultimate #SakhtLaunda.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ybNEKl4BMLCjlAxCok6t8DHb9x0.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-168498",
+      "title": "The Burning Train",
+      "year": 1980,
+      "language": "hi",
+      "runtime": 152,
+      "genres": [
+        "action",
+        "thriller"
+      ],
+      "tags": [
+        "Action",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "An engineer's dream of making the perfect train for Indian Railways is given hope when the company commissions his prototype.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vjxvY0pbfTE9QM4qxr1JpzdFK0o.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-118632",
+      "title": "Ghatak",
+      "year": 1996,
+      "language": "hi",
+      "runtime": 158,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Katya, a ruthless mobster, rules over the town with an iron fist. When newcomer Kashi dares to challenge his reign of terror, he faces brutal consequences.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4lqlyxjMNMuQtu4VlXV0LrRx3tt.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-48929",
+      "title": "Shree 420",
+      "year": 1955,
+      "language": "hi",
+      "runtime": 168,
+      "genres": [
+        "romance",
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think",
+        "laugh"
+      ],
+      "blurb": "The story of a small-town man who comes to make it big in the city, where he is almost instantly relieved of all his possessions.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/nKqpOzyDhZvpGUDkUK8aY4treLg.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-48922",
+      "title": "Jewel Thief",
+      "year": 1967,
+      "language": "hi",
+      "runtime": 186,
+      "genres": [
+        "thriller",
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Thriller",
+        "Crime"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Vinay finds himself constantly mistaken for a look-alike jewel thief.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/gjH50xe953SntXa4ePWivBObMHA.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1241693",
+      "title": "Do Deewane Seher Mein",
+      "year": 2026,
+      "language": "hi",
+      "runtime": 137,
+      "genres": [
+        "romance",
+        "drama",
+        "comedy"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think",
+        "laugh"
+      ],
+      "blurb": "Two socially awkward millennials in Mumbai find love while struggling with self-acceptance.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/p8yPjT9NAH87oD9TedclRaAW7RY.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-817866",
+      "title": "Goodbye",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 145,
+      "genres": [
+        "drama",
+        "comedy",
+        "family"
+      ],
+      "tags": [
+        "Drama",
+        "Comedy"
+      ],
+      "moods": [
+        "think",
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "After a mother's sudden death, chaos and grief collide when four adult siblings return to their traditional father's home for the funeral.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/gOCuUqmC96mXVyJ5QtjIpCMt2b8.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-598859",
+      "title": "Kaamyaab",
+      "year": 2020,
+      "language": "hi",
+      "runtime": 109,
+      "genres": [
+        "comedy",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think"
+      ],
+      "blurb": "The human drama is based on an interesting premise of a seasoned character actor who decides to come out of retirement and begin a quest for a record of some…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/b2VeikFx112olsivPPzA8D3cTUL.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-460503",
+      "title": "Biswa Kalyan Rath: Biswa Mast Aadmi",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 60,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Comedy",
+        "Feature film"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Biswa Mast Aadmi is a stand-up comedy show by Biswa Kalyan Rath, where he cracks jokes on topics.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/bTJAbHCIMgUxqp70850TXNPYneV.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-456558",
+      "title": "Dear Maya",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 130,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Anna and Ira prank a local woman by writing her letters from a secret admirer. The prank takes a more serious turn when the local women goes missing.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4VIhPemMW8ZJOTOWpjGTQh8FXfI.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-194522",
+      "title": "Monsoon Shootout",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 88,
+      "genres": [
+        "thriller"
+      ],
+      "tags": [
+        "Thriller",
+        "Feature film"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A rookie cop joins the crime branch of the Mumbai police department, and on his first assignment is faced with the dilemma of whether he should shoot a murder…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/mXyYxhkc8hkUImSeqkfkDx0J0OY.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-112053",
+      "title": "Uski Roti",
+      "year": 1970,
+      "language": "hi",
+      "runtime": 106,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "The film depicts the life of a truck driver Sucha Singh and his wife Balo.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/fIKrgqvEsGouv3zW4XuY05RoyvX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-103073",
+      "title": "Ardh Satya",
+      "year": 1983,
+      "language": "hi",
+      "runtime": 123,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Crime"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "A newly appointed police rookie deals with corruption, romance, and brutality.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/uBefh0aCQ3OJu48Fzk5CWPvBAhg.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-103048",
+      "title": "China Gate",
+      "year": 1998,
+      "language": "hi",
+      "runtime": 179,
+      "genres": [
+        "action",
+        "adventure"
+      ],
+      "tags": [
+        "Action",
+        "Adventure"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "After witnessing the brutal slaying of her Forest Officer father, Sunder Rajan, at the hands of dreaded dacoit Jageera, Sandhya goes to Colonel Krishnakant…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/83Z4Vx01zIwftnpeoELknrGz8Lu.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-85708",
+      "title": "The Stoneman Murders",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 95,
+      "genres": [
+        "crime"
+      ],
+      "tags": [
+        "Crime",
+        "Feature film"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "In 1980s Bombay, a serial killer starts targeting homeless street dwellers, whilst a suspended police officer attempts to solve the case.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/crTG6pzI0gQEK8Za5YOtN25Bng4.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-75352",
+      "title": "Abhimaan",
+      "year": 1973,
+      "language": "hi",
+      "runtime": 122,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A popular singer encourages his wife to sing, but tensions mount between the pair when his career begins to falter and her own musical career and popularity…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/w0PDRsh1f9G6NVvoixzYNmTnpvv.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-55658",
+      "title": "Ek Ruka Hua Faisla",
+      "year": 1986,
+      "language": "hi",
+      "runtime": 127,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Twelve jurors gather in a closed room to deliberate on a murder charge against a young man accused of killing his elderly father.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/p6c6AzKBN1VX7ZwP94IpXGpI73x.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-54357",
+      "title": "Sadma",
+      "year": 1983,
+      "language": "hi",
+      "runtime": 141,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "A head injury causes a woman to regress to childhood. Lost and confused, she is eventually befriended by a school teacher.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5XJpcUUM3uN2QyGJowL1awY4mTX.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-53283",
+      "title": "Khichdi: The Movie",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 120,
+      "genres": [
+        "comedy",
+        "family"
+      ],
+      "tags": [
+        "Comedy",
+        "Family"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood"
+      ],
+      "blurb": "In order to immortalize his love, a groom decides to create conflict between his and his to-be bride's families.",
+      "franchise": "tmdb-collection-1199363",
+      "poster": "https://image.tmdb.org/t/p/w500/pe00dnjrldNryggGZyBQ6zon30U.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1052873",
+      "title": "Three of Us",
+      "year": 2023,
+      "language": "hi",
+      "runtime": 100,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Shailaja embarks on a confrontational journey with her husband and childhood-love as she finds herself at the cusp of her past, present and future.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/5KQTxjyfhbSrsjkgG1oKFWIIaKN.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-969797",
+      "title": "Maja Ma",
+      "year": 2022,
+      "language": "hi",
+      "runtime": 135,
+      "genres": [
+        "comedy",
+        "romance",
+        "drama"
+      ],
+      "tags": [
+        "Comedy",
+        "Romance"
+      ],
+      "moods": [
+        "laugh",
+        "feelgood",
+        "think"
+      ],
+      "blurb": "A rumour about an unassuming housewife threatens to disrupt her middle-class family's life on the eve of her son's engagement.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/vfzBw0g0zKjyCpcTCEQEfq3gy0d.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-232791",
+      "title": "Mirch Masala",
+      "year": 1987,
+      "language": "hi",
+      "runtime": 121,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Thriller"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Early-1940s, rural British India. When a woman decides to fight against the village's despotic subedar and is supported by the guard of the local spice…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/u5nYdZx65OGZ7YLJlqYD6ZVME3n.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-166259",
+      "title": "Virasat",
+      "year": 1997,
+      "language": "hi",
+      "runtime": 168,
+      "genres": [
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Drama",
+        "Family"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "After completing his studies in London, England, Shakti Thakur returns home to India in a small town where his family resides.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/q4yxjmiYmI5GQCr97tTvPpWcG8m.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-161064",
+      "title": "Filmistaan",
+      "year": 2014,
+      "language": "hi",
+      "runtime": 117,
+      "genres": [
+        "comedy"
+      ],
+      "tags": [
+        "Comedy",
+        "Feature film"
+      ],
+      "moods": [
+        "laugh"
+      ],
+      "blurb": "Sunny is struggling to make a living in the Bollywood industry.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2WpoYfif0kxQE9ibeXnLKIYCAn6.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-159657",
+      "title": "Baazi",
+      "year": 1995,
+      "language": "hi",
+      "runtime": 183,
+      "genres": [
+        "crime",
+        "drama",
+        "action"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A tough and honest police officer wages a one-man war against terrorists and a corrupt politician who have planned to assassinate the chief minister of the…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/ovZzl24CtM4UevTLHMyJO9svRXB.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-159487",
+      "title": "Shakti",
+      "year": 1982,
+      "language": "hi",
+      "runtime": 165,
+      "genres": [
+        "action",
+        "crime"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "A policeman's son becomes a criminal after a childhood incident creates a rift between them.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2Gz21c2XNYIOWty9JaFMc3h825E.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-109221",
+      "title": "Chittagong",
+      "year": 2012,
+      "language": "hi",
+      "runtime": 105,
+      "genres": [
+        "action",
+        "drama"
+      ],
+      "tags": [
+        "Action",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Jhunku, a 14-year-old youth in 1930s British Bangladesh, embarks on a journey to determine where he belongs.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2YUIg8P4rJnoXoZMF30mmteoIdf.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-73237",
+      "title": "3 Deewarein",
+      "year": 2003,
+      "language": "hi",
+      "runtime": 120,
+      "genres": [
+        "crime",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Drama"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "Three inmates on death row become the reluctant subjects of a documentary made by Chandrika. Gradually, they begin to trust her and reveal their stories.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/2dvUYYXBiXsP3KKmSDap2BrknEg.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-56317",
+      "title": "Lajja",
+      "year": 2001,
+      "language": "hi",
+      "runtime": 185,
+      "genres": [
+        "drama",
+        "crime"
+      ],
+      "tags": [
+        "Drama",
+        "Crime"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "Soon after Vaidehi marries Raghuvir, she becomes pregnant.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/xFvCS5h3TyixKaBintDoVjYGyVZ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-32680",
+      "title": "Chandni",
+      "year": 1989,
+      "language": "hi",
+      "runtime": 180,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Fate leaves Chandni shattered as her love Rohit disappears from her life. She meets Lalit and they befriend each other until Rohit knocks on her door.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4CDmZFSPddbsXUt2lhjxQbxjNcQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-31458",
+      "title": "Rann",
+      "year": 2010,
+      "language": "hi",
+      "runtime": 145,
+      "genres": [
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Drama",
+        "Thriller"
+      ],
+      "moods": [
+        "think",
+        "thrill"
+      ],
+      "blurb": "The revered chief of a news agency tries to maintain journalistic integrity as his bureau and a rival agency vie for viewers following a terrorist attack.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7obk53ZY4f1ljcmNXf2evNYZF9V.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-20130",
+      "title": "Jail",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 155,
+      "genres": [
+        "drama",
+        "horror"
+      ],
+      "tags": [
+        "Drama",
+        "Horror"
+      ],
+      "moods": [
+        "think",
+        "scare"
+      ],
+      "blurb": "Parag Dixit is living a dream life with a great job and his loving girlfriend Mansi!",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/coZ3oOyOBwqrSSe1gFdMWVeoxUM.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1404864",
+      "title": "Inspector Zende",
+      "year": 2025,
+      "language": "hi",
+      "runtime": 112,
+      "genres": [
+        "comedy",
+        "drama",
+        "thriller"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "thrill"
+      ],
+      "blurb": "When serial killer Carl Bhojraj escapes prison and resurfaces in Mumbai, the determined Inspector Zende steps up to nab the cunning fugitive once more.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/dHGtwfVfY502veuMojfAkNbIBO9.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-1262530",
+      "title": "The Mehta Boys",
+      "year": 2024,
+      "language": "hi",
+      "runtime": 116,
+      "genres": [
+        "comedy",
+        "drama",
+        "family"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "After the loss of his mother, Amay, a struggling young architect is forced to live for 48 hours with the one person he cannot stand, his father.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/4fDGHQLhauxRAzProug4AspfYwQ.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-774098",
+      "title": "Nail Polish",
+      "year": 2021,
+      "language": "hi",
+      "runtime": 128,
+      "genres": [
+        "crime",
+        "thriller",
+        "drama"
+      ],
+      "tags": [
+        "Crime",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill",
+        "think"
+      ],
+      "blurb": "A high profile defence lawyer is promised a Rajya Sabha seat if he wins a case of an accused with charges of killing two migrant children.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/gcruMXQ2l8Gp69onHp2T3UtgMgW.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-482154",
+      "title": "Ajji",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 104,
+      "genres": [
+        "thriller",
+        "crime"
+      ],
+      "tags": [
+        "Thriller",
+        "Crime"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "After her 10-year-old granddaughter Manda is brutally raped by a serial sex offender, the young girl's Ajji sets out to seek revenge, after custodians of law…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/l9o0MyXY9n7oukVLmH84v9yMCoT.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-335392",
+      "title": "Dharam Sankat Mein",
+      "year": 2015,
+      "language": "hi",
+      "runtime": 129,
+      "genres": [
+        "comedy",
+        "drama",
+        "family",
+        "adventure",
+        "mystery"
+      ],
+      "tags": [
+        "Comedy",
+        "Drama"
+      ],
+      "moods": [
+        "laugh",
+        "think",
+        "feelgood"
+      ],
+      "blurb": "The film revolves around a Hindu man (Paresh Rawal) who goes through an identity crisis when he discovers he was adopted as a son in a Hindu family but was…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/bjsXitRDmeQWIoUyQ3ZeUTonbkU.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-170998",
+      "title": "Shool",
+      "year": 1999,
+      "language": "hi",
+      "runtime": 142,
+      "genres": [
+        "action",
+        "crime"
+      ],
+      "tags": [
+        "Action",
+        "Crime"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Police Inspector Samar Pratap Singh is transferred to Motihari, in the Indian state of Bihar, along with his wife, Manjari and a daughter.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/hrH5MNv0C0pBsAXLr1TNW8etsXF.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-155308",
+      "title": "Zakhm",
+      "year": 1998,
+      "language": "hi",
+      "runtime": 125,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "Amidst religious riots, a son deals with his mother's life-threatening injuries, and her last request.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/qXJWHVj3vcQviTKpKGHjYMypitj.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-114813",
+      "title": "Haasil",
+      "year": 2003,
+      "language": "hi",
+      "runtime": 161,
+      "genres": [
+        "drama",
+        "romance"
+      ],
+      "tags": [
+        "Drama",
+        "Romance"
+      ],
+      "moods": [
+        "think",
+        "feelgood"
+      ],
+      "blurb": "Anirudhh, a law-abiding college student, in love with Niharika, gets caught up in college politics and crime, and must fight it out for himself, when friends…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/7y8PBC2OyhnlJl8O4IPYa1IKmf0.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-78819",
+      "title": "Bhumika",
+      "year": 1977,
+      "language": "hi",
+      "runtime": 136,
+      "genres": [
+        "drama"
+      ],
+      "tags": [
+        "Drama",
+        "Feature film"
+      ],
+      "moods": [
+        "think"
+      ],
+      "blurb": "In a world that both glamorizes and patronizes her, a successful film star begins to unravel under the weight of the roles imposed upon her, drifting between…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/aUd2o6UmfdtHjaIn50679hHf79l.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-64109",
+      "title": "Paanch",
+      "year": 2003,
+      "language": "hi",
+      "runtime": 158,
+      "genres": [
+        "crime",
+        "thriller"
+      ],
+      "tags": [
+        "Crime",
+        "Thriller"
+      ],
+      "moods": [
+        "thrill"
+      ],
+      "blurb": "Members of a desperate, drug-fueled rock band hatch a fake kidnapping scheme to extort money from a wealthy patriarch.",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/mMrZBw7KcotPHiSfB83MMhzdgS1.jpg",
+      "availability": []
+    },
+    {
+      "id": "tmdb-48926",
+      "title": "Sangam",
+      "year": 1964,
+      "language": "hi",
+      "runtime": 238,
+      "genres": [
+        "romance",
+        "drama",
+        "musical"
+      ],
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "moods": [
+        "feelgood",
+        "think"
+      ],
+      "blurb": "An air force pilot, upon returning home from war after being assumed dead, weds the woman he had long loved, unaware that she had been planning to marry his…",
+      "franchise": null,
+      "poster": "https://image.tmdb.org/t/p/w500/njI2kk6DE6oovfpapO1VEE76Ijl.jpg",
       "availability": []
     },
     {

@@ -28,12 +28,12 @@ We succeed when people actually settle on something. A beautifully animated deck
 
 ### Constraints for version one
 
-- Two to six people, including the host. One browser per person. India first. English interface with Hindi and English movie options initially.
+- Two to six people, including the host. One browser per person in a private room; the single-screen pilot modes (Quick Pick, Movie Battle, D-024) run on one shared screen behind switches. India first. English interface with Hindi and English movie options initially.
 - One shared screen for playback, so only ask which services are available on that screen. Any service is the default. Never collect streaming credentials.
 - Link and QR entry. No account, email, app install, contacts access or onboarding quiz. A nickname is optional. Generate a guest label when blank.
 - One shared set of up to ten titles. Private reactions. One recommendation with a reason and at most two alternatives. One person confirms the group decision after asking the room.
 - The product should work without a commercial language model. Use explicit feedback and measurable ranking. Do not claim the system has learned a person's taste after a handful of taps.
-- Exclude solo mode, special date mode, social feeds, permanent profiles, chat, trailers, payments, TV series, friend graphs, push notifications and native apps. Two friends already work in a regular room.
+- Exclude solo mode (a personal profile or taste quiz; one shared screen for a group is the D-024 pilot, not solo mode), special date mode, social feeds, permanent profiles, chat, trailers, payments, TV series, friend graphs, push notifications and native apps. Two friends already work in a regular room.
 
 ## Milestone 1 | A complete decision on two devices
 
@@ -109,7 +109,7 @@ Think of a pocket cinema ticket. Warm off-white type on charcoal, a sharp lime a
 
 Bundle at least 30 explicitly fictional test movies with varied runtimes, genres, languages, provider flags and original blurbs. Mark demo mode clearly. Include fixtures for empty filters, missing posters and conflicting votes. Keep these records out of pilot analytics.
 
-Build an adapter for importing a curated catalogue from CSV or JSON. Include a template and a validation report for duplicates, missing IDs, invalid runtimes, unsupported values and unsafe outbound links. Support a small manually reviewed real catalogue using permitted facts and original descriptions. Aim for 60–100 real titles before a campus pilot. Rigved later chose about 1,500 well-known films, added by script with TMDB synopses and credit, then about 1,750 well-rated films below them (3,261 in all); hand-picked films keep original descriptions (DECISIONS.md D-015, D-019). Never invent availability, ratings or poster rights. Use text cards if necessary.
+Build an adapter for importing a curated catalogue from CSV or JSON. Include a template and a validation report for duplicates, missing IDs, invalid runtimes, unsupported values and unsafe outbound links. Support a small manually reviewed real catalogue using permitted facts and original descriptions. Aim for 60–100 real titles before a campus pilot. Rigved later chose about 1,500 well-known films, added by script with TMDB synopses and credit, then about 1,750 well-rated films below them, then 182 more Hindi films under a lower vote floor (3,443 in all); hand-picked films keep original descriptions (DECISIONS.md D-015, D-019, D-023). Never invent availability, ratings or poster rights. Use text cards if necessary.
 
 Before integrating an external vendor, verify its current terms, attribution, permitted storage, territory coverage and linking rules from official sources. Record the source and check date. If blocked, finish the importer and playable demo. Clearly label real-data readiness separately. No scraping streaming services. Treat provider data older than seven days as unknown for the pilot. This is a conservative product default to revisit.
 

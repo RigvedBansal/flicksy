@@ -530,6 +530,74 @@ export default function DashboardView({ d, basePath }: { d: Dashboard; basePath:
         )}
       </Section>
 
+      {d.solo.some((m) => m.entries + m.replays > 0) && (
+        <Section
+          title="Single-screen pilot"
+          summary={d.solo.map((m) => `${m.label} ${m.confirmed.n} of ${m.starts}`).join(" · ")}
+        >
+          {d.solo.map((m) => (
+            <dl className="dash-dl" key={m.key} aria-label={m.label}>
+              <div>
+                <dt>{m.label}: entered (replays)</dt>
+                <dd>
+                  {m.entries} ({m.replays})
+                </dd>
+              </div>
+              <div>
+                <dt>Started{m.key === "quick" ? " (films shown)" : " (first match shown)"}</dt>
+                <dd>{m.starts}</dd>
+              </div>
+              {m.key === "battle" && (
+                <>
+                  <div>
+                    <dt>First match settled</dt>
+                    <dd>
+                      <RateText r={m.firstMatch} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Reached a champion</dt>
+                    <dd>
+                      <RateText r={m.champion} />
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Nothing landed / just for fun</dt>
+                    <dd>
+                      {m.empty} / {m.fun}
+                    </dd>
+                  </div>
+                </>
+              )}
+              <div>
+                <dt>Chose a film</dt>
+                <dd>
+                  <RateText r={m.confirmed} />
+                </dd>
+              </div>
+              <div>
+                <dt>Chose within 3 min of opening the mode</dt>
+                <dd>
+                  <RateText r={m.fast} />
+                </dd>
+              </div>
+              <div>
+                <dt>Started it: yes / no / later / no answer</dt>
+                <dd>
+                  {m.playback.yes} / {m.playback.no} / {m.playback.later} / {m.playback.unanswered}
+                </dd>
+              </div>
+            </dl>
+          ))}
+          <p className="hint">
+            One shared screen is one session, however many people were watching, so these are games, not
+            people. Starts include replays. The 3-minute clock starts when the mode opens, not when a room is
+            created, so it isn&apos;t comparable with the room figure above. A choice isn&apos;t proof anyone
+            pressed play; only an answer is.
+          </p>
+        </Section>
+      )}
+
       <Section title="Data quality" summary={d.stale ? "Stale" : d.gaps ? `${d.gaps} gap(s)` : "OK"}>
         <dl className="dash-dl">
           <div>

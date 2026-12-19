@@ -25,10 +25,17 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-type FilterKey = "languages" | "maxRuntime" | "services" | "genres" | "avoidGenres" | "eras" | "previous";
+export type FilterKey =
+  "languages" | "maxRuntime" | "services" | "genres" | "avoidGenres" | "eras" | "previous";
 
 /** Hard filters. Unknown values never pass a filter that is switched on. */
-function passes(m: Movie, raw: RoomSettings, exclude: Set<string>, now: number, skip?: FilterKey): boolean {
+export function passes(
+  m: Movie,
+  raw: RoomSettings,
+  exclude: Set<string>,
+  now: number,
+  skip?: FilterKey,
+): boolean {
   const s = normalizeSettings(raw);
   if (skip !== "previous" && exclude.has(m.id)) return false;
   if (skip !== "languages" && s.languages.length > 0) {

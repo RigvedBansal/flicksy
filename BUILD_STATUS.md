@@ -1,10 +1,23 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (better first round).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (single-screen pilot built locally, D-024).
 
 ## Next action
 
-**Better first round** (branch `feat/better-first-round`, D-022, [docs/recs/REPORT.md](docs/recs/REPORT.md)): new default deck policy `d`, a "Skip the obvious ones" toggle, stricter near-miss retries and an offline local-tag path (policy `e`, not run: Ollama isn't installed). Rigved: open `reports/recs-blind-bd.html` (after `npm run recs:blind`) before merging. Rollback is `FLICKSY_DECK=b`.
+**One release PR: #18** (`feat/movie-battle` → `main`, approved by Rigved on 19 Dec 2026: "good to go", "give me one PR to merge").
+- #15 (deck policy D, D-022) merged into `main` at 13:32 UTC and is live. Rollback: `FLICKSY_DECK=b`.
+- #16 and #17 were merged into their stacked base branches, not into `main`, so their changes ride in #18:
+  1. Hindi supply dry-run tooling (D-023 proposal).
+  2. 182 more Hindi films, 3,443 in all (D-023, accepted by Rigved).
+  3. The single-screen pilot, Quick Pick and Movie Battle (D-024). The production build runs migration `0005_solo_sessions.sql`, which is additive. `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are **not set in Production**, so the homepage stays as it is.
+
+After the merge:
+- Check production with status codes only (D-014).
+- Turning the pilot on for real visitors is a separate step and waits for Rigved's word: set both switches on Production, then redeploy.
+
+The preview with both switches on (Vercel login needed) is https://flicksy-git-feat-movie-battle-rigvedkbansal-9730s-projects.vercel.app. Rigved: play one Quick Pick and one Battle on real films there (Claude can't view them, D-014), then observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
+
+Skipped by Rigved's call: the blind A/B page (`reports/recs-blind-bd.html`) suggested before merging D-022. A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-tags`. Re-run `npm run tags:enrich` after this merges, or its tags will be ignored.
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
@@ -15,7 +28,43 @@ Waiting on Rigved, in order:
 2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
 3. Share the new four-page vision PDF with friends.
 
-## Better first round (19 Dec 2026, `feat/better-first-round`, D-022)
+## Single-screen pilot (19 Dec 2026, `feat/movie-battle`, D-024)
+
+| What | Where | Evidence |
+|---|---|---|
+| Homepage "Still deciding what to watch?" with **Show us 3 films** (prominent), **Movie Battle** and **Vote privately**. The old homepage renders when both switches are off | `app/page.tsx` | Browser tests for each switch combination: off, both on, Quick Pick only and Battle only. All three actions fit at 360×740 and 390×844 |
+| Quick Pick: 3 films from policy D, a one-line reason each, swap one, three more, Undo, no repeats across settings changes, exhaustion message, confirm with copy title and playback question | `/pick`, `src/components/pilot/QuickPick.tsx`, `src/server/picks.ts`, `app/api/pilot/[action]` | Unit tests for 0/1/2/3/10 films, swap in place, exhaustion over all 40 demo films and settings changes. Browser tests: swap, Undo, double tap, reload, Hindi filter, confirm, reload. On a laptop (1024×768, 1280×800, 1440×900) all three choices sit in one row above the pinned bar |
+| Movie Battle lineup: search by title or year, nominate, deal wildcards, duplicate refused, clashes flagged with Keep or Remove, short pools explained (no 4-film bracket) | `/battle`, `Battle.tsx`, `searchFilms`, `checkField` | Unit tests for 0/5/8 nominations, 5 + exactly 3 wildcards, same-name films and tiny pools. Browser test for same-name films, the duplicate, a clash and a 3-film pool |
+| Bracket: a pure reducer replayed from (field, seed, log). Pick, coin flip, rule out, send through, rule out too. Undo, and no double advance | `src/lib/bracket.ts`, `battle-state.ts` | 12 reducer tests, including the brief's A–H draw (7 decisions, champion H) and coin fairness. Browser test of A–H with reloads at the semi-final and after the reveal |
+| Champion reveal with a truthful path, wildcard line only if it won, whole bracket, We're watching this, Just played for fun, Play again and Share (public link only) | `Battle.tsx`, `app/globals.css` | Browser tests for path text, confirm lock after reload, share text and a new session on replay. "Nothing landed this time" when everything is ruled out |
+| Measurement: `mode` counts in `daily_metrics`, deduplicated by `app.solo_sessions` (hashed random ref, marks only), 24 h cleanup, dashboard section, `npm run report` line | `src/server/solo.ts`, `0005_solo_sessions.sql`, `dashboard.ts` | Unit tests for dedupe, 180 s, playback correction, replay, expiry, a failed write and analytics off. Browser tests read the session marks |
+| Demo fixtures: d38 and d39 share the title "Second Innings", d40 has a very long title, and d35–d37 have no poster | `scripts/gen-demo-catalog.mjs`, `catalog/demo-catalog.json` | Long-title browser test at 360×740, 390×844 and 1280×800 |
+
+Screens (demo films): [docs/pilot/screens](docs/pilot/screens), made by `npx tsx scripts/pilot-screens.ts` against the local demo. Checks run 19 Dec 2026, local only: `npm run check` (format, lint, types, 216 unit and service tests, production build, 53 browser tests across four servers: switches off, both on, Quick Pick only, Battle only). All browser tests are simulated Chromium (Pixel 7 profile with set viewports), not physical phones. Nothing is pushed or deployed.
+
+Vercel preview checks, 19 Dec 2026 (status codes and test results only, D-014):
+- The first deployment, built before the switches were set, is the switches-off check: `/` 200 with the old homepage, `/pick` and `/battle` 404, room links resolve, and `pilot-switches.spec.ts` passed 2 with 1 skipped.
+- The redeploy with both switches on: `/`, `/pick`, `/battle`, `POST /api/pilot/pick` and `/search` all return 200, and the homepage is the new one. `pilot-switches.spec.ts` passed 3 of 3, including a host and guest private room on staging.
+- Staging has migration `0005_solo_sessions.sql` applied, and the table exists with 0 rows.
+
+**Open issues**
+- No physical-phone or group test yet.
+- Real-catalogue Battle and Quick Pick were not viewed by Claude (D-014). Rigved should play one round on real films before observing groups.
+- Battle search matches titles and years only, so a film known by another name won't be found.
+- Placement biases first taps toward Quick Pick (D-024). Compare modes on what happens after the tap.
+- The local demo is bound to 127.0.0.1, so phones can't reach it. Use the preview link for phones.
+
+## Hindi supply (19 Dec 2026, `feat/hindi-supply` and `feat/hindi-apply`, D-023)
+
+| What | Where | Evidence |
+|---|---|---|
+| `--dry-run` for discovery: counts per genre and runtime band of films not yet in the catalogue, for one or more gates, with one fetch. Writes nothing and prints counts only | `scripts/discover-catalog.ts`, `scripts/lib/supply.ts` | 13 unit tests (`tests/unit/supply.test.ts`), including a check that fixture titles, synopses and poster paths never reach the output |
+| Real run shares the dry run's checks; `--hi-deep-min-votes` / `--hi-deep-min-rating` set the well-rated gate per language | same | Argument tests: the defaults reproduce D-015 and D-019. The real run was **not** re-run, because that would rewrite `catalog/real/` |
+| Counts for 7 Hindi gates against TMDB | `docs/recs/hindi-supply.md` | Run twice, to rank 4,000 and 6,000: identical tables. Every output line was checked against the counts-only format before reading |
+| Applied, `feat/hindi-apply`: `--only hi` for discover and signals, then a Hindi-only refresh at 20 : 6.5 | `scripts/lib/merge.ts`, `catalog/real/*.json`, `docs/recs/compare.md` | 3,443/3,443 valid, all with runtime and poster. English films, signals and census byte-identical. English compare rows identical apart from timing. 3 new unit tests |
+| Vercel preview (PR #17, staging) | `/api/deck-count`, Playwright | Count API: Hindi comedy up to 2 h gives 45 films (10 cards), up to 1 h 40 gives 5, Hindi up to 1 h 40 gives 31. Full suite: 25 passed, 4 skipped, 2 admin failures expected (owner area off on previews), the same as the PR #16 control run. Two earlier runs had extra failures where room creation hung on "Setting up your room…". The PR #16 preview passed in between, and a later re-run on PR #17 was clean, so those were staging slowness, not the catalogue |
+
+
 
 | What | Where | Evidence |
 |---|---|---|

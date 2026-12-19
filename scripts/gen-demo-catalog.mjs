@@ -522,6 +522,49 @@ const rows = [
     "/posters/does-not-exist.svg",
     [S("prime")],
   ],
+  // Movie Battle fixtures (D-024): two films with the same title, and a very long title.
+  [
+    "d38",
+    "Second Innings",
+    2009,
+    "hi",
+    138,
+    ["sports", "drama"],
+    ["Fixture", "Same title as d39"],
+    ["feelgood", "think"],
+    "Test fixture: a retired fast bowler coaches the village team that once dropped him. Shares its title with d39.",
+    null,
+    "/posters/d38.svg",
+    [S("jiohotstar")],
+  ],
+  [
+    "d39",
+    "Second Innings",
+    2022,
+    "en",
+    104,
+    ["comedy", "sports"],
+    ["Fixture", "Same title as d38"],
+    ["laugh", "feelgood"],
+    "Test fixture: two divorced doubles partners are forced back onto the same tennis court. Shares its title with d38.",
+    null,
+    "/posters/d39.svg",
+    [S("netflix")],
+  ],
+  [
+    "d40",
+    "Ek Lambi Raat, Do Pagal Dost Aur Ek Bilkul Galat Baraat",
+    2017,
+    "hi",
+    151,
+    ["comedy", "romance"],
+    ["Fixture", "Long title"],
+    ["laugh", "feelgood"],
+    "Test fixture: two friends lead the wrong wedding procession across town in one long night. Its title is long on purpose.",
+    null,
+    "/posters/d40.svg",
+    [S("prime")],
+  ],
 ];
 
 const movies = rows.map(
@@ -541,7 +584,7 @@ const movies = rows.map(
   }),
 );
 const out = {
-  version: "demo-2026-12-18",
+  version: "demo-2026-12-19",
   demo: true,
   source: "Fictional titles written for Flicksy testing. Not real films.",
   movies,

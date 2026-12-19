@@ -1,5 +1,5 @@
 {
-  "version": "demo-2026-12-18",
+  "version": "demo-2026-12-19",
   "demo": true,
   "source": "Fictional titles written for Flicksy testing. Not real films.",
   "movies": [
@@ -755,6 +755,66 @@
       "blurb": "Test fixture: its poster link is broken on purpose, so the text card must show.",
       "franchise": null,
       "poster": "/posters/does-not-exist.svg",
+      "availability": [
+        {
+          "service": "prime",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d38",
+      "title": "Second Innings",
+      "year": 2009,
+      "language": "hi",
+      "runtime": 138,
+      "genres": ["sports", "drama"],
+      "tags": ["Fixture", "Same title as d39"],
+      "moods": ["feelgood", "think"],
+      "blurb": "Test fixture: a retired fast bowler coaches the village team that once dropped him. Shares its title with d39.",
+      "franchise": null,
+      "poster": "/posters/d38.svg",
+      "availability": [
+        {
+          "service": "jiohotstar",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d39",
+      "title": "Second Innings",
+      "year": 2022,
+      "language": "en",
+      "runtime": 104,
+      "genres": ["comedy", "sports"],
+      "tags": ["Fixture", "Same title as d38"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "Test fixture: two divorced doubles partners are forced back onto the same tennis court. Shares its title with d38.",
+      "franchise": null,
+      "poster": "/posters/d39.svg",
+      "availability": [
+        {
+          "service": "netflix",
+          "kind": "subscription",
+          "checkedAt": "demo"
+        }
+      ]
+    },
+    {
+      "id": "d40",
+      "title": "Ek Lambi Raat, Do Pagal Dost Aur Ek Bilkul Galat Baraat",
+      "year": 2017,
+      "language": "hi",
+      "runtime": 151,
+      "genres": ["comedy", "romance"],
+      "tags": ["Fixture", "Long title"],
+      "moods": ["laugh", "feelgood"],
+      "blurb": "Test fixture: two friends lead the wrong wedding procession across town in one long night. Its title is long on purpose.",
+      "franchise": null,
+      "poster": "/posters/d40.svg",
       "availability": [
         {
           "service": "prime",
