@@ -1901,7 +1901,21 @@ details.qr-more[open] > summary {
   position: relative;
   display: grid;
   gap: var(--s5);
-  isolation: isolate;
+}
+
+.tally {
+  display: flex;
+  gap: var(--s4);
+  justify-content: center;
+  font-size: var(--t-sm);
+  color: var(--paper-2);
+}
+
+.tally b {
+  font-family: var(--display);
+  font-size: var(--t-lg);
+  color: var(--paper);
+  margin-right: 5px;
 }
 
 .ambient {

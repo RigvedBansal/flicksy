@@ -84,7 +84,7 @@ Screenshots (demo films): [deck control at 1363 px](shots/deck-control-1363.png)
 
 ## Measurement now recorded (aggregate only)
 
-`round_started` now records the deck policy, whether it fell back to B, whether it was a rescue round, the pool size and whether near-miss seeds were used. `reveal` and `no_match` now record per-round counts of Seen only, No only, both, all Fine and eligible-with-Want, plus the number of films affected by a Seen skip. No film ids, member ids or votes. The report (`npm run report`) doesn't break these down yet. That is the next measurement task, along with confirmations within 180 s by group size.
+`round_started` now records the deck policy, whether it fell back to B, whether it was a rescue round, the pool size and whether near-miss seeds were used. `reveal` and `no_match` now record per-round counts of Seen only, No only, both, all Fine and eligible-with-Want, plus the number of films affected by a Seen skip. No film ids, member ids or votes. `npm run report` breaks these down for completed first rounds by group size (2, 3–4, 5–6). It shows the Seen-affected share of dealt cards, the share of rounds with a film someone wanted, no-match rounds, and no-match rounds caused only by Seen. It leads with the primary outcome, confirmed within 180 s of room creation out of rooms that started voting, timed from room creation across retries. It also reports time to first guest, deck policy and fallback use, rescue rounds, and playback yes/no/later/no answer, with "unavailable" kept separate from "changed our minds".
 
 ## Unknowns
 
