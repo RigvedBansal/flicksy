@@ -37,28 +37,6 @@ export default async function Home() {
 
       <div className="home">
         <section className="home-hero">
-          <div className="home-visual" aria-hidden="true">
-            {pool.length >= 3 && (
-              <LiveFan pool={pool}>
-                <span className="friend" style={{ left: "4%", top: "6%", ["--delay" as string]: "500ms" }}>
-                  <Avatar label="A" seat={3} /> <span className="r-want">Want this</span>
-                </span>
-                <span className="friend" style={{ right: "3%", top: "22%", ["--delay" as string]: "700ms" }}>
-                  <Avatar label="P" seat={2} /> <span className="r-want">Want this</span>
-                </span>
-                <span
-                  className="friend"
-                  style={{ left: "1%", bottom: "26%", ["--delay" as string]: "850ms" }}
-                >
-                  <Avatar label="R" seat={1} /> <span className="r-fine">Fine by me</span>
-                </span>
-                <span className="match-ticket">
-                  <span className="ticket stub">It&apos;s a match</span>
-                </span>
-              </LiveFan>
-            )}
-          </div>
-
           <div className="copy">
             <p className="eyebrow lime">What are we watching tonight?</p>
             <h1>
@@ -80,6 +58,28 @@ export default async function Home() {
                 <span>2 to 6 friends</span>
               </p>
             </div>
+          </div>
+
+          <div className="home-visual">
+            {pool.length >= 3 && (
+              <LiveFan pool={pool}>
+                <span className="friend" style={{ left: "4%", top: "6%", ["--delay" as string]: "500ms" }}>
+                  <Avatar label="A" seat={3} /> <span className="r-want">Want this</span>
+                </span>
+                <span className="friend" style={{ right: "3%", top: "22%", ["--delay" as string]: "700ms" }}>
+                  <Avatar label="P" seat={2} /> <span className="r-want">Want this</span>
+                </span>
+                <span
+                  className="friend"
+                  style={{ left: "1%", bottom: "36%", ["--delay" as string]: "850ms" }}
+                >
+                  <Avatar label="R" seat={1} /> <span className="r-fine">Fine by me</span>
+                </span>
+                <span className="match-ticket">
+                  <span className="ticket stub">It&apos;s a match</span>
+                </span>
+              </LiveFan>
+            )}
           </div>
         </section>
 

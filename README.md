@@ -14,7 +14,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 
 ## Try it
 
-1. Open the live link on a laptop, type a name, press **Start a movie night**. The poster fan on the home page deals in a new film every 10 seconds, drawn from the most-voted Hindi and English films, and every visit gets its own line-up ([D-021](DECISIONS.md)).
+1. Open the live link on a laptop, type a name, press **Start a movie night**. The poster fan on the home page deals in a new film every 10 seconds, drawn from the most-voted Hindi and English films, and every visit gets its own line-up. Swipe it, tap a poster, or use the arrows to flip through it yourself ([D-021](DECISIONS.md)).
 2. Press **Invite on WhatsApp** or let friends scan the QR code. They press **Join**. Filters (language, length, mood, genres, era) are optional; if too few films fit, Flicksy offers the smallest change as a one-tap preview.
 3. The host presses **Start with N**. Everyone votes and presses **Finish voting**.
 4. Everyone sees the same pick. The host presses **We're watching this**. If nothing works because the group had seen most of the films, the host can deal **Same mood, less obvious picks**.

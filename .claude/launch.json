@@ -1,6 +1,12 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "flicksy", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 }
+    { "name": "flicksy", "runtimeExecutable": "npm", "runtimeArgs": ["run", "start"], "port": 3000 },
+    {
+      "name": "flicksy-demo",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["FLICKSY_CATALOG=demo", "npx", "next", "dev", "-p", "3300"],
+      "port": 3300
+    }
   ]
 }
