@@ -9,6 +9,7 @@
  */
 import { ERAS, GENRES, RUNTIME_OPTIONS, type Genre } from "../../src/lib/types";
 import { mapGenres, shortBlurb } from "../../src/server/importer";
+import { parseOnly } from "./merge";
 
 export interface Gate {
   minVotes: number;
@@ -128,6 +129,8 @@ export interface DiscoverOptions {
   deep: Record<string, number>;
   /** Real run: the well-rated gate per language. `--hi-deep-min-votes` overrides `--deep-min-votes`. */
   deepGate: Record<string, Gate>;
+  /** Real run: refresh only these languages and keep the others' rows as they are (`--only hi`). */
+  only: string[] | null;
   /** Dry run: languages to measure. */
   langs: string[];
   /** Dry run: gates to compare. */
@@ -171,7 +174,17 @@ export function parseDiscoverArgs(argv: string[]): DiscoverOptions {
   const gates = gatesSpec
     ? parseGates(gatesSpec)
     : [{ minVotes: num("min-votes", 20), minRating: num("min-rating", 6.0) }];
-  return { dryRun: has("dry-run"), targets, deep, deepGate, langs, gates, toRank: num("to-rank", 4000) };
+  const only = parseOnly(argv, Object.keys(targets));
+  return {
+    dryRun: has("dry-run"),
+    targets,
+    deep,
+    deepGate,
+    only,
+    langs,
+    gates,
+    toRank: num("to-rank", 4000),
+  };
 }
 
 /** TMDB ids already in the real catalogue, from catalog.json, discovered.json and tmdb-facts.json. */

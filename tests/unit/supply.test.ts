@@ -14,6 +14,7 @@ import {
   type DetailsLike,
   type ListResult,
 } from "../../scripts/lib/supply";
+import { mergeLanguages, oldestFetch, parseOnly } from "../../scripts/lib/merge";
 
 /** Fictional TMDB-shaped answers. Titles and synopses are marked so a leak would show. */
 const SECRET_TITLE = "SECRET-TITLE";
@@ -211,5 +212,45 @@ describe("supply counts", () => {
         { runtime: 100, genres: [] },
       ]),
     ).toEqual([1, 1, 1, 2]);
+  });
+});
+
+describe("refreshing one language only (--only hi)", () => {
+  it("parses --only and refuses languages the script doesn't know", () => {
+    expect(parseOnly([], ["hi", "en"])).toBeNull();
+    expect(parseOnly(["--only", "hi"], ["hi", "en"])).toEqual(["hi"]);
+    expect(() => parseOnly(["--only", "ta"], ["hi", "en"])).toThrow(/knows hi, en/);
+    expect(() => parseOnly(["--only"], ["hi", "en"])).toThrow(/needs a language/);
+    expect(parseDiscoverArgs(["--only", "hi", "--hi-deep-min-votes", "20"])).toMatchObject({
+      dryRun: false,
+      only: ["hi"],
+      deepGate: { hi: { minVotes: 20, minRating: 6.5 }, en: { minVotes: 50, minRating: 6.5 } },
+    });
+    expect(parseDiscoverArgs([]).only).toBeNull();
+  });
+
+  it("keeps every other language's rows unchanged and in place", () => {
+    type Row = { id: number; language: string; v: string };
+    const old: Row[] = [
+      { id: 1, language: "hi", v: "old" },
+      { id: 2, language: "hi", v: "old" },
+      { id: 3, language: "en", v: "old" },
+      { id: 4, language: "en", v: "old" },
+      { id: 5, language: "ta", v: "old" },
+    ];
+    const fresh: Row[] = [
+      { id: 2, language: "hi", v: "new" },
+      { id: 6, language: "hi", v: "new" },
+    ];
+    const out = mergeLanguages({ order: ["hi", "en"], only: ["hi"], fresh, old, langOf: (r) => r.language });
+    expect(out.map((r) => `${r.id}:${r.v}`)).toEqual(["2:new", "6:new", "3:old", "4:old", "5:old"]);
+    // The English rows are the very same objects, so nothing about them can change.
+    expect(out[2]).toBe(old[2]);
+    expect(out[3]).toBe(old[3]);
+  });
+
+  it("dates the file by its stalest rows", () => {
+    expect(oldestFetch("2026-12-18T21:00:00Z", "2026-12-19T12:00:00Z")).toBe("2026-12-18T21:00:00Z");
+    expect(oldestFetch(undefined, "2026-12-19T12:00:00Z")).toBe("2026-12-19T12:00:00Z");
   });
 });
