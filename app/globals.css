@@ -861,9 +861,76 @@ details.more > div {
     opacity 600ms var(--ease);
 }
 
-.fan.live .p.out {
-  opacity: 0;
+/* Posters just off each end wait invisibly (opacity is set inline) and fade in as the fan turns. */
+.fan.live .p.out,
+.live-fan.settled .fan.live .p {
   animation: none;
+}
+
+/* Browsable: swipe, drag, sideways scroll, tap a poster, or the buttons. Vertical swipes still scroll the page. */
+.live-fan {
+  position: relative;
+}
+
+.live-fan.can-flip {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.live-fan.held {
+  cursor: grabbing;
+}
+
+.live-fan.held .fan.live .p {
+  transition: none;
+}
+
+.fan-nav {
+  position: absolute;
+  z-index: 12;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-2);
+  background: rgba(21, 21, 24, 0.86);
+  color: var(--paper);
+  cursor: pointer;
+  transition:
+    border-color var(--d-2) var(--ease),
+    color var(--d-2) var(--ease);
+}
+
+.fan-nav.prev {
+  left: 0;
+}
+
+.fan-nav.next {
+  right: 0;
+}
+
+.fan-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fan-nav:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.fan-nav:focus-visible {
+  border-radius: var(--r-full);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1177,6 +1244,8 @@ details.more > div {
 .home-visual {
   --fan-h: clamp(176px, 46vw, 240px);
   padding-bottom: var(--s5);
+  /* Comes after the copy in the page, so the main button is reached first; shown first on phones. */
+  order: -1;
 }
 
 .how {

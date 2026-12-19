@@ -38,6 +38,21 @@ All browser tests are simulated in headless Chromium, not physical phones. The o
 
 The home page fan used to show the same five hand-picked posters all day. It now samples 12 of the 40 most-voted films with posters in each language on every visit, alternates Hindi and English, and deals in a new poster every 10 seconds. It holds still for reduced motion, while hovered and in a hidden tab, and preloads only the next poster.
 
+**Browsable by hand** (branch `feat/interactive-fan`, D-021 update):
+- Swipe or drag the fan, scroll it sideways on a trackpad, tap a poster to centre it, or use the arrow buttons and keys.
+- It turns like a wheel under the finger and snaps to a poster on release. A quick flick moves on.
+- It waits 10 seconds after the last touch before turning on its own.
+- Vertical swipes and vertical scrolling still scroll the page.
+- The fan now follows the main button in tab order.
+
+Evidence:
+- 10 unit tests on the geometry and snapping (`tests/unit/fan.test.ts`).
+- 5 new browser tests: buttons, keys and taps; real touch swipes through Chrome; trackpad scrolling; the 10-second wait after a touch; reduced motion.
+- Full suite: 119 unit and 30 browser tests passing, with lint, types, format and build clean.
+- Checked by eye on the demo catalogue at 320 px, 375 px and desktop widths, including the keyboard focus ring.
+
+Not yet tried on a physical phone.
+
 Evidence: 4 new unit tests (only top-40 films by votes, languages alternate, different line-up per visit, demo catalogue still works) and 3 new browser tests (rotates, holds still for reduced motion, new line-up per visit). Full suite: 109 unit and 25 browser tests passing; lint, types, format and build clean. Visual check was on the demo catalogue only, because Claude can't view real posters (D-014). **Rigved should glance at the real line-up on the preview.**
 
 ## Discovery sprint (19 Dec 2026, `feat/discovery`, merged as PR #9)
