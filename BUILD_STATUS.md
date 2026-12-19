@@ -4,12 +4,12 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**Founder analytics** is built on branch `feat/founder-analytics` (D-020). It is not merged and not in production. Nothing was changed on Vercel or in either Supabase database.
+**Founder analytics** is built on branch `feat/founder-analytics` (D-020). It is not merged and not in production. The preview build ran migration 0004 on the staging database. Production database untouched.
 
 Waiting on Rigved, in order:
 1. Review the preview: `/admin/analytics/demo` shows fictional sample data.
-2. Approve setting `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` on Vercel, then merge.
-3. Set `FLICKSY_TRAFFIC=pilot` on Production before any marketing.
+2. Merge. `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` were set on Vercel Production on 19 Dec 2026 with Rigved's OK. They take effect on the next production deploy.
+3. `FLICKSY_TRAFFIC` was already `pilot` on Production, so earlier real rooms (including friend tests) were pilot traffic.
 4. **Privacy fix to ship soon.** Production cleanup has never run (no `CRON_SECRET`, no fallback), so expired rooms' names and votes have probably not been deleted on schedule. After merge, the first room created triggers cleanup and clears the backlog.
 5. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)).
 

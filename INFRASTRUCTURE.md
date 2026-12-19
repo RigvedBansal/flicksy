@@ -73,8 +73,8 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_TRAFFIC`       | `internal`           | `internal`               | `pilot`           | Separates test from real traffic                 |
 | `FLICKSY_CATALOG`       | `demo`               | `demo` or curated file   | curated file      | Demo data is always labelled                     |
 | `FLICKSY_EXPERIMENT`    | `baseline-v1`        | `baseline-v1`            | `baseline-v1`     | Attached to every event                          |
-| `CRON_SECRET`           | any value            | generated                | generated         | Protects the cleanup endpoint. **Not yet set on Vercel** |
-| `FLICKSY_ADMIN_KEY`     | optional             | optional                 | generated         | Owner passphrase for `/admin/analytics`, 24+ characters. Unset = admin area answers 404 |
+| `CRON_SECRET`           | any value            | generated                | generated         | Protects the cleanup endpoint. Set on Production 19 Dec 2026 (takes effect from the next production deploy) |
+| `FLICKSY_ADMIN_KEY`     | optional             | optional                 | generated         | Owner passphrase for `/admin/analytics`, 24+ characters. Unset = admin area answers 404. Set on Production 19 Dec 2026; copy kept in `~/.config/flicksy/secrets.env` |
 | `FLICKSY_EXCLUDE_NAMES` | not set              | `rigved`                 | `rigved`          | Rooms where any nickname contains one of these count as `internal`, not live. Not a secret |
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
@@ -169,7 +169,7 @@ Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `v
 
 **Terminal:** `DATABASE_URL=<prod session URL from ~/.config/flicksy/secrets.env> npm run report -- --range 7d` (read only, but it also folds closed rooms into counts, as the dashboard does). Options: `--range today|7d|30d|week|all`, `--internal`, `--csv`.
 
-**Traffic classes:** the live view shows `pilot` rooms only. Production must have `FLICKSY_TRAFFIC=pilot` before marketing, otherwise every real room is `internal` and only shows with "Include my test rooms". Rooms Rigved starts while signed in are always `internal`.
+**Traffic classes:** the live view shows `pilot` rooms only. Production already has `FLICKSY_TRAFFIC=pilot` (checked 19 Dec 2026). `FLICKSY_EXCLUDE_NAMES=rigved` is set on Production. Rooms Rigved starts while signed in are always `internal`.
 
 **Source links:** `/?src=ig` (Instagram bio), `/?src=warm` (personal messages), `/?src=partner` (a partner page), `/?src=next` (set automatically on guests' "Host your own"). Anything else counts as Direct / unknown.
 
@@ -178,9 +178,8 @@ Vercel Cron calls `GET /api/cron/cleanup` daily at 21:30 UTC (03:00 IST), per `v
 **Retention:** room data and its event trail are deleted 24 hours after the room closes. Daily counts are kept for the disclosed pilot period. Delete them with `TRUNCATE app.daily_metrics` when it ends.
 
 **Rollout:** merging runs migration `0004_analytics.sql` in the Vercel build. It is additive: existing rooms become source `unmeasured` and old home-view rows are folded into counts. Then:
-1. Set `FLICKSY_ADMIN_KEY` and `CRON_SECRET` on Production.
-2. Set `FLICKSY_TRAFFIC=pilot` on Production.
-3. Redeploy.
+1. `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES` were set on Production on 19 Dec 2026, and `FLICKSY_TRAFFIC` is already `pilot`.
+2. They take effect with the deploy that merging triggers.
 
 **Rollback:** set `FLICKSY_ANALYTICS=off` and redeploy to stop analytics writes instantly; the game is unaffected. To remove the schema, after reverting the code:
 ```sql

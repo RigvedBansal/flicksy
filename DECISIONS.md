@@ -189,7 +189,4 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 - The privacy promises stay true: nothing links people across rooms, and nothing survives a room except counts.
 
 **Not measured, by design** Unique people, daily actives, retention, guest-to-host conversion, messages actually sent, QR scans, which Reel someone saw.
-**Needs Rigved**
-- Set `FLICKSY_ADMIN_KEY` (Production, and Preview if wanted).
-- Set `CRON_SECRET`.
-- Set `FLICKSY_TRAFFIC=pilot` on Production before marketing.
+**Done with Rigved's OK (19 Dec 2026)** Set `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` on Vercel Production. `FLICKSY_TRAFFIC` was already `pilot`. All take effect from the next production deploy.
