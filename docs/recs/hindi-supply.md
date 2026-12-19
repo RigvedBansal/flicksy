@@ -1,6 +1,6 @@
 # Hindi supply: how many more Hindi films TMDB could give us
 
-19 December 2026, branch `feat/hindi-supply`. This follows up [REPORT.md](REPORT.md) and [D-022](../../DECISIONS.md), which found that Hindi decks feel obvious because of the catalogue, not the ranker. The proposal is [D-023](../../DECISIONS.md), which waits on Rigved. Nothing in `catalog/real/` has changed.
+19 December 2026, branch `feat/hindi-supply`. This follows up [REPORT.md](REPORT.md) and [D-022](../../DECISIONS.md), which found that Hindi decks feel obvious because of the catalogue, not the ranker. The proposal is [D-023](../../DECISIONS.md). Rigved accepted it on 19 Dec 2026, and it was applied on branch `feat/hindi-apply` (see [Applied](#applied-19-dec-2026) at the end).
 
 ## Method
 
@@ -72,3 +72,32 @@ Where the 183 sit:
 ## Side effect to measure before merging an apply
 
 Exposure is a percentile within Hindi films (`src/server/signals.ts`). If 183 low-vote films join at the bottom, every existing Hindi film moves up the exposure scale. Policy D's upper-tail penalty, which starts at 0.65, then touches more of the 500 most-voted films. That is the direction we want (fewer obvious picks), but it is a ranking change as well as a catalogue change. `npm run recs:compare` must show the Hindi rows before and after. Quality shrinkage also pulls the new films' thin ratings toward the Hindi mean, so they win on fit, not on rating.
+
+## Applied (19 Dec 2026)
+
+Rigved said "Yes, apply D-023".
+- `npm run catalog:discover -- --only hi --hi-deep-min-votes 20` refreshed Hindi only, then the import rebuilt `catalog.json`.
+- `npm run catalog:signals -- --only hi` refreshed Hindi signals only. English films, signals and census are byte-for-byte unchanged.
+
+Catalogue now (one top-500 film dropped out between the dry run and the run, from vote drift):
+
+| | ≤ 1 h 40 | ≤ 2 h | ≤ 2 h 30 | Any length |
+|---|---:|---:|---:|---:|
+| All Hindi | 11 → 31 | 76 → 132 | 345 → 476 | 549 → 731 |
+| Hindi comedy | 2 → 5 | 27 → 45 | 152 → 181 | 224 → 265 |
+
+Decks under policy D (the default), `npm run recs:compare`, 100 paired seeds per room, before → after:
+
+| Room | From the old most-voted set | Distinct films dealt | Quality | Primarily comedy | Very obscure | Overlap between rooms |
+|---|---:|---:|---:|---:|---:|---:|
+| Hindi comedy, any length, 5 | 89% → 49% | 44 → 53 | 73% → 74% | 97% → 98% | 23% → 27% | 21% → 19% |
+| Hindi comedy, up to 2 h, 5 | 72% → 42% | 16 → 21 | 74% → 77% | 83% → 98% | 58% → 50% | 76% → 64% |
+| Hindi comedy, Skip the obvious ones, 5 | 86% → 37% | 51 → 49 | 72% → 72% | 95% → 98% | 30% → 36% | 21% → 21% |
+| Hindi comedy, up to 1 h 40, 4 | no deck → 5 cards | 0 → 5 | – → 70% | – → 100% | – → 100% | – → 100% |
+
+- The old most-voted set no longer supplies most Hindi comedy cards.
+- Quality and fit hold or improve.
+- The cost is a few more very obscure cards on an any-length night (23% → 27%). Whether those feel fresh or unknown is for the blind page (`npm run recs:blind`, regenerated) and the pilot to say.
+- The up-to-1 h 40 deck is now playable but is the same five little-known films every time. Hand-picked films remain the only real fix there.
+- English rooms are identical, apart from the timing column.
+

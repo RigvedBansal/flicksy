@@ -7,7 +7,8 @@
  * "people have heard of it"). Then, further down the same vote-ordered list (to the --*-deep rank),
  * adds well-rated films: at least 50 votes and an average of 6.5 or more (D-019). These are the
  * "less obvious but well-supported" films the discovery deck needs. `--hi-deep-min-votes` and
- * `--hi-deep-min-rating` (likewise `--en-…`) set that gate for one language only.
+ * `--hi-deep-min-rating` (likewise `--en-…`) set that gate for one language only. `--only hi`
+ * refreshes Hindi and keeps every other language's films in discovered.json exactly as they were.
  * Fetches runtime, genres, collection and synopsis for each.
  * Writes catalog/real/discovered.json. Then run `npm run catalog:import -- catalog/real/selection.csv`
  * to merge it with the hand-picked films (hand-picked rows always win).
@@ -25,6 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tmdb } from "./lib/tmdb";
+import { mergeLanguages, oldestFetch } from "./lib/merge";
 import {
   filmCheck,
   formatSupply,
@@ -110,6 +112,7 @@ async function discover(opts: DiscoverOptions) {
   const drop = (why: string) => (dropped[why] = (dropped[why] ?? 0) + 1);
 
   for (const [lang, target] of Object.entries(opts.targets)) {
+    if (opts.only && !opts.only.includes(lang)) continue;
     // Over-fetch: some candidates are dropped (TV films, no runtime, no synopsis).
     const candidates = await voteOrdered(lang, Math.max(opts.deep[lang] ?? 0, Math.ceil(target * 1.3)));
     // Fetch details for a batch and keep the films that pass the checks.
@@ -159,13 +162,44 @@ async function discover(opts: DiscoverOptions) {
     process.stdout.write("\n");
   }
 
-  writeFileSync(OUT, JSON.stringify({ fetchedAt: new Date().toISOString(), films }) + "\n");
-  const byLang = films.reduce<Record<string, number>>(
+  const now = new Date().toISOString();
+  let out: { fetchedAt: string; fetchedAtByLanguage?: Record<string, string>; films: DiscoveredFilm[] } = {
+    fetchedAt: now,
+    films,
+  };
+  if (opts.only) {
+    const old = readJson(OUT) as typeof out | undefined;
+    if (!old)
+      throw new Error(
+        `--only needs an existing ${path.relative(process.cwd(), OUT)} to keep the other languages`,
+      );
+    const byLanguage: Record<string, string> = {};
+    for (const lang of Object.keys(opts.targets)) {
+      byLanguage[lang] = opts.only.includes(lang) ? now : (old.fetchedAtByLanguage?.[lang] ?? old.fetchedAt);
+    }
+    out = {
+      fetchedAt: oldestFetch(old.fetchedAt, now),
+      fetchedAtByLanguage: byLanguage,
+      films: mergeLanguages({
+        order: Object.keys(opts.targets),
+        only: opts.only,
+        fresh: films,
+        old: old.films,
+        langOf: (f) => f.language,
+      }),
+    };
+    const kept = out.films.length - films.length;
+    console.log(`Kept ${kept} films in other languages unchanged.`);
+  }
+  writeFileSync(OUT, JSON.stringify(out) + "\n");
+  const byLang = out.films.reduce<Record<string, number>>(
     (a, f) => ((a[f.language] = (a[f.language] ?? 0) + 1), a),
     {},
   );
   console.log(
-    `Discovered ${films.length} films (${Object.entries(byLang)
+    `${opts.only ? "Catalogue file now holds" : "Discovered"} ${out.films.length} films (${Object.entries(
+      byLang,
+    )
       .map(([k, v]) => `${k}: ${v}`)
       .join(", ")}).`,
   );

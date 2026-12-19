@@ -228,9 +228,9 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 **Rollback** `FLICKSY_DECK=b` on Vercel, then redeploy. Rounds already started keep their decks.
 **Revisit** After the blind test and the first pilot rooms. Compare `d` with `b` on first-round picks with a Want and no blocks, Seen-affected and No-affected cards, and confirmation within 180 s, split by 2, 3–4 and 5–6 people. Hindi needs hand-picked films, not ranking.
 
-### D-023 · Proposed: a lower vote floor for Hindi only (20 votes, rating still 6.5)
+### D-023 · A lower vote floor for Hindi only (20 votes, rating still 6.5)
 
-**Status** Proposed 19 Dec 2026, **waiting for Rigved**. Nothing in `catalog/real/` changes until he says yes.
+**Status** Proposed 19 Dec 2026, **accepted by Rigved the same day** ("Yes, apply D-023"). Applied on branch `feat/hindi-apply`; it goes live when he merges that pull request.
 **Date** 19 Dec 2026 · **By** Claude, following up D-022's "Hindi needs catalogue work, not ranking"
 **Finding** A new dry run (`npm run catalog:discover -- --dry-run`) counts what each gate would add without writing anything. It prints counts only (D-014). Full table: [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md).
 - The 50-vote floor is what keeps Hindi thin, not the 6.5 rating bar.
@@ -261,14 +261,36 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 - Exposure is a percentile within Hindi. 183 low-vote films at the bottom raise every existing Hindi film's exposure, so policy D's upper-tail penalty reaches more of the most-voted films. That is the wanted direction, but it is a ranking change as well as a catalogue change.
 - Scripted films use TMDB synopses (D-015).
 
-**To apply (only after Rigved's yes)**
-1. On a branch, add an `--only hi` option so the run keeps the English films in `discovered.json` as they are (a plain run refetches both languages).
-2. Run `npm run catalog:discover -- --only hi --hi-deep-min-votes 20`.
-3. Run `npm run catalog:import -- catalog/real/selection.csv --tmdb`.
-4. Run `npm run catalog:signals`. Its Hindi depth of 2,000 already covers every new film.
-5. Run `npm run recs:compare` and compare the Hindi rows with today's.
-6. Regenerate the blind page for Rigved.
-7. Open a pull request with the counts. Rigved merges.
+**How it was applied**
+1. A new `--only hi` option for `catalog:discover` and `catalog:signals` refreshes Hindi and keeps every other language's rows as they were.
+2. `npm run catalog:discover -- --only hi --hi-deep-min-votes 20`
+3. `npm run catalog:import -- catalog/real/selection.csv`. No TMDB fetch was needed, because the hand-picked facts are fresh.
+4. `npm run catalog:signals -- --only hi`
+5. `npm run recs:compare` and `npm run recs:blind`.
+
+**Result**
+- 3,443 films, 731 of them Hindi (+182; one top-500 film dropped out between the dry run and the run, from vote drift).
+- All have a runtime and a poster.
+- Hindi comedies up to 2 h: 27 → 45. All Hindi up to 2 h: 76 → 132. All Hindi up to 1 h 40: 11 → 31.
+- Hindi comedies up to 1 h 40: 2 → 5, so a five-card deck now exists. It's the same five films every time.
+- English is byte-for-byte unchanged: films, signals and census. Its compare rows are identical apart from the timing column.
+
+**Evidence** `npm run recs:compare`, 100 paired seeds per room, policy D (the default), before → after:
+- Hindi comedy, any length:
+  - Cards from the old most-voted set: 89% → 49%.
+  - Distinct films dealt: 44 → 53.
+  - Quality 73% → 74%; primarily comedies 97% → 98%.
+  - Very obscure: 23% → 27%.
+- Hindi comedy up to 2 h:
+  - Most-voted set: 72% → 42%.
+  - Distinct films: 16 → 21.
+  - Quality 74% → 77%; primarily comedies 83% → 98%.
+  - Overlap between rooms: 76% → 64%.
+  - Very obscure: 58% → 50%.
+- Hindi comedy with "Skip the obvious ones": most-voted set 86% → 37%.
+- Defaults (mixed languages): quality holds at 83%, distinct films 369 → 388.
+
+**Local tags** A tagging run (99 of 103 hand-picked films, llama3.2) was committed during this work. It is kept on its own local branch `feat/local-tags`, outside this change. Its artifact names catalogue `real-2026-12-18`. After this change the catalogue is `real-2026-12-19`, so the app would ignore those tags (policy E runs as D) until `npm run tags:enrich` is re-run.
 
 **Rollback** Revert the `catalog/real/*.json` files from that change.
 **Revisit** After the five-phone test and the first Hindi pilot rooms. If Hindi rooms show more No or Seen it on the new films than on the old ones, go back to 50 : 6.5 and hand-pick instead.
