@@ -269,3 +269,17 @@ export function useFocusOnChange(key: string) {
   }, [key]);
   return ref;
 }
+
+/** TMDB attribution for real films; a clear label for the fictional demo set. */
+export function Credit({ demo }: { demo: boolean }) {
+  if (demo) return <p className="credit pilot-credit">Demo films: fictional titles for testing.</p>;
+  return (
+    <p className="credit pilot-credit">
+      Film details and posters from{" "}
+      <a href="https://www.themoviedb.org" rel="noopener noreferrer" target="_blank">
+        TMDB
+      </a>
+      . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
+    </p>
+  );
+}

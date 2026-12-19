@@ -18,3 +18,5 @@ function Loading() {
 }
 
 export const QuickPickPage = dynamic(() => import("./QuickPick"), { ssr: false, loading: Loading });
+
+export const BattlePage = dynamic(() => import("./Battle"), { ssr: false, loading: Loading });

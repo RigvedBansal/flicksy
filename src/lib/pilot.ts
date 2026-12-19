@@ -70,3 +70,54 @@ export const genreName = (g: Genre) => GENRE_LABELS[g] ?? g.charAt(0).toUpperCas
 /** "2019 · 1 h 52 min · Hindi", leaving out whatever is unknown. */
 export const metaLine = (f: { year: number | null; runtime: number | null; language: string | null }) =>
   [f.year, runtimeText(f.runtime), languageName(f.language)].filter(Boolean).join(" · ");
+
+/** How a reason names a film by genre: "The only thriller here", "The comedy of the two". */
+export const GENRE_NOUN: Record<Genre, string> = {
+  comedy: "comedy",
+  drama: "drama",
+  thriller: "thriller",
+  horror: "horror film",
+  romance: "romance",
+  action: "action film",
+  "sci-fi": "sci-fi film",
+  animation: "animated film",
+  crime: "crime film",
+  family: "family film",
+  documentary: "documentary",
+  mystery: "mystery",
+  adventure: "adventure",
+  musical: "musical",
+  sports: "sports film",
+};
+
+/**
+ * One reason per side for a head-to-head, each a fact about that film against the other one, built
+ * from metadata alone. A side with nothing that sets it apart keeps the reason it was given for the
+ * whole field.
+ */
+export function pairReasons(a: PilotFilm, b: PilotFilm): [string, string] {
+  type Fact = { key: string; text: string; w: number };
+  const facts = (m: PilotFilm, o: PilotFilm): Fact[] => {
+    const out: Fact[] = [];
+    const g = m.genres.find((x) => !o.genres.includes(x));
+    if (g && o.genres.length) out.push({ key: "genre", text: `The ${GENRE_NOUN[g]} of the two.`, w: 3 });
+    if (m.runtime !== null && o.runtime !== null) {
+      const d = o.runtime - m.runtime;
+      if (d >= 15) out.push({ key: "time", text: `Shorter by ${runtimeText(d)}.`, w: 2.6 });
+      else if (d <= -15)
+        out.push({ key: "time", text: `The longer one, at ${runtimeText(m.runtime)}.`, w: 1.2 });
+    }
+    if (m.year !== null && o.year !== null) {
+      if (o.year - m.year >= 5) out.push({ key: "year", text: `The older one, from ${m.year}.`, w: 1.8 });
+      else if (m.year - o.year >= 5)
+        out.push({ key: "year", text: `The newer one, from ${m.year}.`, w: 1.6 });
+    }
+    if (m.language && o.language && m.language !== o.language)
+      out.push({ key: "lang", text: `The ${languageName(m.language)} one.`, w: 1 });
+    return out;
+  };
+  // Each side's strongest fact. Mirrored facts read well together: "The thriller of the two" against
+  // "The comedy of the two", "Shorter by 40 min" against "The longer one, at 2 h 35 min".
+  const top = (fs: Fact[]) => fs.sort((x, y) => y.w - x.w)[0]?.text;
+  return [top(facts(a, b)) ?? a.reason, top(facts(b, a)) ?? b.reason];
+}

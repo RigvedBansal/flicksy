@@ -6,7 +6,15 @@ import { DEFAULT_SETTINGS, type RoomSettings } from "@/lib/types";
 import { metaLine, QUICK_SIZE, type PilotFilm, type Playback } from "@/lib/pilot";
 import { postJson } from "@/lib/client";
 import { Poster } from "../ui";
-import { Chosen, FilmSheet, PilotTop, SettingsButton, SettingsSheet, useFocusOnChange } from "./parts";
+import {
+  Chosen,
+  Credit,
+  FilmSheet,
+  PilotTop,
+  SettingsButton,
+  SettingsSheet,
+  useFocusOnChange,
+} from "./parts";
 import {
   newBase,
   readSnapshot,
@@ -446,18 +454,5 @@ export default function QuickPick({
       />
       <Credit demo={demo} />
     </main>
-  );
-}
-
-export function Credit({ demo }: { demo: boolean }) {
-  if (demo) return <p className="credit pilot-credit">Demo films: fictional titles for testing.</p>;
-  return (
-    <p className="credit pilot-credit">
-      Film details and posters from{" "}
-      <a href="https://www.themoviedb.org" rel="noopener noreferrer" target="_blank">
-        TMDB
-      </a>
-      . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
-    </p>
   );
 }

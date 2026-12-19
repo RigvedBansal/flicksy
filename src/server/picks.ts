@@ -17,6 +17,7 @@ import {
 } from "@/lib/types";
 import {
   FIELD_SIZE,
+  GENRE_NOUN,
   genreName,
   languageName,
   MAX_QUERY,
@@ -121,24 +122,6 @@ export function selectFilms(
 const NUMBER_WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 /** "thriller", "sci-fi film": reads after "The only …". */
-const GENRE_NOUN: Record<Genre, string> = {
-  comedy: "comedy",
-  drama: "drama",
-  thriller: "thriller",
-  horror: "horror film",
-  romance: "romance",
-  action: "action film",
-  "sci-fi": "sci-fi film",
-  animation: "animated film",
-  crime: "crime film",
-  family: "family film",
-  documentary: "documentary",
-  mystery: "mystery",
-  adventure: "adventure",
-  musical: "musical",
-  sports: "sports film",
-};
-
 interface Fact {
   key: string;
   text: string;
