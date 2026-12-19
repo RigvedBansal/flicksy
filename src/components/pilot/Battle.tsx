@@ -824,7 +824,7 @@ function Bout({
           <Poster src={f.poster} title={f.title} year={f.year} size="w342" eager />
           {out && <span className="stamp">Ruled out</span>}
         </button>
-        <h2 className="corner-title">{f.title}</h2>
+        <h2 className={`corner-title${f.title.length > 28 ? " long" : ""}`}>{f.title}</h2>
         <p className="meta">{metaLine(f)}</p>
         <p className="reason-line">{reasons[side]}</p>
         {!lone && (
@@ -988,7 +988,12 @@ function Champion({
       </div>
       <div className="champ-copy">
         <p className="champ-kicker">Tonight&apos;s champion</p>
-        <h1 id="champ-title" ref={headingRef} tabIndex={-1} className="champ-title">
+        <h1
+          id="champ-title"
+          ref={headingRef}
+          tabIndex={-1}
+          className={`champ-title${champ.title.length > 28 ? " long" : ""}`}
+        >
           <span>{champ.title}</span>
         </h1>
         <p className="meta champ-meta">{metaLine(champ)}</p>

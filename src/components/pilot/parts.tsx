@@ -94,7 +94,7 @@ export function SettingsSheet({
               "No films fit these settings."
             ) : (
               <>
-                <strong>{count.toLocaleString("en-IN")}</strong>
+                <strong>{count.toLocaleString("en-IN")}</strong>{" "}
                 <span>{count === 1 ? "film fits." : "films fit."}</span>
               </>
             )}

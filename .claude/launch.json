@@ -26,6 +26,25 @@
         "3400"
       ],
       "port": 3400
+    },
+    {
+      "name": "flicksy-pilot-real",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DATABASE_URL=postgres://localhost:5432/flicksy_pilot",
+        "DATABASE_URL_UNPOOLED=postgres://localhost:5432/flicksy_pilot",
+        "FLICKSY_TRAFFIC=internal",
+        "FLICKSY_QUICK_PICK=on",
+        "FLICKSY_BATTLE=on",
+        "npx",
+        "next",
+        "start",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "3401"
+      ],
+      "port": 3401
     }
   ]
 }

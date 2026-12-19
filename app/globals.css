@@ -3901,6 +3901,16 @@ main.battle-play {
   animation: title-up 820ms var(--ease) 480ms backwards;
 }
 
+/* A long title steps down a size instead of pushing the choice off a phone screen. */
+.champ-title.long {
+  font-size: clamp(1.75rem, 7.6vw, 3.5rem);
+  line-height: 1.02;
+}
+
+.corner-title.long {
+  font-size: clamp(1rem, 4.4vw, 1.5rem);
+}
+
 @keyframes title-up {
   from {
     transform: translateY(105%);
@@ -4112,6 +4122,8 @@ main.battle-play {
   .bb-spot,
   .bp-round,
   .bout .corner,
+  .bout .corner:first-of-type,
+  .bout .corner:last-of-type,
   .bout-vs,
   .stamp,
   .lone-ask,
