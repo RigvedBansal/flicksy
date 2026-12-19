@@ -9,8 +9,8 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). In review: a private founder analytics dashboard (branch `feat/founder-analytics`, [D-020](DECISIONS.md)). Next: the first five-phone test |
-| **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), three pages for friends, with screens from the current app |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). Next: the first five-phone test |
+| **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), four pages for friends: how it works today, where it could go, and the step-by-step development plan |
 
 ## Try it
 

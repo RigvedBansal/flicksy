@@ -4,14 +4,14 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**Founder analytics** is built on branch `feat/founder-analytics` (D-020). It is not merged and not in production. The preview build ran migration 0004 on the staging database. Production database untouched.
+**Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
+
+**Friends' vision PDF updated** (branch `docs/vision-2`): four pages, adding the longer-term vision ("the film we almost watched") and a development plan where each step ships only when the previous one works. The plan is a document only. Nothing beyond the pilot is approved for building.
 
 Waiting on Rigved, in order:
-1. Review the preview: `/admin/analytics/demo` shows fictional sample data.
-2. Merge. `FLICKSY_ADMIN_KEY`, `CRON_SECRET` and `FLICKSY_EXCLUDE_NAMES=rigved` were set on Vercel Production on 19 Dec 2026 with Rigved's OK. They take effect on the next production deploy.
-3. `FLICKSY_TRAFFIC` was already `pilot` on Production, so earlier real rooms (including friend tests) were pilot traffic.
-4. **Privacy fix to ship soon.** Production cleanup has never run (no `CRON_SECRET`, no fallback), so expired rooms' names and votes have probably not been deleted on schedule. After merge, the first room created triggers cleanup and clears the backlog.
-5. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)).
+1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
+2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
+3. Share the new four-page vision PDF with friends.
 
 ## Founder analytics (19 Dec 2026, `feat/founder-analytics`)
 

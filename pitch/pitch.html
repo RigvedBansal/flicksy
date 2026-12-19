@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Flicksy · Less scrolling. More watching.</title>
+    <title>Flicksy · The film we almost watched</title>
     <!-- The app's own typefaces (next/font self-hosts them on the site; here they load once at render time). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -493,14 +493,441 @@
         margin-top: 1.6mm;
         word-break: break-all;
       }
+
+      /* ---------- shared, v2 ---------- */
+      .pno {
+        font-family: var(--mono);
+        font-size: 6pt;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+      }
+      .concept {
+        font-family: var(--mono);
+        font-size: 5.6pt;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--seat-4);
+        border: 0.25mm dashed rgba(255, 194, 75, 0.6);
+        border-radius: 1.4mm;
+        padding: 0.8mm 1.6mm;
+        display: inline-block;
+      }
+
+      /* ---------- page 2 additions ---------- */
+      .live {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5mm;
+        margin-top: 3.4mm;
+        padding-top: 3.2mm;
+        border-top: 0.3mm solid var(--line);
+      }
+      .live h3 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 12pt;
+        line-height: 1.1;
+        margin: 1.4mm 0 1.6mm;
+      }
+      .live p {
+        font-size: 7.4pt;
+        line-height: 1.45;
+      }
+
+      /* ---------- page 3: the vision ---------- */
+      .vision {
+        display: grid;
+        grid-template-columns: 47mm 1fr;
+        gap: 6mm;
+        margin-top: 3.5mm;
+      }
+      .mock {
+        border-radius: 5mm;
+        border: 0.5mm solid #2c2c33;
+        background: #000;
+        padding: 1mm;
+        box-shadow:
+          0 8mm 16mm -6mm rgba(0, 0, 0, 0.95),
+          0 0 0 0.3mm rgba(215, 255, 59, 0.08);
+      }
+      .screen {
+        border-radius: 4mm;
+        background:
+          radial-gradient(60mm 40mm at 50% 0%, rgba(195, 166, 255, 0.22), transparent 70%), var(--bg);
+        padding: 3mm 3mm 3.4mm;
+        display: grid;
+        gap: 2.2mm;
+      }
+      .screen .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 4.6pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .screen .bar .wordmark {
+        font-size: 9pt;
+        color: var(--paper);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .pick {
+        display: grid;
+        grid-template-columns: 15mm 1fr;
+        gap: 2.4mm;
+        align-items: center;
+        background: var(--bg-1);
+        border: 0.25mm solid rgba(215, 255, 59, 0.45);
+        border-radius: 2.4mm;
+        padding: 1.8mm;
+      }
+      .pick img {
+        width: 15mm;
+        height: 22.5mm;
+        object-fit: cover;
+        border-radius: 1.2mm;
+        display: block;
+      }
+      .pick small {
+        font-family: var(--mono);
+        font-size: 4.6pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--lime);
+      }
+      .pick strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 9.6pt;
+        font-weight: 600;
+        line-height: 1.05;
+        margin: 0.6mm 0 0.8mm;
+      }
+      .pick span {
+        font-size: 5.6pt;
+        line-height: 1.35;
+        color: var(--paper-2);
+        display: block;
+      }
+      .save {
+        border-radius: 2.4mm;
+        background: var(--paper);
+        color: var(--bg);
+        padding: 2.4mm 2.4mm 2.6mm;
+      }
+      .save p {
+        color: var(--bg);
+        font-size: 7pt;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+      .save .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6mm;
+        margin: 1.8mm 0 2mm;
+      }
+      .save .two div {
+        font-size: 5.2pt;
+        line-height: 1.25;
+        color: #3b3831;
+        font-weight: 500;
+      }
+      .save .two img {
+        width: 100%;
+        height: 17mm;
+        object-fit: cover;
+        border-radius: 1mm;
+        display: block;
+        margin-bottom: 0.8mm;
+      }
+      .save .cta {
+        display: flex;
+        gap: 1.4mm;
+        align-items: center;
+      }
+      .save .cta b {
+        white-space: nowrap;
+        background: var(--bg);
+        color: var(--lime);
+        border-radius: 1.4mm;
+        padding: 1.1mm 1.8mm;
+        font-size: 5.6pt;
+      }
+      .save .cta i {
+        white-space: nowrap;
+        font-style: normal;
+        font-size: 5.4pt;
+        color: #5c584f;
+      }
+      .mock-cap {
+        font-size: 6.2pt;
+        line-height: 1.4;
+        color: var(--muted);
+        margin-top: 2.4mm;
+      }
+
+      .week {
+        list-style: none;
+        display: grid;
+        gap: 0;
+        margin-top: 2.6mm;
+        position: relative;
+      }
+      .week::before {
+        content: "";
+        position: absolute;
+        left: 1.15mm;
+        top: 2mm;
+        bottom: 2mm;
+        border-left: 0.3mm dashed var(--line-2);
+      }
+      .week li {
+        display: grid;
+        grid-template-columns: 5mm 1fr;
+        padding: 0 0 2.3mm;
+        position: relative;
+      }
+      .week li::before {
+        content: "";
+        width: 2.6mm;
+        height: 2.6mm;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 0.35mm solid var(--paper-2);
+        margin-top: 0.6mm;
+        position: relative;
+      }
+      .week li.hot::before {
+        background: var(--lime);
+        border-color: var(--lime);
+      }
+      .week .t {
+        display: block;
+        font-family: var(--mono);
+        font-weight: 400;
+        font-size: 5.8pt;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .week li.hot .t {
+        color: var(--lime);
+      }
+      .week span {
+        display: block;
+        margin-top: 0.4mm;
+        font-size: 7.1pt;
+        line-height: 1.4;
+        color: var(--paper-2);
+      }
+
+      .quote {
+        margin-top: 3mm;
+        padding: 3mm 0 0 5mm;
+        border-top: 0.3mm solid var(--line);
+      }
+      .quote big {
+        display: block;
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 17pt;
+        line-height: 1.05;
+        color: var(--lime);
+      }
+      .quote span {
+        display: block;
+        font-size: 6.6pt;
+        line-height: 1.4;
+        color: var(--muted);
+        margin-top: 1.2mm;
+      }
+      .layers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.6mm;
+        margin-top: 3mm;
+      }
+      .layer {
+        border: 0.3mm solid var(--line);
+        background: var(--bg-1);
+        border-radius: 2.4mm;
+        padding: 2.4mm 2.8mm 2.6mm;
+      }
+      .layer .eyebrow {
+        font-size: 5.6pt;
+      }
+      .layer h4 {
+        font-family: var(--display);
+        font-weight: 500;
+        font-size: 11pt;
+        line-height: 1.05;
+        margin: 1.2mm 0 1.4mm;
+      }
+      .layer p {
+        font-size: 6.6pt;
+        line-height: 1.42;
+      }
+      .layer.room {
+        border-color: rgba(215, 255, 59, 0.45);
+      }
+
+      .promise {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 0.3mm solid var(--line);
+        border-bottom: 0.3mm solid var(--line);
+      }
+      .promise div {
+        padding: 2.2mm 2.6mm 2.2mm 0;
+        font-size: 6.8pt;
+        line-height: 1.35;
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .promise div + div {
+        padding-left: 2.6mm;
+        border-left: 0.3mm solid var(--line);
+      }
+      .promise small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 6.1pt;
+        margin-top: 0.6mm;
+      }
+
+      /* ---------- page 4: the plan ---------- */
+      .plan {
+        list-style: none;
+        margin-top: 3.2mm;
+        display: grid;
+        gap: 1.5mm;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 14mm 1fr;
+        gap: 3mm;
+        border: 0.3mm solid var(--line);
+        background: var(--bg-1);
+        border-radius: 2.4mm;
+        padding: 2mm 3mm 2.1mm 2.6mm;
+      }
+      .step .when {
+        font-family: var(--mono);
+        font-size: 5.6pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: 0.6mm;
+      }
+      .step .when big {
+        display: block;
+        font-family: var(--display);
+        font-size: 15pt;
+        letter-spacing: 0;
+        line-height: 1;
+        color: var(--paper-2);
+        margin-top: 0.6mm;
+      }
+      .step h4 {
+        font-size: 8.4pt;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .step p {
+        font-size: 6.8pt;
+        line-height: 1.42;
+        margin-top: 0.4mm;
+      }
+      .step .gate {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3mm;
+        margin-top: 1.4mm;
+      }
+      .step .gate span {
+        font-size: 6.2pt;
+        line-height: 1.35;
+        color: var(--muted);
+        padding-left: 3.2mm;
+        position: relative;
+      }
+      .step .gate span::before {
+        position: absolute;
+        left: 0;
+        font-weight: 700;
+      }
+      .step .gate .go::before {
+        content: "↑";
+        color: var(--lime);
+      }
+      .step .gate .stop::before {
+        content: "↓";
+        color: var(--no);
+      }
+      .step.done {
+        background: none;
+        border-style: dashed;
+      }
+      .step.done .when big {
+        color: var(--lime);
+      }
+      .step.now {
+        border-color: var(--lime);
+        background: linear-gradient(90deg, rgba(215, 255, 59, 0.09), var(--bg-1) 60%);
+      }
+      .step.now .when,
+      .step.now .when big {
+        color: var(--lime);
+      }
+      .ambition {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4mm;
+        align-items: center;
+        margin-top: 2.4mm;
+      }
+      .ambition big {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 24pt;
+        line-height: 0.9;
+        color: var(--lime);
+      }
+      .ambition p {
+        font-size: 7pt;
+        line-height: 1.45;
+      }
+      .page4 .ask {
+        padding: 4mm 4.6mm 4mm 5mm;
+        grid-template-columns: 1fr 23mm;
+        gap: 4mm;
+      }
+      .page4 .ask h2 {
+        font-size: 13.5pt;
+      }
+      .page4 .ask p,
+      .page4 .ask ol {
+        font-size: 7.1pt;
+        line-height: 1.42;
+      }
+      .page4 .qr img {
+        width: 23mm;
+        height: 23mm;
+      }
     </style>
   </head>
   <body>
-    <!-- 1 · The night -->
+    <!-- 1 · Tonight -->
     <section class="page">
       <div class="top">
         <div class="wordmark">flicksy<i>.</i></div>
-        <div class="tag">Early pilot · BITS Pilani · 2026</div>
+        <div class="tag">Vision · December 2026 · BITS Pilani</div>
       </div>
 
       <div class="hero">
@@ -508,7 +935,7 @@
           <div class="eyebrow">What are we watching tonight?</div>
           <h1 style="margin-top: 3mm">Less scrolling.<em>More watching.</em></h1>
           <p class="lede">
-            A fair, private way for a group to pick tonight's movie. Share a link, everyone votes on the same
+            A fair, private way for a group to pick tonight’s movie. Share a link, everyone votes on the same
             short list from their own phone, and the night ends with <b class="lime">pressing play</b>, not
             another argument.
           </p>
@@ -526,7 +953,7 @@
           <div class="eyebrow dim">You know this night</div>
           <h3>Everyone has an opinion. Nobody wants to pick.</h3>
           <ul class="reel">
-            <li><b>11:02</b><span>"Let's watch something." Someone opens a streaming app.</span></li>
+            <li><b>11:02</b><span>“Let’s watch something.” Someone opens a streaming app.</span></li>
             <li><b>11:09</b><span>Two want comedy. One refuses horror. One has seen everything.</span></li>
             <li><b>11:17</b><span>The loudest friend wins. The quiet one sits through it.</span></li>
             <li><b>11:24</b><span>Still scrolling.</span></li>
@@ -546,20 +973,23 @@
       <div class="ticket">
         <div class="main">
           <strong>Five friends. One film. Three minutes.</strong>
-          <p>That's the goal we're testing. We succeed when a group actually settles on something.</p>
+          <p>
+            The promise every time someone opens an invite. We succeed when a group actually settles on
+            something.
+          </p>
         </div>
         <div class="stub">
           <div><big>ADMIT</big>2 to 6</div>
         </div>
       </div>
 
-      <div class="foot"><span>flicksy-wheat.vercel.app</span><span>Turn over →</span></div>
+      <div class="foot"><span>flicksy-wheat.vercel.app</span><span>1 / 4 · Turn over →</span></div>
     </section>
 
-    <!-- 2 · How it works -->
+    <!-- 2 · How it works, and what's live -->
     <section class="page">
       <div class="top">
-        <div class="eyebrow dim">How it works</div>
+        <div class="eyebrow dim">How it works today</div>
         <div class="wordmark" style="font-size: 12pt">flicksy<i>.</i></div>
       </div>
       <h2 style="margin-top: 3mm; font-size: 21pt">One link. Up to ten votes.<br />One answer.</h2>
@@ -567,15 +997,17 @@
       <div class="strip">
         <div>
           <div class="phone">
-            <div class="crop"><img src="screens/lobby.jpg" alt="Lobby" /></div>
+            <div class="crop" style="height: 37mm"><img src="screens/lobby.jpg" alt="Lobby" /></div>
           </div>
           <div class="n">1</div>
           <h3>Open a room, share the link</h3>
-          <p>WhatsApp, share sheet or a QR on the laptop. Friends tap Join. No account.</p>
+          <p>WhatsApp or a QR on the laptop. Friends tap Join.</p>
         </div>
         <div>
           <div class="phone">
-            <div class="crop"><img src="screens/ballot.jpg" alt="Voting on a film" /></div>
+            <div class="crop" style="height: 37mm">
+              <img src="screens/ballot.jpg" alt="Voting on a film" />
+            </div>
           </div>
           <div class="n">2</div>
           <h3>Vote privately</h3>
@@ -583,110 +1015,278 @@
         </div>
         <div>
           <div class="phone">
-            <div class="crop"><img src="screens/reveal.jpg" alt="Tonight's pick" /></div>
+            <div class="crop" style="height: 37mm"><img src="screens/reveal.jpg" alt="Tonight's pick" /></div>
           </div>
           <div class="n">3</div>
           <h3>See the film nobody refused</h3>
-          <p>With plain counts: "Three want this and one is happy with it."</p>
+          <p>With plain counts: “Three want this and one is happy with it.”</p>
         </div>
         <div>
           <div class="phone">
-            <div class="crop"><img src="screens/decided.jpg" alt="Confirmed pick" /></div>
+            <div class="crop" style="height: 37mm">
+              <img src="screens/decided.jpg" alt="Confirmed pick" style="margin-top: -17mm" />
+            </div>
           </div>
           <div class="n">4</div>
           <h3>Host confirms it</h3>
-          <p>"We're watching this" locks the film on every phone. Press play.</p>
+          <p>“We’re watching this” locks the film on every phone. Press play.</p>
         </div>
-      </div>
-      <div class="note">
-        Screens from the live app, shown with its sample films. The real room uses real posters.
       </div>
 
       <div style="margin-top: 4mm">
-        <div class="eyebrow dim">Four buttons, one rule each</div>
         <div class="buttons">
           <span class="no">✕ No</span><span>✓ Fine by me</span><span class="want">♥ Want this</span
           ><span class="seen">Seen it, skip</span>
         </div>
-        <p style="margin-top: 2.2mm">
-          <b>No</b> is a veto. <b>Fine</b> means you'd happily watch it. <b>Want</b> pushes it up.
-          <b>Seen it</b> takes the film out quietly, so nobody sits through a rewatch they didn't ask for.
-          Undo works until you finish.
+        <p style="margin-top: 2mm">
+          <b>No</b> is a veto, and nobody learns who used it. <b>Fine</b> means you’d happily watch it.
+          <b>Want</b> pushes it up. <b>Seen it</b> takes the film out quietly.
         </p>
       </div>
 
-      <div class="rules">
-        <div><b>One No is a veto</b><span>If anyone refuses a film, it's out. Nobody learns who.</span></div>
-        <div><b>No fake match %</b><span>Real counts you can check. Nothing invented.</span></div>
-        <div>
-          <b>Filters if you want them</b
-          ><span>Language, length, mood, genres and era. Defaults work fine.</span>
+      <div class="stats" style="margin-top: 3.2mm">
+        <div class="stat"><big>3,261</big><small>real Hindi and English films, with posters</small></div>
+        <div class="stat">
+          <big>8%</big><small>of cards from the old famous-films set, down from 100% (simulated decks)</small>
         </div>
-        <div><b>It picks, then gets out of the way</b><span>No feeds, no profiles, no streaming.</span></div>
+        <div class="stat"><big>0</big><small>accounts, apps or downloads needed to vote</small></div>
+      </div>
+
+      <div class="live">
+        <div>
+          <div class="eyebrow dim">What we learned</div>
+          <h3>“We’ve seen all of these.”</h3>
+          <p>
+            Early decks were all blockbusters. Now they favour well-rated films you’re less likely to have
+            seen, and a round lost to “Seen it” gets <b class="lime">Same mood, less obvious picks</b>.
+          </p>
+        </div>
+        <div>
+          <div class="eyebrow dim">Live and working</div>
+          <ul class="status" style="grid-template-columns: 1fr; margin-top: 2.2mm">
+            <li>Free on any phone, survives dropped Wi-Fi</li>
+            <li>Names and votes deleted a day after a room closes</li>
+            <li>A private dashboard counts finished nights, never who voted what</li>
+            <li class="next">Next: five real phones, one real movie night</li>
+          </ul>
+        </div>
       </div>
 
       <div class="foot" style="margin-top: auto">
-        <span>Hidden ballots, not anonymity: with two people, you can guess</span><span>Turn over →</span>
+        <span>Screens from the live app with its sample films</span><span>2 / 4 · Turn over →</span>
       </div>
     </section>
 
-    <!-- 3 · What's new + the ask -->
+    <!-- 3 · The vision -->
     <section class="page">
       <div class="top">
-        <div class="eyebrow dim">What we've learned so far</div>
+        <div class="eyebrow">Where this could go</div>
         <div class="wordmark" style="font-size: 12pt">flicksy<i>.</i></div>
       </div>
+      <h2 style="margin-top: 2.4mm; font-size: 22pt">
+        The film we<br /><em style="color: var(--lime)">almost</em> watched.
+      </h2>
+      <p style="max-width: 112mm">
+        Five people just found three films they’d happily watch. They can only start one.
+        <b>What happens to the other two?</b>
+      </p>
 
-      <div class="discover">
+      <div class="vision">
         <div>
-          <h2 style="margin-top: 3mm">"We've seen all of these."</h2>
-          <p>
-            Early decks were full of the most famous films, so somebody had always seen them. The cause wasn't
-            the shuffle. It was the shelf: every film on it was a blockbuster.
-          </p>
-          <p style="margin-top: 2mm">
-            So the shelf got deeper, and the deck got smarter. It now favours
-            <b>well-rated films you're less likely to have all seen</b>, keeps the biggest hits out of the
-            first cards, and still never overrides a No or your filters. If a round is lost to "Seen it", the
-            host gets <b class="lime">Same mood, less obvious picks</b>.
-          </p>
+          <div class="mock">
+            <div class="screen">
+              <div class="bar">
+                <span class="wordmark">flicksy<i>.</i></span
+                ><span>Your phone</span>
+              </div>
+              <div class="pick">
+                <img src="../public/posters/d03.svg" alt="" />
+                <div>
+                  <small>Tonight</small>
+                  <strong>Hostel Room 404</strong>
+                  <span>Three want this and two are happy with it.</span>
+                </div>
+              </div>
+              <div class="save">
+                <p>You wanted to watch two more.</p>
+                <div class="two">
+                  <div><img src="../public/posters/d27.svg" alt="" />Late Checkout</div>
+                  <div><img src="../public/posters/d24.svg" alt="" />Rooftop Republic</div>
+                </div>
+                <div class="cta"><b>Save them for later</b><i>Maybe later</i></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-cap">
+            <span class="concept">Concept · not built</span><br />Only on your own phone, after the pick.
+            Saying no changes nothing about tonight.
+          </div>
         </div>
-        <div class="phone">
-          <div class="crop"><img src="screens/rescue.jpg" alt="Seen it all? rescue round" /></div>
-        </div>
-      </div>
 
-      <div class="stats">
-        <div class="stat"><big>3,261</big><small>real Hindi and English films, with posters</small></div>
-        <div class="stat">
-          <big>8%</big><small>of cards are the old famous set, down from 100% (simulated decks)</small>
-        </div>
-        <div class="stat">
-          <big>7.5</big><small>average rating of a dealt film, the same as before</small>
-        </div>
-      </div>
-
-      <div style="margin-top: 5mm">
-        <div class="eyebrow dim">Where it stands</div>
-        <ul class="status">
-          <li>Live, free to use, works on any phone</li>
-          <li>Rooms survive refreshes and dropped Wi-Fi</li>
-          <li>"Return to your room" if you lose the tab</li>
-          <li>Tested with five simulated phones at once</li>
-          <li class="next">Next: five real phones, one real movie night</li>
-          <li class="next">Hindi needs more hand-picked films</li>
-        </ul>
-      </div>
-
-      <div class="ask">
         <div>
-          <div class="eyebrow">Help me test it</div>
-          <h2>Try it on your next movie night.</h2>
-          <p>Then tell me honestly:</p>
+          <div class="eyebrow dim">One week, a few months from now</div>
+          <ul class="week">
+            <li class="hot">
+              <div>
+                <b class="t">Fri · 10:40 pm</b
+                ><span>Five friends pick a comedy. One has never heard of Flicksy. Nobody signs up.</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <b class="t">Fri · 10:44 pm</b
+                ><span
+                  >One guest saves the two films they wanted. Four friends start
+                  <b>Friday Movie Club</b>.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div>
+                <b class="t">Tue · 3:15 pm</b
+                ><span
+                  >Someone sees a trailer between classes and taps <b>Suggest to Friday Movie Club</b>.</span
+                >
+              </div>
+            </li>
+            <li class="hot">
+              <div>
+                <b class="t">Next Fri · 9:50 pm</b
+                ><span
+                  >The room starts from the club’s shortlist. A newcomer joins with no account and gets the
+                  same vote as everyone.</span
+                >
+              </div>
+            </li>
+            <li>
+              <div>
+                <b class="t">Two weeks later</b
+                ><span>That newcomer hosts their own crew. Nobody reminded them.</span>
+              </div>
+            </li>
+          </ul>
+          <div class="quote">
+            <big>“Add it for Friday.”</big>
+            <span>Four words we’d love to hear when a friend spots a good trailer.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layers">
+        <div class="layer room">
+          <div class="eyebrow">Tonight</div>
+          <h4>The room</h4>
+          <p>Lasts an evening. Anyone with the link, private votes, one result. Then it’s gone.</p>
+        </div>
+        <div class="layer">
+          <div class="eyebrow dim">You</div>
+          <h4>Your list</h4>
+          <p>Films you chose to save or watched. Private until you decide to share one.</p>
+        </div>
+        <div class="layer">
+          <div class="eyebrow dim">Your people</div>
+          <h4>The club</h4>
+          <p>Optional. A shared shortlist that grows between nights. Never who vetoed what.</p>
+        </div>
+      </div>
+
+      <div class="promise" style="margin-top: 4mm">
+        <div>Guests never need an account<small>Years of movie nights, zero signups.</small></div>
+        <div>Tonight has the final say<small>Everyone present gets a fresh vote.</small></div>
+        <div>Your taste isn’t for sale<small>Nobody can pay to see your votes.</small></div>
+      </div>
+
+      <div class="foot" style="margin-top: auto">
+        <span>Ideas on this page are possibilities, not promises</span><span>3 / 4 · Turn over →</span>
+      </div>
+    </section>
+
+    <!-- 4 · The plan -->
+    <section class="page page4">
+      <div class="top">
+        <div class="eyebrow">The development plan</div>
+        <div class="wordmark" style="font-size: 12pt">flicksy<i>.</i></div>
+      </div>
+      <h2 style="margin-top: 2.4mm; font-size: 21pt">Earn each step.</h2>
+      <p>
+        Each step is built only once the last one works for real groups.
+        <span class="lime">↑</span> means it’s working; <span style="color: var(--no)">↓</span> means we stop.
+      </p>
+
+      <ol class="plan">
+        <li class="step done">
+          <div class="when">Built<big>✓</big></div>
+          <div>
+            <h4>A movie night that works</h4>
+            <p>
+              The live app, 3,261 films, decks with fewer obvious picks, and a private dashboard that counts
+              finished nights.
+            </p>
+          </div>
+        </li>
+        <li class="step now">
+          <div class="when">Now<big>1</big></div>
+          <div>
+            <h4>Prove the night</h4>
+            <p>A five-phone test, then a campus pilot at BITS.</p>
+            <div class="gate">
+              <span class="go">Ten confirmed movie nights in one week that I didn’t organise or attend</span>
+              <span class="stop">Groups start rooms but rarely agree on a film</span>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="when">Next<big>2</big></div>
+          <div>
+            <h4>Save the ones we almost watched</h4>
+            <p>Optional sign-in: a private list of saved and watched films, offered only after the pick.</p>
+            <div class="gate">
+              <span class="go">People come back to a saved film and start a room with it</span>
+              <span class="stop">Films get saved once and never opened again</span>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="when">Then<big>3</big></div>
+          <div>
+            <h4>Friday Movie Club</h4>
+            <p>Opt-in groups with a shared shortlist. Suggest a film any day; start Friday’s room from it.</p>
+            <div class="gate">
+              <span class="go">Suggestions arrive mid-week and win on Friday</span>
+              <span class="stop">One person does all the work, everyone else ignores it</span>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <div class="when">Later<big>4</big></div>
+          <div>
+            <h4>Picks with the right energy</h4>
+            <p>“Something like that one, but nobody’s seen it.” Using only what people chose to save.</p>
+            <div class="gate">
+              <span class="go">Fewer films lost to Seen it, and more groups press play</span>
+              <span class="stop">Familiar films drop but refusals rise or picks slow down</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="ambition">
+        <big>10,000</big>
+        <p>
+          <b>people choosing a film with Flicksy within a year of the pilot.</b> That’s the ambition. The
+          number I’ll actually check every week is confirmed movie nights. It stays free while we find out;
+          guests always will be.
+        </p>
+      </div>
+
+      <div class="ask" style="margin-top: 2.6mm">
+        <div>
+          <div class="eyebrow">Help me with step 1 · then tell me honestly</div>
+          <h2>Run your next movie night on it.</h2>
           <ol>
-            <li>Of the films you were dealt, <b>how many had someone already seen?</b></li>
+            <li>How many of the films had <b>someone already seen?</b></li>
             <li>Did the pick feel like <b>a discovery or a compromise?</b></li>
-            <li>Where did you feel like closing the link?</li>
+            <li>Would you have <b>saved the runners-up?</b></li>
           </ol>
           <div class="sign">— Rigved</div>
         </div>
@@ -696,7 +1296,7 @@
         </div>
       </div>
       <div class="foot">
-        <span>No ads · no third-party tracking · nobody sees your votes</span><span>flicksy.</span>
+        <span>No ads · no third-party tracking · nobody sees your votes</span><span>4 / 4</span>
       </div>
     </section>
   </body>
