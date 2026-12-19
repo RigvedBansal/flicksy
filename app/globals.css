@@ -853,6 +853,25 @@ details.more > div {
   z-index: 5;
 }
 
+/* Home page: posters slide one place left as a new one is dealt in on the right. */
+.fan.live .p {
+  animation-fill-mode: backwards;
+  transition:
+    transform 900ms var(--ease),
+    opacity 600ms var(--ease);
+}
+
+.fan.live .p.out {
+  opacity: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan.live .p {
+    transition: none;
+  }
+}
+
 .fan .p .textcard {
   padding: var(--s3);
 }

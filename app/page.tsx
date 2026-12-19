@@ -1,17 +1,13 @@
 import CreateRoom from "@/components/CreateRoom";
-import { Avatar, Fan } from "@/components/ui";
+import { Avatar, LiveFan } from "@/components/ui";
 import { cookies } from "next/headers";
-import { featuredFilms, getCatalog } from "@/server/catalog";
+import { getCatalog, heroPool } from "@/server/catalog";
 import { getSql } from "@/server/db";
 import { roomCookies } from "@/server/http";
 import { activeRoomFor } from "@/server/rooms";
 import { isOwnerSession, OWNER_COOKIE } from "@/server/owner";
 
 export const dynamic = "force-dynamic";
-
-function today() {
-  return Date.now();
-}
 
 /** Whether this browser already belongs to an open room. Only checked when room cookies exist. */
 async function hasOpenRoom(): Promise<boolean> {
@@ -28,7 +24,8 @@ export default async function Home() {
   const catalog = getCatalog();
   const openRoom = await hasOpenRoom();
   const owner = isOwnerSession((await cookies()).get(OWNER_COOKIE)?.value);
-  const films = featuredFilms(catalog, 5, today());
+  // The most-voted films in each language, freshly shuffled for every visit.
+  const pool = heroPool(catalog);
   return (
     <main className="wide">
       <div className="topbar">
@@ -41,8 +38,8 @@ export default async function Home() {
       <div className="home">
         <section className="home-hero">
           <div className="home-visual" aria-hidden="true">
-            {films.length >= 3 && (
-              <Fan films={films}>
+            {pool.length >= 3 && (
+              <LiveFan pool={pool}>
                 <span className="friend" style={{ left: "4%", top: "6%", ["--delay" as string]: "500ms" }}>
                   <Avatar label="A" seat={3} /> <span className="r-want">Want this</span>
                 </span>
@@ -58,7 +55,7 @@ export default async function Home() {
                 <span className="match-ticket">
                   <span className="ticket stub">It&apos;s a match</span>
                 </span>
-              </Fan>
+              </LiveFan>
             )}
           </div>
 
