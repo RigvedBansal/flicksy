@@ -7,6 +7,25 @@
       "runtimeExecutable": "env",
       "runtimeArgs": ["FLICKSY_CATALOG=demo", "npx", "next", "dev", "-p", "3300"],
       "port": 3300
+    },
+    {
+      "name": "flicksy-pilot-demo",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DATABASE_URL=postgres://localhost:5432/flicksy_pilot",
+        "DATABASE_URL_UNPOOLED=postgres://localhost:5432/flicksy_pilot",
+        "FLICKSY_CATALOG=demo",
+        "FLICKSY_QUICK_PICK=on",
+        "FLICKSY_BATTLE=on",
+        "npx",
+        "next",
+        "dev",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "3400"
+      ],
+      "port": 3400
     }
   ]
 }

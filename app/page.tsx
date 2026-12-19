@@ -6,6 +6,8 @@ import { getSql } from "@/server/db";
 import { roomCookies } from "@/server/http";
 import { activeRoomFor } from "@/server/rooms";
 import { isOwnerSession, OWNER_COOKIE } from "@/server/owner";
+import { pilotFlags } from "@/server/pilot";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,9 @@ export default async function Home() {
   const owner = isOwnerSession((await cookies()).get(OWNER_COOKIE)?.value);
   // The most-voted films in each language, freshly shuffled for every visit.
   const pool = heroPool(catalog);
+  // Single-screen pilot (D-024). Both switches off: the existing homepage, unchanged.
+  const flags = pilotFlags();
+  const pilot = flags.quick || flags.battle;
   return (
     <main className="wide">
       <div className="topbar">
@@ -37,28 +42,65 @@ export default async function Home() {
 
       <div className="home">
         <section className="home-hero">
-          <div className="copy">
-            <p className="eyebrow lime">What are we watching tonight?</p>
-            <h1>
-              Less scrolling. <em>More watching.</em>
-            </h1>
-            <p className="lede">
-              Share a link. Vote privately on up to 10 films. Find one you&apos;d all watch.
-            </p>
-            <div className="cta">
-              <CreateRoom />
-              {openRoom && (
-                <a className="btn link return-room" href="/return">
-                  Return to your room
-                </a>
-              )}
-              <p className="assure">
-                <span>No signup</span>
-                <span>No app</span>
-                <span>2 to 6 friends</span>
+          {pilot ? (
+            <div className="copy">
+              <h1 className="pilot-h1">Still deciding what to watch?</h1>
+              <p className="lede">
+                Get three ideas, settle it with a knockout, or let everyone vote privately.
               </p>
+              <div className="cta modes">
+                {/* One prominent action and two quieter ones, in the same order for the whole pilot. */}
+                {flags.quick ? (
+                  <Link className="btn primary mode-btn" href="/pick">
+                    <span className="mode-name">Show us 3 films</span>
+                    <span className="mode-sub">One screen · No setup</span>
+                  </Link>
+                ) : (
+                  <Link className="btn primary mode-btn" href="/battle">
+                    <span className="mode-name">Movie Battle</span>
+                    <span className="mode-sub">8 films · 1 winner</span>
+                  </Link>
+                )}
+                <div className="mode-quiet">
+                  {flags.quick && flags.battle && (
+                    <Link className="btn ghost mode-btn" href="/battle">
+                      <span className="mode-name">Movie Battle</span>
+                      <span className="mode-sub">8 films · 1 winner</span>
+                    </Link>
+                  )}
+                  <CreateRoom label="Vote privately" sub="Everyone joins by link" />
+                </div>
+                {openRoom && (
+                  <a className="btn link return-room" href="/return">
+                    Return to your room
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="copy">
+              <p className="eyebrow lime">What are we watching tonight?</p>
+              <h1>
+                Less scrolling. <em>More watching.</em>
+              </h1>
+              <p className="lede">
+                Share a link. Vote privately on up to 10 films. Find one you&apos;d all watch.
+              </p>
+              <div className="cta">
+                <CreateRoom />
+                {openRoom && (
+                  <a className="btn link return-room" href="/return">
+                    Return to your room
+                  </a>
+                )}
+                <p className="assure">
+                  <span>No signup</span>
+                  <span>No app</span>
+                  <span>2 to 6 friends</span>
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="home-visual">
             {pool.length >= 3 && (
@@ -85,7 +127,7 @@ export default async function Home() {
 
         <section className="how" aria-labelledby="how-title">
           <h2 id="how-title" className="eyebrow">
-            How it works
+            {pilot ? "How voting privately works" : "How it works"}
           </h2>
           <ol className="steps">
             <li>
