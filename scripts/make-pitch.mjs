@@ -4,8 +4,9 @@ import path from "node:path";
 
 const html = path.resolve("pitch/pitch.html");
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const page = await browser.newPage({ deviceScaleFactor: 2 });
 await page.goto("file://" + html);
+await page.waitForLoadState("networkidle");
 await page.evaluate(() => document.fonts.ready);
 await page.pdf({
   path: "pitch/Flicksy-vision.pdf",
