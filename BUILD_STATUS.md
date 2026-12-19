@@ -4,24 +4,20 @@ Short, current record of where the build stands. Update after every milestone or
 
 ## Next action
 
-**Single-screen pilot** (D-024, PR #18, draft, stacked on #17). Quick Pick and Movie Battle are built behind `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, and both are off in production.
-- At Rigved's request both switches are on for **Preview on `feat/movie-battle` only**. Other previews and Production are unchanged.
-- Preview (real films, phones can open it): https://flicksy-git-feat-movie-battle-rigvedkbansal-9730s-projects.vercel.app
-- Local demo films: `http://127.0.0.1:3400` (launch config `flicksy-pilot-demo`).
+**One release PR: #18** (`feat/movie-battle` → `main`, approved by Rigved on 19 Dec 2026: "good to go", "give me one PR to merge"). It carries four stacked changes, so merging it also ships #15, #16 and #17:
+1. Deck policy D, the new default for every room (D-022). Rollback: `FLICKSY_DECK=b`.
+2. Hindi supply dry-run tooling (D-023 proposal).
+3. 182 more Hindi films, 3,443 in all (D-023, accepted by Rigved).
+4. The single-screen pilot, Quick Pick and Movie Battle (D-024). The production build runs migration `0005_solo_sessions.sql`, which is additive. `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are **not set in Production**, so the homepage stays as it is.
 
-Rigved:
-1. Play one Quick Pick and one Battle on the preview (Claude can't view real films, D-014).
-2. Observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
-3. Merging, and any production switch, waits for his word. Merge #15 → #16 → #17 → #18 in order.
+After the merge:
+- Close #16 and #17 as shipped in #18. #15 should show as merged on its own.
+- Check production with status codes only (D-014).
+- Turning the pilot on for real visitors is a separate step and waits for Rigved's word: set both switches on Production, then redeploy.
 
-**More Hindi films** (D-023, accepted by Rigved, [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md)). Three stacked pull requests, merge in order:
-1. #15 (deck policy D).
-2. #16 (`feat/hindi-supply`: dry-run tooling and the proposal).
-3. The apply PR (`feat/hindi-apply`): +182 Hindi films, 3,443 in all. Hindi comedies up to 2 h go from 27 to 45. Cards from the old most-voted set on a Hindi comedy night fall from 89% to 49%. English is unchanged.
+The preview with both switches on (Vercel login needed) is https://flicksy-git-feat-movie-battle-rigvedkbansal-9730s-projects.vercel.app. Rigved: play one Quick Pick and one Battle on real films there (Claude can't view them, D-014), then observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
 
-Rigved: open `reports/recs-blind-bd.html` (regenerated) before merging. A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-tags`. Re-run `npm run tags:enrich` after the apply merges, or its tags will be ignored.
-
-**Better first round** (branch `feat/better-first-round`, D-022, [docs/recs/REPORT.md](docs/recs/REPORT.md)): new default deck policy `d`, a "Skip the obvious ones" toggle, stricter near-miss retries and an offline local-tag path (policy `e`, not run: Ollama isn't installed). Rigved: open `reports/recs-blind-bd.html` (after `npm run recs:blind`) before merging. Rollback is `FLICKSY_DECK=b`.
+Skipped by Rigved's call: the blind A/B page (`reports/recs-blind-bd.html`) suggested before merging D-022. A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-tags`. Re-run `npm run tags:enrich` after this merges, or its tags will be ignored.
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
