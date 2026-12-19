@@ -247,12 +247,12 @@ export function Fan({
 }
 
 /**
- * The home page fan, dealing in a new poster every few seconds from `pool` (five on show). Holds
+ * The home page fan, dealing in a new poster every 10 seconds from `pool` (five on show). Holds
  * still for reduced motion, while hovered and while the tab is hidden. Preloads only the next poster.
  */
 export function LiveFan({
   pool,
-  every = 3200,
+  every = 10_000,
   children,
 }: {
   pool: FanFilm[];

@@ -7,7 +7,7 @@ import { chromium } from "@playwright/test";
 import fs from "node:fs";
 
 const base = process.argv[2] ?? "http://127.0.0.1:3200";
-const out = "pitch/screens";
+const out = process.env.PITCH_SCREENS_OUT ?? "pitch/screens";
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 
@@ -22,6 +22,16 @@ const phone = () =>
   });
 const shot = async (page, name) => {
   await page.waitForTimeout(900);
+  await page
+    .waitForFunction(
+      () => [...document.images].filter((i) => i.loading !== "lazy").every((i) => i.complete),
+      null,
+      { timeout: 10_000 },
+    )
+    .catch(() => console.log(`${name}: some images still loading`));
+  // Counts only, so poster loading can be checked without anyone looking at the images (D-014).
+  const loaded = await page.$$eval("img.poster-img", (imgs) => imgs.filter((i) => i.naturalWidth > 0).length);
+  console.log(`${name}: ${loaded} poster image(s) loaded`);
   await page.screenshot({ path: `${out}/${name}.jpg`, quality: 86 });
 };
 

@@ -6,12 +6,12 @@ const shown = (page: import("@playwright/test").Page) =>
     .locator(".fan.live .p:not(.out)")
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.film));
 
-test("the home page fan deals in a new poster every few seconds", async ({ page }) => {
+test("the home page fan deals in a new poster every 10 seconds", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const first = await shown(page);
   expect(first).toHaveLength(5);
-  await expect.poll(() => shown(page), { timeout: 8_000 }).not.toEqual(first);
+  await expect.poll(() => shown(page), { timeout: 14_000 }).not.toEqual(first);
   const second = await shown(page);
   // Everything slid one place left and one new poster came in on the right.
   expect(second.slice(0, 4)).toEqual(first.slice(1));

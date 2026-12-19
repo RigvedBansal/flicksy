@@ -18,3 +18,5 @@ supabase/.temp
 pitch/preview-*.png
 reports/
 pitch/stories/
+pitch/.cache/
+pitch/out/

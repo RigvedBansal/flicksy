@@ -9,6 +9,7 @@
       the catalogue (yes/no only). They appear as our own title cards, never studio posters (D-014).
       Phone screens come from the real app running pitch/showcase-catalog.json (scripts/pitch-screens.mjs).
       Render: node scripts/make-pitch.mjs [--preview] [--stories]
+      Poster edition (real TMDB posters, git-ignored, never viewed by Claude): see scripts/make-pitch.mjs
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -255,6 +256,41 @@
       .t8 {
         --tint: linear-gradient(160deg, #34343e, #141417);
         --acc: #d7ff3b;
+      }
+
+      /* Poster edition (make-pitch --posters): a real poster fills the card and its text hides. */
+      .tc .pimg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .tc.has-poster {
+        background: #000;
+      }
+      .tc.has-poster .ini,
+      .tc.has-poster .yr,
+      .tc.has-poster .tt {
+        display: none;
+      }
+      .posters-only {
+        display: none;
+      }
+      body.posters .posters-only {
+        display: revert;
+      }
+      body.posters .cards-only {
+        display: none;
+      }
+      .credit {
+        position: relative;
+        z-index: 2;
+        margin-top: 2.4mm;
+        font-size: 5.6pt;
+        line-height: 1.4;
+        color: var(--muted);
       }
 
       /* ---------- phones ---------- */
@@ -1107,6 +1143,10 @@
         </div>
       </div>
 
+      <p class="credit posters-only">
+        Posters from TMDB. This product uses the TMDB API but is not endorsed, certified, or otherwise
+        approved by TMDB. Film posters belong to their owners.
+      </p>
       <div class="foot">
         <span class="reel"><i class="on"></i><i></i><i></i><i></i><i></i></span
         ><span>flicksy-wheat.vercel.app</span>
@@ -1173,7 +1213,8 @@
 
       <div class="foot">
         <span class="reel"><i></i><i class="on"></i><i></i><i></i><i></i></span
-        ><span>The real app · title cards for posters</span>
+        ><span class="cards-only">The real app · title cards for posters</span
+        ><span class="posters-only">The real app</span>
       </div>
     </section>
 
@@ -1294,19 +1335,19 @@
 
       <div class="fan">
         <figure class="side l">
-          <div class="tc t3">
+          <div class="tc t3" data-title="Inception" data-year="2010">
             <span class="ini">I</span><span class="yr">2010</span><span class="tt">Inception</span>
           </div>
           <span class="stamp maybe">Almost</span>
         </figure>
         <figure class="side r">
-          <div class="tc t7">
+          <div class="tc t7" data-title="Andhadhun" data-year="2018">
             <span class="ini">A</span><span class="yr">2018</span><span class="tt">Andhadhun</span>
           </div>
           <span class="stamp maybe">Almost</span>
         </figure>
         <figure class="c">
-          <div class="tc t2">
+          <div class="tc t2" data-title="Zindagi Na Milegi Dobara" data-year="2011">
             <span class="ini">Z</span><span class="yr">2011</span
             ><span class="tt">Zindagi Na Milegi Dobara</span>
           </div>
@@ -1497,6 +1538,8 @@
         const [title, year] = films[(i * 5 + Math.floor(i / 8)) % films.length];
         const card = document.createElement("div");
         card.className = `tc t${((i * 3 + Math.floor(i / 8)) % 8) + 1}`;
+        card.dataset.title = title;
+        card.dataset.year = String(year);
         const ini = title.replace(/^(The|A) /, "")[0];
         card.innerHTML = `<span class="ini">${ini}</span><span class="yr">${year}</span><span class="tt">${title}</span>`;
         wall.appendChild(card);
