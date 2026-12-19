@@ -15,6 +15,7 @@ import { nearMisses, rankRound, RANKING_VERSION } from "./ranking";
 import { signalsFor } from "./signals";
 import { loadSemanticIndex } from "./semantic";
 import { parseSettings } from "./settings";
+import { parseSource, priorUseSurveyOn, PRIOR_USE } from "./analytics";
 import { record } from "./measure";
 import { normalizeSettings } from "@/lib/types";
 import type { Sql, Tx } from "./db";
@@ -143,7 +144,19 @@ async function currentRound(tx: Tx | Sql, room: RoomRow): Promise<RoundRow | nul
 
 export async function createRoom(
   sql: Sql,
-  input: { label?: unknown; settings?: unknown; joinKey?: unknown; testTraffic?: boolean; from?: unknown },
+  input: {
+    label?: unknown;
+    settings?: unknown;
+    joinKey?: unknown;
+    testTraffic?: boolean;
+    from?: unknown;
+    /** Allowlisted homepage tag (?src=). Anything else is "direct". Set once, never overwritten. */
+    source?: unknown;
+    /** The signed-in owner is creating this room: it is marked as internal test traffic. */
+    owner?: boolean;
+    /** A fresh room keeps its parent's test or internal class. */
+    inheritTraffic?: string;
+  },
 ): Promise<{ invite: string; roomId: string; credential: string }> {
   const label = cleanLabel(input.label);
   if (label === null) throw new RoomError(400, "bad_label", "Use a short nickname without links.");
@@ -158,18 +171,21 @@ export async function createRoom(
   // Demo catalogue and automated tests never count as pilot traffic.
   const traffic = catalog.demo
     ? "demo"
-    : input.testTraffic
+    : input.testTraffic || input.inheritTraffic === "test"
       ? "test"
-      : process.env.FLICKSY_TRAFFIC || "internal";
+      : input.owner || input.inheritTraffic === "internal"
+        ? "internal"
+        : process.env.FLICKSY_TRAFFIC || "internal";
+  const source = parseSource(input.source);
   const experiment = process.env.FLICKSY_EXPERIMENT || "baseline-v1";
 
   await sql.begin(async (tx) => {
     const now = await dbNow(tx);
     await tx`
       INSERT INTO app.rooms (id, invite_token, host_member_id, phase, settings, seed, created_at, expires_at,
-                             catalog_version, traffic, experiment)
+                             catalog_version, traffic, experiment, source)
       VALUES (${roomId}, ${invite}, ${memberId}, 'lobby', ${tx.json(settings as never)}, ${newToken(8)}, ${now},
-              ${now + roomTtlMs()}, ${catalog.version}, ${traffic}, ${experiment})`;
+              ${now + roomTtlMs()}, ${catalog.version}, ${traffic}, ${experiment}, ${source})`;
     await tx`
       INSERT INTO app.members (id, room_id, credential_digest, join_key, label, seat, status, joined_at, last_active_at)
       VALUES (${memberId}, ${roomId}, ${digest(credential)}, ${joinKey}, ${label || "Host"}, 1, 'active', ${now}, ${now})`;
@@ -769,6 +785,28 @@ export async function excludeMember(
 }
 
 /** A tap on a verified provider link. Not proof of playback. */
+/** Host's optional, self-reported "Last time you used Flicksy, were you…" (feature-flagged). */
+export async function recordPriorUse(
+  sql: Sql,
+  invite: string,
+  getCred: CredentialReader,
+  input: { answer?: unknown },
+) {
+  if (!priorUseSurveyOn()) throw new RoomError(404, "not_found", "Not available.");
+  const answer = String(input.answer ?? "");
+  if (!(PRIOR_USE as readonly string[]).includes(answer))
+    throw new RoomError(400, "bad_answer", "Unknown answer.");
+  await sql.begin(async (tx) => {
+    const room = await lockRoom(tx, invite);
+    const now = await dbNow(tx);
+    assertOpen(room, now);
+    await requireHost(tx, room, getCred);
+    if (room.phase !== "decided") throw new RoomError(409, "wrong_phase", "Nothing has been confirmed yet.");
+    await tx`UPDATE app.decisions SET prior_use = ${answer} WHERE room_id = ${room.id}`;
+    await bump(tx, room.id);
+  });
+}
+
 export async function recordProviderClick(sql: Sql, invite: string, getCred: CredentialReader) {
   await sql.begin(async (tx) => {
     const room = await lockRoom(tx, invite, "share");
@@ -840,6 +878,7 @@ export async function freshRoom(
     label: old.me.label,
     settings: normalizeSettings(old.room.settings),
     joinKey: input.joinKey,
+    inheritTraffic: old.room.traffic,
   });
   // Point the rest of the group at the new room (skipped once the old room has expired).
   await sql`UPDATE app.rooms SET next_invite = ${created.invite}, revision = revision + 1
@@ -924,6 +963,7 @@ export async function getSnapshot(
       everyoneOpen: d.everyone_open,
       followup: d.followup,
       followupReason: d.followup_reason,
+      priorUse: isHost && priorUseSurveyOn() ? ((d.prior_use as string | null) ?? "unanswered") : null,
       watchLink: link ? { service: link.service, url: link.url! } : null,
     };
   }

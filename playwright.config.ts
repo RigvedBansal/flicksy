@@ -37,6 +37,8 @@ export default defineConfig({
           DATABASE_URL_UNPOOLED: DB,
           FLICKSY_CATALOG: "demo",
           FLICKSY_PUBLIC_ORIGIN: "",
+          // A throwaway passphrase for the local test server only; real keys live in Vercel.
+          FLICKSY_ADMIN_KEY: "e2e-only-owner-passphrase-not-a-secret",
         },
       },
 });

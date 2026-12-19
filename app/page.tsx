@@ -5,6 +5,7 @@ import { featuredFilms, getCatalog } from "@/server/catalog";
 import { getSql } from "@/server/db";
 import { roomCookies } from "@/server/http";
 import { activeRoomFor } from "@/server/rooms";
+import { isOwnerSession, OWNER_COOKIE } from "@/server/owner";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,7 @@ async function hasOpenRoom(): Promise<boolean> {
 export default async function Home() {
   const catalog = getCatalog();
   const openRoom = await hasOpenRoom();
+  const owner = isOwnerSession((await cookies()).get(OWNER_COOKIE)?.value);
   const films = featuredFilms(catalog, 5, today());
   return (
     <main className="wide">
@@ -116,8 +118,14 @@ export default async function Home() {
           </p>
           <p>
             Privacy: no accounts and no tracking across rooms. Names and votes are deleted a day after a room
-            closes. We keep anonymous counts (like how long groups take to decide) to improve Flicksy.
+            closes. We keep anonymous daily counts (like how long groups take to decide, or which of our links
+            brought you) to improve Flicksy.
           </p>
+          {owner && (
+            <p className="badge" style={{ justifySelf: "start" }}>
+              Owner mode: rooms you start here are test rooms and stay out of live numbers.
+            </p>
+          )}
           {!catalog.demo && (
             <p>
               Film details and posters from{" "}

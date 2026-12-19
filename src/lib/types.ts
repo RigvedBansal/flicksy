@@ -242,6 +242,8 @@ export interface RoomSnapshot {
     everyoneOpen: boolean;
     followup: null | "yes" | "no" | "later";
     followupReason: string | null;
+    /** Host only, when the repeat-use question is switched on: their answer, or "unanswered". */
+    priorUse: string | null;
     watchLink: { service: string; url: string } | null;
   };
   /** Shown to guests when the host has been gone a while. */

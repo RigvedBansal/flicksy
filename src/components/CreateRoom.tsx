@@ -6,11 +6,30 @@ import { DEFAULT_SETTINGS } from "@/lib/types";
 import { postJson, track } from "@/lib/client";
 import { Icon } from "./ui";
 
-/** Where this visit came from, for guest-to-host measurement. Read from ?from=, nothing else. */
-function origin(): "guest" | "share" | "direct" {
-  const f = new URLSearchParams(window.location.search).get("from");
-  return f === "guest" || f === "share" ? f : "direct";
+const SOURCES = ["ig", "warm", "partner", "next"];
+const SRC_KEY = "fk_src";
+
+/**
+ * The allowlisted homepage tag (?src=ig|warm|partner|next) of this visit, carried only to a room
+ * started in this tab. Kept in sessionStorage so it survives moving around the home page, and
+ * dropped when the tab closes. Never sent anywhere except with an intentional room creation.
+ */
+function visitSource(): string {
+  try {
+    const q = new URLSearchParams(window.location.search).get("src");
+    if (q && SOURCES.includes(q)) {
+      sessionStorage.setItem(SRC_KEY, q);
+      return q;
+    }
+    const kept = sessionStorage.getItem(SRC_KEY);
+    return kept && SOURCES.includes(kept) ? kept : "direct";
+  } catch {
+    return "direct";
+  }
 }
+
+// One count per page load, even if React mounts this twice or there are two buttons on the page.
+let viewCounted = false;
 
 /**
  * One tap creates a room with defaults. Name and filters live in the lobby, where they can be changed
@@ -22,20 +41,27 @@ export default function CreateRoom({ label = "Start a movie night" }: { label?: 
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (sessionStorage.getItem("fk_hv")) return;
-    sessionStorage.setItem("fk_hv", "1");
-    track("home_view", { props: { from: origin() } });
+    // Best effort: once per visible page load. A refresh counts again; prefetching never runs this.
+    const count = () => {
+      if (viewCounted || document.visibilityState !== "visible") return;
+      viewCounted = true;
+      track("home_view", { props: { src: visitSource() } });
+    };
+    count();
+    document.addEventListener("visibilitychange", count);
+    return () => document.removeEventListener("visibilitychange", count);
   }, []);
 
   async function create() {
     setBusy(true);
     setError(null);
-    const from = origin();
+    const source = visitSource();
+    track("start_tap", { props: { src: source } });
     const r = await postJson<{ invite: string }>("/api/rooms", {
       label: "",
       settings: DEFAULT_SETTINGS,
       joinKey: crypto.randomUUID(),
-      from: from === "direct" ? undefined : from,
+      source,
     });
     if (r.ok) router.push(`/r/${r.data.invite}`);
     else {
