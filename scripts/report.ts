@@ -34,6 +34,14 @@ loadDashboard(sql, { range: parseRange(val("range")), includeInternal: args.incl
       `Median to confirmation   ${d.medianConfirmSeconds === null ? "—" : `${d.medianConfirmSeconds} s`}`,
       `First-round no match     ${rate(d.recs.noMatch)}; confirmed after retry ${rate(d.recs.recoveredOnRetry)}`,
       `Titles hit by Seen       ${rate(d.recs.seenAffected)}`,
+      ...d.solo
+        .filter((m) => m.entries + m.replays > 0)
+        .map(
+          (m) =>
+            `${`${m.label} (one screen)`.padEnd(25)}${m.entries} entered, ${m.replays} replays, ${m.starts} started${
+              m.key === "battle" ? `; champion ${rate(m.champion)}` : ""
+            }; chose ${rate(m.confirmed)}, within 3 min of entry ${rate(m.fast)}`,
+        ),
       "",
       "Sources (created / started / confirmed):",
       ...d.sources.map((s) => `  ${s.label.padEnd(18)} ${s.created} / ${s.started} / ${s.confirmed}`),

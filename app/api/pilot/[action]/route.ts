@@ -97,7 +97,12 @@ const notFound = () => NextResponse.json({ error: "not_found" }, { status: 404 }
 
 function enabled(action: Action, body: Record<string, unknown>): boolean {
   if (action === "pick") return quickPickOn();
-  if (action === "event") return body.mode === "quick" ? quickPickOn() : body.mode === "battle" && battleOn();
+  if (action === "event") {
+    // An event for a switched-off mode isn't there. Junk gets the usual 204 while either mode is on.
+    if (body.mode === "quick") return quickPickOn();
+    if (body.mode === "battle") return battleOn();
+    return quickPickOn() || battleOn();
+  }
   return battleOn();
 }
 
