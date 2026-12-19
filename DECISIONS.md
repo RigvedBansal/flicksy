@@ -351,3 +351,11 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 **Zero cost** No new provider, model, paid API, job, public endpoint or service. It uses the same app, database and catalogue.
 **Rollback** Unset `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, or set them to `off`, and redeploy. Migration `0005_solo_sessions.sql` is additive and can stay.
 **Revisit** After observing 3 groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Recommend the next experiment only from what was seen.
+**Update (19 Dec 2026)** Rigved merged the release (#15, then #18) and asked for the preview in production "asap". Both switches were set to `on` for Production and production was redeployed. Every visitor now gets the new homepage.
+- **Claude's caution:** nobody has yet played Quick Pick or Battle on real films; Claude can't view them (D-014). Rigved should play one round of each on production before observing groups.
+- **What production checks showed** (status codes and fixed strings only):
+  - the homepage has all three ways in; `/pick` and `/battle` return 200 and are noindex;
+  - their APIs answer; junk events get 204;
+  - room links and admin sign-in are unchanged;
+  - migration 0005 is applied, with 0 rows.
+- **Rollback:** unset both switches on Production and redeploy.
