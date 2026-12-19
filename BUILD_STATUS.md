@@ -6,7 +6,7 @@ Short, current record of where the build stands. Update after every milestone or
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
-**Friends' vision PDF updated** (branch `docs/vision-2`): four pages, adding the longer-term vision ("the film we almost watched") and a development plan where each step ships only when the previous one works. The plan is a document only. Nothing beyond the pilot is approved for building.
+**Friends' vision PDF redesigned** (branch `docs/vision-2`): four 9:16 pages that each fill a phone screen, covering the cover, how it works, "the film we almost watched" (labelled as an idea) and a "Coming soon" programme where each act opens only once the last one gets used. The PDF is built from high-resolution page renders because the vector version showed tile seams in macOS Quick Look. The QR code is tagged `?src=warm`, so nights it starts show as "Warm intro" on the dashboard. The plan is a document only. Nothing beyond the pilot is approved for building.
 
 Waiting on Rigved, in order:
 1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.

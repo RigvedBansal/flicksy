@@ -17,3 +17,4 @@ next-env.d.ts
 supabase/.temp
 pitch/preview-*.png
 reports/
+pitch/stories/
