@@ -78,6 +78,7 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_EXCLUDE_NAMES` | not set              | `rigved`                 | `rigved`          | Rooms where any nickname contains one of these count as `internal`, not live. Not a secret |
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
+| `FLICKSY_DECK`          | not set              | not set                  | not set           | Deck policy. Unset = `d` (D-022). `b` rolls back to the previous default. `e` adds local tags when a valid artifact is bundled |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |
 | `SENTRY_DSN`            | not set              | later                    | later             | Deferred                                         |
 
@@ -101,6 +102,10 @@ Secret handling rules: secrets are entered by Rigved into a terminal prompt or t
 set -a; source ~/.config/flicksy/secrets.env; set +a
 E2E_BASE_URL=https://<preview-url> npx playwright test
 ```
+
+## Local AI (offline only, D-022)
+
+`npm run tags:enrich` may call an Ollama daemon on `127.0.0.1:11434` on Rigved's Mac. It refuses any other host and any cloud model. It writes a small labels-only file (`catalog/real/tags.json`) that is committed and bundled. Vercel never runs a model, needs no model download and makes no model call. A missing or stale file makes policy `e` behave as `d`. Raw answers stay in `.cache/tags/` (git-ignored).
 
 ## Scheduled jobs
 

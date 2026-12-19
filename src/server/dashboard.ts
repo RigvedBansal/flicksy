@@ -220,6 +220,8 @@ const POLICY_LABELS: Record<string, string> = {
   a: "Deck A (original)",
   b: "Deck B (discovery)",
   c: "Deck C",
+  d: "Deck D (fit first)",
+  e: "Deck E (D + local tags)",
 };
 const POOL_LABELS: Record<string, string> = {
   full: "Full deck of 10",
@@ -464,7 +466,7 @@ export function buildDashboard(input: {
         "5-6",
       ]),
       byLang: breakdown("lang", LANG_LABELS, ["hi", "en", "both"]),
-      byPolicy: breakdown("policy", POLICY_LABELS, ["a", "b", "c"]),
+      byPolicy: breakdown("policy", POLICY_LABELS, ["a", "b", "c", "d", "e"]),
       byPool: breakdown("pool", POOL_LABELS, ["full", "small"]),
     },
     priorUse: priorUse.filter((p) => p.n > 0),

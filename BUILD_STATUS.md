@@ -1,8 +1,10 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (founder analytics).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (better first round).
 
 ## Next action
+
+**Better first round** (branch `feat/better-first-round`, D-022, [docs/recs/REPORT.md](docs/recs/REPORT.md)): new default deck policy `d`, a "Skip the obvious ones" toggle, stricter near-miss retries and an offline local-tag path (policy `e`, not run: Ollama isn't installed). Rigved: open `reports/recs-blind-bd.html` (after `npm run recs:blind`) before merging. Rollback is `FLICKSY_DECK=b`.
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
@@ -12,6 +14,27 @@ Waiting on Rigved, in order:
 1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
 2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
 3. Share the new four-page vision PDF with friends.
+
+## Better first round (19 Dec 2026, `feat/better-first-round`, D-022)
+
+| What | Where | Evidence |
+|---|---|---|
+| Root cause: the old default dealt obscure, loosely matching films (44% primarily comedies on a comedy night, ~1 horror crossover per deck). Hindi is a supply limit | `docs/recs/REPORT.md`, `docs/recs/compare.md` | `npm run recs:compare`, real catalogue, 100 paired seeds per room, counts and opaque ids only |
+| Policy `d`, the new default: fit, pool-relative quality, upper-tail exposure risk by group size, slot-by-slot diversity, seeded near-ties | `src/server/recs.ts`, `src/server/deck.ts` | English comedy: 97% primarily comedies, 0 clashes, quality 78% vs 74%, same variety. Defaults: 369 vs 199 distinct films |
+| "Skip the obvious ones" toggle (soft, reversible, saved with filters) | `Filters.tsx`, `settings.ts` | Unit tests plus a browser test at 360 px. Checked by eye at 320 px on demo films |
+| At most two strongest near misses, first three cards only | `ranking.ts strongNearMisses`, `rooms.ts` | Unit tests: 4 Want + Seen yes, 4 Want + No no, Seen alone no, declined never |
+| Policy `e` and local tagging (`npm run tags:enrich`, loopback Ollama, schema, cache, atomic artifact) | `src/server/tags.ts`, `scripts/tags-enrich.ts`, `scripts/lib/tagger.ts` | Mocked-daemon tests only. **No model run**: Ollama not installed. The 2 GB `llama3.2` weights are on disk. Ceiling: 103 films (D-014) |
+| Blind A/B page for Rigved (titles, in-memory votes, real veto rule on reveal) | `scripts/recs-blind.ts` → `reports/` (git-ignored) | Logic checked on the demo copy. Claude never opened the real page |
+| Rounds record the policy that actually dealt them. The dashboard shows `d` and `e` | `rooms.ts`, `dashboard.ts` | Room tests: default `d`, `FLICKSY_DECK=b` deals `b`, `e` without tags records `d`, a started round never reshuffles |
+
+**Resume here after a context reset:** read `docs/recs/REPORT.md`, then `git diff origin/main...feat/better-first-round`. Every stage is done except running a model (stage 3). That needs `brew install ollama` and the daemon, then `npm run tags:enrich -- --catalog demo --sample 6`. Don't redo the comparison work.
+
+Checks run 19 Dec 2026 on Rigved's Mac:
+- `npm run check`: format, lint, types, 156 unit and service tests (37 new), production build, and 31 browser tests (1 new) all pass.
+- Vercel preview (PR #15, staging): Playwright 25 passed, 4 skipped. 2 admin tests failed because the owner area is off on previews (no `FLICKSY_ADMIN_KEY` there).
+- The preview's test rounds were recorded as policy `d` in staging.
+
+All browser tests are simulated (headless Chromium), not physical phones.
 
 ## Founder analytics (19 Dec 2026, `feat/founder-analytics`)
 

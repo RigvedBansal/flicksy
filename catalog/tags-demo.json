@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "format": "flicksy-tags/1",
+    "schemaVersion": "s1",
+    "promptVersion": "p1",
+    "model": null,
+    "modelDigest": null,
+    "catalogVersion": "demo-2026-12-18",
+    "builtAt": "2026-12-19T00:00:00.000Z",
+    "coverage": {
+      "tagged": 0,
+      "permitted": 0,
+      "catalogue": 37
+    }
+  },
+  "films": {}
+}

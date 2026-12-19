@@ -11,9 +11,10 @@ import {
 import { cleanLabel, pickSeatName } from "@/lib/labels";
 import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
 import { activeDeckPolicy, buildDeckDetailed, describeLimit, MIN_DECK, eligibleMovies } from "./deck";
-import { nearMisses, rankRound, RANKING_VERSION } from "./ranking";
+import { strongNearMisses, rankRound, RANKING_VERSION } from "./ranking";
 import { signalsFor } from "./signals";
 import { loadSemanticIndex } from "./semantic";
+import { loadTagIndex } from "./tags";
 import { parseSettings } from "./settings";
 import { parseSource, priorUseSurveyOn, PRIOR_USE } from "./analytics";
 import { record } from "./measure";
@@ -380,7 +381,8 @@ async function previousSeeds(tx: Tx, room: RoomRow): Promise<Movie[]> {
       ? ((prev.result as RoundResult).ranked ?? []).map((x) => x.movieId)
       : [],
   );
-  const ids = nearMisses(prev.movie_ids as string[], roster, choices, declined);
+  // At most the two strongest examples (most Wants, then deck order). Seen alone says nothing about taste.
+  const ids = strongNearMisses(prev.movie_ids as string[], roster, choices, declined, 2);
   return (prev.movies as Movie[]).filter((m) => ids.includes(m.id));
 }
 
@@ -430,6 +432,8 @@ export async function startRound(
         policy,
         signals: signalsFor(catalog.version, catalog.movies),
         semantic: policy === "c" ? loadSemanticIndex(catalog.version, catalog.demo) : null,
+        tags: policy === "e" ? loadTagIndex(catalog) : null,
+        groupSize: roster.length,
         seeds,
         rescue,
       },
@@ -438,7 +442,7 @@ export async function startRound(
     if (process.env.NODE_ENV === "development" && process.env.FLICKSY_DECK_TRACE) {
       // Development-only trace of why each card got its slot. Ids only, no personal data.
       console.log(
-        `[deck ${build.policy}${build.fallback ? ` → B (${build.fallback})` : ""}] pool ${build.poolSize}`,
+        `[deck ${build.policy}${build.fallback ? ` → ${build.ranAs} (${build.fallback})` : ""}] pool ${build.poolSize}`,
       );
       build.slots.forEach((x, i) =>
         console.log(
@@ -460,7 +464,7 @@ export async function startRound(
                               status, deck_policy, rescue)
       VALUES (${roundId}, ${room.id}, ${number}, ${tx.json(roster)}, ${tx.json(deck.map((m) => m.id))},
               ${tx.json(deck as never)}, ${tx.json(room.settings as never)}, ${RANKING_VERSION}, ${now}, 'voting',
-              ${build.fallback ? "b" : build.policy}, ${rescue})`;
+              ${build.ranAs}, ${rescue})`;
     await tx`UPDATE app.rooms SET phase = 'voting', current_round = ${number}, recovery_reason = NULL,
              rounds_since_filter_change = rounds_since_filter_change + 1 WHERE id = ${room.id}`;
     await record(tx, room, "round_started", roundId, now, {
@@ -469,7 +473,7 @@ export async function startRound(
         deckSize: deck.length,
         groupSize: roster.length,
         msSinceCreated: now - room.created_at,
-        deckPolicy: build.fallback ? "b" : build.policy,
+        deckPolicy: build.ranAs,
         deckFallback: build.fallback !== null,
         rescue,
         poolSize: build.poolSize,

@@ -23,7 +23,10 @@
     "catalog:signals": "tsx scripts/catalog-signals.ts",
     "decks:compare": "tsx scripts/compare-decks.ts",
     "semantic:build": "tsx scripts/semantic-build.ts",
-    "decks:blind": "tsx scripts/blind-decks.ts"
+    "decks:blind": "tsx scripts/blind-decks.ts",
+    "recs:compare": "tsx scripts/recs-compare.ts",
+    "recs:blind": "tsx scripts/recs-blind.ts",
+    "tags:enrich": "tsx scripts/tags-enrich.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

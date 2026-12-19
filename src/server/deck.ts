@@ -2,6 +2,8 @@ import { ERAS, normalizeSettings, type DeckLimit, type Movie, type RoomSettings 
 import { isAvailabilityFresh } from "./catalog";
 import { signalOf, type FilmSignal } from "./signals";
 import { semanticOf, type SemanticIndex } from "./semantic";
+import { selectDeck, type Cue, type ScoreParts } from "./recs";
+import type { TagIndex } from "./tags";
 
 export const DECK_SIZE = 10;
 export const MIN_DECK = 5;
@@ -257,15 +259,21 @@ export function buildDeckA(
 //    familiar ones, the rest from the middle. Hits are kept out of the first three cards.
 // C: B plus offline semantic fit and a redundancy penalty, when a matching semantic index exists.
 //    Otherwise C is exactly B.
+// D: fit first, fewer obvious picks (src/server/recs.ts, D-022). Upper-tail exposure penalty that
+//    grows with the group, slot-by-slot diversity, seeded near-tie sampling.
+// E: D plus reviewed local tags (src/server/tags.ts). Without a valid tag artifact E is exactly D.
 // ---------------------------------------------------------------------------
 
-export const DECK_POLICIES = ["a", "b", "c"] as const;
+export const DECK_POLICIES = ["a", "b", "c", "d", "e"] as const;
 export type DeckPolicy = (typeof DECK_POLICIES)[number];
 
-/** One server-side setting picks the policy: FLICKSY_DECK=a|b|c. Default b. */
+/** The policy used when FLICKSY_DECK is unset or invalid (D-022). Roll back with FLICKSY_DECK=b. */
+export const DEFAULT_DECK_POLICY: DeckPolicy = "d";
+
+/** One server-side setting picks the policy: FLICKSY_DECK=a|b|c|d|e. Default d. */
 export function activeDeckPolicy(env: string | undefined = process.env.FLICKSY_DECK): DeckPolicy {
   const v = (env ?? "").trim().toLowerCase();
-  return (DECK_POLICIES as readonly string[]).includes(v) ? (v as DeckPolicy) : "b";
+  return (DECK_POLICIES as readonly string[]).includes(v) ? (v as DeckPolicy) : DEFAULT_DECK_POLICY;
 }
 
 /** Exposure percentile at or above which a film counts as a well-known hit. */
@@ -289,6 +297,12 @@ export interface DeckOptions {
   seeds?: Movie[];
   /** "Same mood, less obvious picks": no hits, more discovery. */
   rescue?: boolean;
+  /** People in the round (policies D and E). */
+  groupSize?: number;
+  /** Reviewed tags (policy E). */
+  tags?: TagIndex | null;
+  /** Explicit cues for offline tests (policy E). */
+  cues?: Cue[];
 }
 
 export interface DeckSlot {
@@ -297,13 +311,17 @@ export interface DeckSlot {
   reason: string;
   exposure: number;
   quality: number;
+  /** Score components (policies D and E). Local traces only, never sent anywhere. */
+  parts?: ScoreParts;
 }
 
 export interface DeckBuild {
   deck: Movie[];
   slots: DeckSlot[];
   policy: DeckPolicy;
-  /** Why C ran as B, when it did. */
+  /** The policy that actually dealt: C without an index runs as B, E without tags as D. */
+  ranAs: DeckPolicy;
+  /** Why C ran as B or E as D, when it did. */
   fallback: string | null;
   poolSize: number;
 }
@@ -362,11 +380,14 @@ export function buildDeckDetailed(
         return { movie: m, band: bandOf(sig), reason: "A: seeded sample", ...sig };
       }),
       policy,
+      ranAs: policy,
       fallback: null,
       poolSize: pool.length,
     };
   }
-  if (pool.length < MIN_DECK) return { deck: [], slots: [], policy, fallback: null, poolSize: pool.length };
+  if (pool.length < MIN_DECK)
+    return { deck: [], slots: [], policy, ranAs: policy, fallback: null, poolSize: pool.length };
+  if (policy === "d" || policy === "e") return buildDeckD(pool, raw, seed, size, policy, opts);
 
   const s = normalizeSettings(raw);
   const signals = opts.signals ?? new Map<string, FilmSignal>();
@@ -503,7 +524,61 @@ export function buildDeckDetailed(
     [tail[i], tail[j]] = [tail[j], tail[i]];
   }
   const out = [...head, ...tail];
-  return { deck: out.map((x) => x.movie), slots: out, policy, fallback, poolSize: pool.length };
+  return {
+    deck: out.map((x) => x.movie),
+    slots: out,
+    policy,
+    ranAs: fallback ? "b" : policy,
+    fallback,
+    poolSize: pool.length,
+  };
+}
+
+function buildDeckD(
+  pool: Movie[],
+  raw: RoomSettings,
+  seed: string,
+  size: number,
+  policy: "d" | "e",
+  opts: DeckOptions,
+): DeckBuild {
+  const signals = opts.signals ?? new Map<string, FilmSignal>();
+  let tags: TagIndex | null = null;
+  let fallback: string | null = null;
+  if (policy === "e") {
+    tags = opts.tags ?? null;
+    if (!tags) fallback = "no valid tag artifact";
+    else if (!pool.some((m) => tags!.films[m.id])) {
+      fallback = "no tagged films in this pool";
+      tags = null;
+    }
+  }
+  const picked = selectDeck(pool, raw, seed, size, signals, {
+    groupSize: opts.groupSize,
+    rescue: opts.rescue,
+    seeds: opts.seeds,
+    tags,
+    cues: opts.cues,
+  });
+  const slots: DeckSlot[] = picked.map((p) => {
+    const sig = signalOf(signals, p.movie.id);
+    return {
+      movie: p.movie,
+      band: bandOf(sig),
+      reason: p.reason,
+      exposure: sig.exposure,
+      quality: sig.quality,
+      parts: p.parts,
+    };
+  });
+  return {
+    deck: slots.map((x) => x.movie),
+    slots,
+    policy,
+    ranAs: fallback ? "d" : policy,
+    fallback,
+    poolSize: pool.length,
+  };
 }
 
 export function bandOf(sig: FilmSignal): DeckSlot["band"] {

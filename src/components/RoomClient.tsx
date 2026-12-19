@@ -432,7 +432,13 @@ function PrefsSheet({
           <Icon name="close" />
         </button>
       </div>
-      <Filters value={draft} onChange={setDraft} servicesAvailable={snap.servicesAvailable} disabled={busy} />
+      <Filters
+        value={draft}
+        onChange={setDraft}
+        servicesAvailable={snap.servicesAvailable}
+        disabled={busy}
+        eligibleCount={limit && !pending ? limit.eligibleCount : null}
+      />
       <div className="sheet-foot">
         <MatchCount
           limit={limit}
