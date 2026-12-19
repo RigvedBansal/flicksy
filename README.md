@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,261 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). In review: deck policy D, which picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). Next: the first five-phone test |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). In review: deck policy D, which picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). Proposed: more Hindi films through a lower vote floor for Hindi only ([docs/recs/hindi-supply.md](docs/recs/hindi-supply.md), [D-023](DECISIONS.md)). Next: the first five-phone test |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), five phone-sized pages for friends: what Flicksy is, how it works, how the pick is decided, “the film we almost watched”, and what’s coming next. Famous real films appear as our own title cards. `node scripts/make-pitch.mjs --posters` makes a private edition with the real posters, which is not committed. Its QR code is tagged `?src=warm`. `node scripts/make-pitch.mjs --stories` also writes 1080 × 1920 images for WhatsApp status |
 
 ## Try it
@@ -33,6 +33,7 @@ One Next.js (TypeScript) app on Vercel in Mumbai, with Supabase Postgres in Mumb
 | [DECISIONS.md](DECISIONS.md) | Decisions, reasons and rejected alternatives |
 | [docs/discovery/REPORT.md](docs/discovery/REPORT.md) | Why decks felt obvious, deck policies A/B/C compared, what to pilot |
 | [docs/recs/REPORT.md](docs/recs/REPORT.md) | Deck policy D: root cause, before and after, blind test, local tags, rollback |
+| [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md) | How many more Hindi films TMDB could add, by genre and length (counts only), and the proposal |
 | [INFRASTRUCTURE.md](INFRASTRUCTURE.md) | Environments, deploys, secrets handling, recovery |
 
 ## Founder dashboard
@@ -74,6 +75,12 @@ npm run recs:compare        # previous default (b) vs new (d) vs d + tags (e), n
 npm run recs:blind          # blind taste test page, titles, votes in memory only → reports/ (git-ignored)
 FLICKSY_DECK=b npm run start   # pick the deck policy: d (default), b (previous default, rollback), e (d + local tags), a, c
 npm run tags:enrich -- --catalog demo --sample 6   # local tone tags via Ollama on 127.0.0.1 (optional, offline)
+```
+
+Catalogue supply, offline and read-only (needs the TMDB token in `~/.config/flicksy/secrets.env`, writes nothing, prints counts only):
+
+```bash
+npm run catalog:discover -- --dry-run --lang hi --gates 50:6.5,20:6.0 --to-rank 6000
 ```
 
 ## How changes ship

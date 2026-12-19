@@ -227,3 +227,48 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 **Brief vs task** The brief said no pushing or previews. The session that started this work asked for a pull request and a working Vercel preview, which is the release path in CLAUDE.md. Claude followed the session's instruction. Merging is still Rigved's call.
 **Rollback** `FLICKSY_DECK=b` on Vercel, then redeploy. Rounds already started keep their decks.
 **Revisit** After the blind test and the first pilot rooms. Compare `d` with `b` on first-round picks with a Want and no blocks, Seen-affected and No-affected cards, and confirmation within 180 s, split by 2, 3–4 and 5–6 people. Hindi needs hand-picked films, not ranking.
+
+### D-023 · Proposed: a lower vote floor for Hindi only (20 votes, rating still 6.5)
+
+**Status** Proposed 19 Dec 2026, **waiting for Rigved**. Nothing in `catalog/real/` changes until he says yes.
+**Date** 19 Dec 2026 · **By** Claude, following up D-022's "Hindi needs catalogue work, not ranking"
+**Finding** A new dry run (`npm run catalog:discover -- --dry-run`) counts what each gate would add without writing anything. It prints counts only (D-014). Full table: [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md).
+- The 50-vote floor is what keeps Hindi thin, not the 6.5 rating bar.
+  - Hindi films get few TMDB votes: the scripted most-voted 449 have a median of 111 and a minimum of 67.
+  - D-019's gate now finds 2 more films. A 20-vote floor at the same 6.5 bar finds 183, all with posters and all within rank 2,000.
+- With 20 : 6.5, Hindi grows from 549 to 732 films:
+  - Comedies up to 2 h: 27 → 45 (17 → 29 primarily comedies).
+  - All Hindi up to 2 h: 76 → 132.
+  - All Hindi up to 1 h 40: 11 → 31.
+- Hindi comedies up to 1 h 40 stay rare under any gate: 2 → 5 here, 14 at the loosest gate tried (10 votes).
+
+**Proposal** Discover Hindi with a well-rated gate of at least 20 votes and an average of 6.5 or more, to rank 2,000. English stays at 50 : 6.5.
+**Why this gate**
+- It keeps D-019's rating bar. A film at 6.5 out-rates 45% of the scripted most-voted Hindi films.
+- It lowers only the vote count, which mostly measures Western interest.
+- It is one command and reverts cleanly.
+
+**Rejected**
+- **20 : 6.0** (+349, comedies up to 2 h → 57): it adds 166 more films that are both thinly voted and middling. Try it only if the pilot still finds Hindi decks obvious.
+- **10 votes** (+600): ratings from 10–19 votes are close to noise.
+- **Hand curation as the main lever**: it is the best quality and the only way to get more short Hindi comedies. But matching this gate's +18 comedies alone means Rigved naming about 20 films, without seeing which are already in.
+  - A hand list stays the right tool for one narrow cell (comedies up to 1 h 40) if the pilot shows people use it.
+  - Rigved would write the titles and Claude the blurbs (D-014).
+  - It would need a script that checks each title against the catalogue and prints yes or no only.
+
+**Risks**
+- New films may be obscure rather than "known but not obvious". 55 of the 183 predate 2000, and TMDB votes undercount Indian fame.
+- Exposure is a percentile within Hindi. 183 low-vote films at the bottom raise every existing Hindi film's exposure, so policy D's upper-tail penalty reaches more of the most-voted films. That is the wanted direction, but it is a ranking change as well as a catalogue change.
+- Scripted films use TMDB synopses (D-015).
+
+**To apply (only after Rigved's yes)**
+1. On a branch, add an `--only hi` option so the run keeps the English films in `discovered.json` as they are (a plain run refetches both languages).
+2. Run `npm run catalog:discover -- --only hi --hi-deep-min-votes 20`.
+3. Run `npm run catalog:import -- catalog/real/selection.csv --tmdb`.
+4. Run `npm run catalog:signals`. Its Hindi depth of 2,000 already covers every new film.
+5. Run `npm run recs:compare` and compare the Hindi rows with today's.
+6. Regenerate the blind page for Rigved.
+7. Open a pull request with the counts. Rigved merges.
+
+**Rollback** Revert the `catalog/real/*.json` files from that change.
+**Revisit** After the five-phone test and the first Hindi pilot rooms. If Hindi rooms show more No or Seen it on the new films than on the old ones, go back to 50 : 6.5 and hand-pick instead.

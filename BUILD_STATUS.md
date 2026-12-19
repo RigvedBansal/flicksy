@@ -1,8 +1,10 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (better first round).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (Hindi supply proposal).
 
 ## Next action
+
+**Hindi supply proposal** (branch `feat/hindi-supply`, stacked on `feat/better-first-round`, D-023, [docs/recs/hindi-supply.md](docs/recs/hindi-supply.md)): a dry run of `catalog:discover` counts what looser Hindi gates would add. Claude proposes 20 votes : 6.5 for Hindi only (+183 films; comedies up to 2 h 27 → 45). **Rigved: yes or no?** No catalogue file has changed.
 
 **Better first round** (branch `feat/better-first-round`, D-022, [docs/recs/REPORT.md](docs/recs/REPORT.md)): new default deck policy `d`, a "Skip the obvious ones" toggle, stricter near-miss retries and an offline local-tag path (policy `e`, not run: Ollama isn't installed). Rigved: open `reports/recs-blind-bd.html` (after `npm run recs:blind`) before merging. Rollback is `FLICKSY_DECK=b`.
 
@@ -15,7 +17,15 @@ Waiting on Rigved, in order:
 2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
 3. Share the new four-page vision PDF with friends.
 
-## Better first round (19 Dec 2026, `feat/better-first-round`, D-022)
+## Hindi supply (19 Dec 2026, `feat/hindi-supply`, D-023 proposed)
+
+| What | Where | Evidence |
+|---|---|---|
+| `--dry-run` for discovery: counts per genre and runtime band of films not yet in the catalogue, for one or more gates, with one fetch. Writes nothing and prints counts only | `scripts/discover-catalog.ts`, `scripts/lib/supply.ts` | 13 unit tests (`tests/unit/supply.test.ts`), including a check that fixture titles, synopses and poster paths never reach the output |
+| Real run shares the dry run's checks; `--hi-deep-min-votes` / `--hi-deep-min-rating` set the well-rated gate per language | same | Argument tests: the defaults reproduce D-015 and D-019. The real run was **not** re-run, because that would rewrite `catalog/real/` |
+| Counts for 7 Hindi gates against TMDB | `docs/recs/hindi-supply.md` | Run twice, to rank 4,000 and 6,000: identical tables. Every output line was checked against the counts-only format before reading |
+
+
 
 | What | Where | Evidence |
 |---|---|---|
