@@ -29,7 +29,12 @@ Waiting on Rigved, in order:
 
 **Resume here after a context reset:** read `docs/recs/REPORT.md`, then `git diff origin/main...feat/better-first-round`. Every stage is done except running a model (stage 3). That needs `brew install ollama` and the daemon, then `npm run tags:enrich -- --catalog demo --sample 6`. Don't redo the comparison work.
 
-Checks: see the pull request. All browser tests are simulated (headless Chromium), not physical phones.
+Checks run 19 Dec 2026 on Rigved's Mac:
+- `npm run check`: format, lint, types, 156 unit and service tests (37 new), production build, and 31 browser tests (1 new) all pass.
+- Vercel preview (PR #15, staging): Playwright 25 passed, 4 skipped. 2 admin tests failed because the owner area is off on previews (no `FLICKSY_ADMIN_KEY` there).
+- The preview's test rounds were recorded as policy `d` in staging.
+
+All browser tests are simulated (headless Chromium), not physical phones.
 
 ## Founder analytics (19 Dec 2026, `feat/founder-analytics`)
 
