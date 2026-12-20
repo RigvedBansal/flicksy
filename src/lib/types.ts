@@ -247,7 +247,8 @@ export interface RoomSnapshot {
     followupReason: string | null;
     /** Host only, when the repeat-use question is switched on: their answer, or "unanswered". */
     priorUse: string | null;
-    watchLink: { service: string; url: string } | null;
+    /** Fresh ways to watch the film in India (D-025), subscriptions first. */
+    watch: import("./watch").WatchOption[];
   };
   /** Shown to guests when the host has been gone a while. */
   hostAway: boolean;

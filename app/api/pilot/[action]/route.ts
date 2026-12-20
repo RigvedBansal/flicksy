@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { HOME_VERSIONS } from "@/lib/home";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { seededOrder } from "@/lib/bracket";
@@ -87,6 +88,7 @@ const SCHEMAS = {
     event: z.enum(SOLO_EVENTS),
     replay: z.boolean().optional(),
     answer: z.enum(["yes", "no", "later"]).optional(),
+    home: z.enum(HOME_VERSIONS).optional(),
   }),
 } as const;
 type Action = keyof typeof SCHEMAS;

@@ -1,5 +1,6 @@
 "use client";
 
+import { StreamingLine } from "../Watch";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DEFAULT_SETTINGS, type RoomSettings } from "@/lib/types";
@@ -25,6 +26,7 @@ import {
   validIds,
   validPlayback,
   writeSnapshot,
+  homeFromUrl,
   type SessionBase,
 } from "./session";
 
@@ -230,7 +232,7 @@ export default function QuickPick({
 
   useEffect(() => {
     writeSnapshot(KEY, init.snap);
-    if (init.isNew) soloEvent(init.snap.session, "quick", "entry", { replay: false });
+    if (init.isNew) soloEvent(init.snap.session, "quick", "entry", { replay: false, home: homeFromUrl() });
     if (!init.deal) return;
     // Deal the first three once mounted. The timer also drops the duplicate run of a dev double mount.
     const t = setTimeout(() => void request(init.snap, "all", "fresh"), 0);
@@ -249,6 +251,8 @@ export default function QuickPick({
           film={chosen}
           heading="You're watching"
           playback={snap.playback}
+          onWatch={() => soloEvent(snap.session, "quick", "provider")}
+          servicesChecked={servicesAvailable}
           onPlayback={(p) => {
             if (snap.playback === p) return;
             commit({ ...snap, playback: p });
@@ -362,6 +366,7 @@ export default function QuickPick({
                   </button>
                 </h2>
                 <p className="meta">{metaLine(f)}</p>
+                <StreamingLine options={f.watch} />
                 <p className="reason-line">{f.reason}</p>
               </div>
               <div className="qp-actions">

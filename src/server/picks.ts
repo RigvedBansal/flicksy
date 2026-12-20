@@ -27,7 +27,8 @@ import {
   type PilotFilm,
   type SearchHit,
 } from "@/lib/pilot";
-import { isAvailabilityFresh, isSafeProviderLink, type Catalog } from "./catalog";
+import { watchOptions } from "@/lib/watch";
+import type { Catalog } from "./catalog";
 import { activeDeckPolicy, eligibleMovies, passes, type FilterKey } from "./deck";
 import { OBVIOUS, REDUNDANCY_WEIGHT, selectDeck, similarity } from "./recs";
 import { signalsFor, type FilmSignal } from "./signals";
@@ -206,14 +207,7 @@ export function reasonsFor(set: Movie[], settings: RoomSettings, ctx: PickContex
 // ---------------------------------------------------------------------------
 
 export function watchLinkOf(m: Movie, now: number): PilotFilm["watch"] {
-  const link = m.availability.find(
-    (a) =>
-      a.kind === "subscription" &&
-      a.url &&
-      isAvailabilityFresh(a, now) &&
-      isSafeProviderLink(a.service, a.url),
-  );
-  return link ? { service: link.service, url: link.url! } : null;
+  return watchOptions(m.availability, m.title, now);
 }
 
 export function toPilotFilm(m: Movie, reason: string, now: number): PilotFilm {

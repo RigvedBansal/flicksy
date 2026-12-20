@@ -1,5 +1,7 @@
 "use client";
 
+import { StreamingLine } from "./Watch";
+import { watchOptions } from "@/lib/watch";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LANGUAGES, type Choice, type Movie, type RoomSnapshot } from "@/lib/types";
 import { buzz, postJson } from "@/lib/client";
@@ -23,10 +25,13 @@ const prefersReducedMotion = () =>
 export default function Ballot({
   invite,
   round,
+  now,
   onSubmit,
 }: {
   invite: string;
   round: Round;
+  /** Server time from the latest snapshot, for judging whether streaming data is still fresh. */
+  now: number;
   onSubmit: (stats: BallotStats) => Promise<{ ok: boolean; message?: string }>;
 }) {
   const storeKey = `fk_pending_${invite}_${round.number}`;
@@ -232,16 +237,22 @@ export default function Ballot({
       {movie ? (
         <>
           <div className="deck">
-            {next && <Card movie={next} className="behind" />}
+            {next && <Card movie={next} now={now} className="behind" />}
             <SwipeCard
               key={movie.id}
               movie={movie}
+              now={now}
               open={open}
               onToggle={() => setOpen((o) => !o)}
               onSwipe={(c) => choose(c, "swipes")}
             />
             {leaving && (
-              <Card key={leaving.key} movie={leaving.movie} className={`leaving out-${leaving.choice}`} />
+              <Card
+                key={leaving.key}
+                movie={leaving.movie}
+                now={now}
+                className={`leaving out-${leaving.choice}`}
+              />
             )}
           </div>
           <div className="votes">
@@ -326,7 +337,17 @@ function Facts({ movie }: { movie: Movie }) {
   );
 }
 
-function CardBody({ movie, open, onToggle }: { movie: Movie; open?: boolean; onToggle?: () => void }) {
+function CardBody({
+  movie,
+  now,
+  open,
+  onToggle,
+}: {
+  movie: Movie;
+  now: number;
+  open?: boolean;
+  onToggle?: () => void;
+}) {
   return (
     <>
       <div className="art">
@@ -336,6 +357,7 @@ function CardBody({ movie, open, onToggle }: { movie: Movie; open?: boolean; onT
       <div className="info">
         <h2>{movie.title}</h2>
         <Facts movie={movie} />
+        <StreamingLine options={watchOptions(movie.availability, movie.title, now)} />
         {movie.tags.length > 0 && (
           <div className="tags">
             {movie.tags.slice(0, 2).map((t) => (
@@ -355,10 +377,10 @@ function CardBody({ movie, open, onToggle }: { movie: Movie; open?: boolean; onT
   );
 }
 
-function Card({ movie, className }: { movie: Movie; className: string }) {
+function Card({ movie, now, className }: { movie: Movie; now: number; className: string }) {
   return (
     <div className={`card ${className}`} aria-hidden="true">
-      <CardBody movie={movie} />
+      <CardBody movie={movie} now={now} />
     </div>
   );
 }
@@ -369,11 +391,13 @@ function Card({ movie, className }: { movie: Movie; className: string }) {
  */
 function SwipeCard({
   movie,
+  now,
   open,
   onToggle,
   onSwipe,
 }: {
   movie: Movie;
+  now: number;
   open: boolean;
   onToggle: () => void;
   onSwipe: (c: Choice) => void;
@@ -449,7 +473,7 @@ function SwipeCard({
       <span className="stamp no" aria-hidden="true">
         No
       </span>
-      <CardBody movie={movie} open={open} onToggle={onToggle} />
+      <CardBody movie={movie} now={now} open={open} onToggle={onToggle} />
     </div>
   );
 }

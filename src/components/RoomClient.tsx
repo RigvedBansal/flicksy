@@ -1,11 +1,11 @@
 "use client";
 
+import { WatchButtons, notStreamingNote } from "./Watch";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   DEFAULT_SETTINGS,
-  SERVICES,
   type MemberView,
   type Movie,
   type RankedTitle,
@@ -649,6 +649,7 @@ function Voting({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: s
       key={round.number}
       invite={invite}
       round={round}
+      now={snap.serverNow}
       onSubmit={async (stats) => {
         const r = await act("submit", { round: round.number, stats });
         return r.ok ? { ok: true } : { ok: false, message: r.message };
@@ -1174,22 +1175,17 @@ function Decided({ snap, act, invite }: { snap: RoomSnapshot; act: Act; invite: 
         <h1>{d.movie.title}</h1>
         <p className="reason">{describeResult(d)}</p>
         <div className="reveal-actions" style={{ width: "100%", maxWidth: 420 }}>
-          {d.watchLink ? (
-            <a
-              className="btn primary"
-              href={d.watchLink.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => void postJson(`/api/rooms/${invite}/provider`, {})}
-            >
-              Open on {SERVICES[d.watchLink.service as keyof typeof SERVICES] ?? d.watchLink.service}
-            </a>
+          {d.watch.length > 0 ? (
+            <WatchButtons
+              options={d.watch}
+              onOpen={() => void postJson(`/api/rooms/${invite}/provider`, {})}
+            />
           ) : (
             <>
               <button className="btn primary" onClick={copyTitle}>
                 <Icon name="copy" /> Copy movie title
               </button>
-              <p className="hint center">We haven&apos;t checked where this is streaming.</p>
+              <p className="hint center">{notStreamingNote(snap.servicesAvailable)}</p>
             </>
           )}
 

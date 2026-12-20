@@ -96,6 +96,8 @@ export interface RoomOutcome {
   day: string;
   traffic: string;
   source: string;
+  /** Homepage version the room was started from (D-026), or null. */
+  home: string | null;
   /** Expired: nothing about it can change any more. */
   closed: boolean;
   joined: boolean;
@@ -126,10 +128,11 @@ interface RoomRow {
   expires_at: number;
   traffic: string;
   source: string;
+  home: string | null;
   host_member_id: string;
   signals: Record<string, unknown>;
 }
-const ROOM_COLS = "id, created_at, expires_at, traffic, source, host_member_id, signals";
+const ROOM_COLS = "id, created_at, expires_at, traffic, source, home, host_member_id, signals";
 
 const secs = (ms: number) => Math.max(0, Math.floor(ms / 1000));
 
@@ -231,6 +234,7 @@ export async function outcomesFor(db: Db, rooms: RoomRow[], now: number): Promis
           ? "internal"
           : room.traffic,
       source: room.source,
+      home: room.home ?? null,
       closed: room.expires_at <= now,
       joined: guestJoins.length > 0,
       started: !!r1,
@@ -319,6 +323,11 @@ export function rowsFor(o: RoomOutcome): MetricRow[] {
   }
 
   for (const [m, v] of flags) if (m !== "result") add("source", o.source, m, v);
+  // Per homepage version (D-026): rooms started and rooms that confirmed a film.
+  if (o.home) {
+    add("home", o.home, "room_created", 1);
+    add("home", o.home, "room_confirmed", o.confirmed ? 1 : 0);
+  }
   if (o.playback === "yes") add("source", o.source, "playback_yes", 1);
   add("source", o.source, "participations", o.participations);
 

@@ -1,8 +1,16 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (single-screen pilot live in production, D-024).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 20 December 2026 (where to watch, D-025, and three homepage versions, D-026).
 
 ## Next action
+
+**Where to watch and random homepage versions** (D-025, D-026; branch `feat/where-to-watch`). Rigved asked for both, then said to merge without him.
+- Chosen films show which of Netflix, Prime Video, JioHotstar, SonyLIV and ZEE5 have them in India, with a button that opens the service's search for the title. Cards show a quiet "On Netflix" line. The services filter now appears in rooms, Quick Pick and Battle.
+- First fetch: 3,443 films, 0 failures, 1,852 on at least one of the five subscriptions (Netflix 595, Prime 718, JioHotstar 832, SonyLIV 142, ZEE5 130).
+- The data counts as unknown after seven days. The *Refresh streaming data* Action keeps a pull request fresh on Mondays and Thursdays. **Merge it at least once a week**, or the links and filter disappear (nothing breaks).
+- The homepage shows one of three versions at random on each load. `/admin/analytics` compares them in "Homepage versions": films chosen per view. Expect noise until each version has a few dozen chosen films.
+- **Not done, Rigved's step:** the refresh Action needs the `TMDB_API_KEY` repository secret. Claude's attempt to add it was blocked by the app's auto mode. Run `gh secret set TMDB_API_KEY` in this repository and paste the key, or use GitHub → Settings → Secrets and variables → Actions. Also tick *Allow GitHub Actions to create and approve pull requests* under Settings → Actions → General. Then run the Action once from the Actions tab. Until then the shipped data is fresh until 26 Dec 2026.
+- Evidence: unit tests for links, freshness, provider mapping, version picking and per-version counts. Browser tests cover every version at 360×740 and 390×844, random visits, and where-to-watch in Quick Pick. All checks were run locally before the merge.
 
 **The single-screen pilot is live in production** (D-024, 19 Dec 2026). Rigved merged #15 and #18 and asked for the preview "asap". Both `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are `on` for Production.
 - Also live: deck policy D (D-022; rollback `FLICKSY_DECK=b`) and 182 more Hindi films, 3,443 in all (D-023).

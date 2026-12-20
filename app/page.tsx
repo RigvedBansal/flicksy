@@ -7,7 +7,9 @@ import { roomCookies } from "@/server/http";
 import { activeRoomFor } from "@/server/rooms";
 import { isOwnerSession, OWNER_COOKIE } from "@/server/owner";
 import { pilotFlags } from "@/server/pilot";
-import Link from "next/link";
+import { homeVersions, pickHomeVersion } from "@/server/home";
+import { ModeLink } from "@/components/ModeLink";
+import type { HomeVersion } from "@/lib/home";
 
 export const dynamic = "force-dynamic";
 
@@ -22,15 +24,65 @@ async function hasOpenRoom(): Promise<boolean> {
   }
 }
 
-export default async function Home() {
+/** The three ways to pick, as side options. */
+const MODES: Record<HomeVersion, { name: string; sub: string }> = {
+  quick: { name: "Show us 3 films", sub: "One screen · No setup" },
+  battle: { name: "Movie Battle", sub: "8 films · 1 winner" },
+  room: { name: "Vote privately", sub: "Everyone joins by link" },
+};
+
+/** Each version's headline, line and main button (D-026). */
+const LEAD: Record<HomeVersion, { title: string; lede: string; action: string }> = {
+  quick: {
+    title: "Still deciding what to watch?",
+    lede: "Three films on one screen, each with a reason. Talk it over, swap any you've seen, pick one.",
+    action: "Show us 3 films",
+  },
+  battle: {
+    title: "Let the films fight it out.",
+    lede: "Eight films, one knockout on one screen. Argue out loud, tap the winner, crown tonight's film.",
+    action: "Start a Movie Battle",
+  },
+  room: {
+    title: "Less scrolling. More watching.",
+    lede: "Share a link. Everyone votes privately on their own phone. Find one you'd all watch.",
+    action: "Start a movie night",
+  },
+};
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const catalog = getCatalog();
   const openRoom = await hasOpenRoom();
   const owner = isOwnerSession((await cookies()).get(OWNER_COOKIE)?.value);
   // The most-voted films in each language, freshly shuffled for every visit.
   const pool = heroPool(catalog);
-  // Single-screen pilot (D-024). Both switches off: the existing homepage, unchanged.
+  // Single-screen pilot (D-024). Both switches off: the existing homepage, unchanged. Otherwise one of
+  // the homepage versions (D-026), picked at random on every load; ?v= shows one without counting it.
   const flags = pilotFlags();
-  const pilot = flags.quick || flags.battle;
+  const home = pickHomeVersion(flags, (await searchParams).v);
+  const pilot = home !== null;
+  const measured = home?.counted ? home.version : null;
+  const modeButton = (v: HomeVersion, lead: boolean) => {
+    const m = MODES[v];
+    const name = lead ? LEAD[v].action : m.name;
+    if (v === "room") return <CreateRoom key={v} label={name} sub={m.sub} lead={lead} version={measured} />;
+    return (
+      <ModeLink
+        key={v}
+        href={v === "quick" ? "/pick" : "/battle"}
+        mode={v}
+        version={measured}
+        className={`btn ${lead ? "primary" : "ghost"} mode-btn`}
+      >
+        <span className="mode-name">{name}</span>
+        <span className="mode-sub">{m.sub}</span>
+      </ModeLink>
+    );
+  };
   return (
     <main className="wide">
       <div className="topbar">
@@ -42,33 +94,17 @@ export default async function Home() {
 
       <div className="home">
         <section className="home-hero">
-          {pilot ? (
-            <div className="copy">
-              <h1 className="pilot-h1">Still deciding what to watch?</h1>
-              <p className="lede">
-                Get three ideas, settle it with a knockout, or let everyone vote privately.
-              </p>
+          {home ? (
+            <div className="copy" data-home={home.version}>
+              <h1 className="pilot-h1">{LEAD[home.version].title}</h1>
+              <p className="lede">{LEAD[home.version].lede}</p>
               <div className="cta modes">
-                {/* One prominent action and two quieter ones, in the same order for the whole pilot. */}
-                {flags.quick ? (
-                  <Link className="btn primary mode-btn" href="/pick">
-                    <span className="mode-name">Show us 3 films</span>
-                    <span className="mode-sub">One screen · No setup</span>
-                  </Link>
-                ) : (
-                  <Link className="btn primary mode-btn" href="/battle">
-                    <span className="mode-name">Movie Battle</span>
-                    <span className="mode-sub">8 films · 1 winner</span>
-                  </Link>
-                )}
+                {/* One version per page load (D-026): its way to pick leads, the other two sit beside it. */}
+                {modeButton(home.version, true)}
                 <div className="mode-quiet">
-                  {flags.quick && flags.battle && (
-                    <Link className="btn ghost mode-btn" href="/battle">
-                      <span className="mode-name">Movie Battle</span>
-                      <span className="mode-sub">8 films · 1 winner</span>
-                    </Link>
-                  )}
-                  <CreateRoom label="Vote privately" sub="Everyone joins by link" />
+                  {homeVersions(flags)
+                    .filter((v) => v !== home.version)
+                    .map((v) => modeButton(v, false))}
                 </div>
                 {openRoom && (
                   <a className="btn link return-room" href="/return">
@@ -172,7 +208,11 @@ export default async function Home() {
                 TMDB
               </a>
               . This product uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
-              We haven&apos;t checked where films are streaming.
+              Where to watch in India from{" "}
+              <a href="https://www.justwatch.com/in" rel="noopener noreferrer" target="_blank">
+                JustWatch
+              </a>
+              .
             </p>
           )}
         </footer>

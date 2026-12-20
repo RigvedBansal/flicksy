@@ -1,5 +1,6 @@
 // Shared by server and browser: the single-screen pilot, Quick Pick and Movie Battle (DECISIONS.md D-024).
 import { GENRE_LABELS, LANGUAGES, type Genre } from "./types";
+import type { WatchOption } from "./watch";
 
 /** A film as the single-screen modes show it. Display data only: never ratings, votes or signals. */
 export interface PilotFilm {
@@ -14,8 +15,8 @@ export interface PilotFilm {
   poster: string | null;
   /** One spoiler-free sentence built from metadata, relative to the films shown alongside it. */
   reason: string;
-  /** A verified viewing link, only when the catalogue has a fresh, safe one. */
-  watch: { service: string; url: string } | null;
+  /** Fresh ways to watch it in India (D-025), subscriptions first. Empty when unknown or stale. */
+  watch: WatchOption[];
 }
 
 export type Origin = "nominee" | "wildcard";
@@ -55,6 +56,7 @@ export const SOLO_EVENTS = [
   "fun",
   "playback",
   "empty",
+  "provider",
 ] as const;
 export type SoloEvent = (typeof SOLO_EVENTS)[number];
 export type Playback = "yes" | "no" | "later";

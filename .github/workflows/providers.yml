@@ -1,0 +1,62 @@
+name: Refresh streaming data
+
+# Where each film streams in India, from TMDB (data by JustWatch), DECISIONS.md D-025.
+# The app treats this data as unknown seven days after the fetch, so it runs twice a week and keeps one
+# pull request up to date for Rigved to merge. Nothing reaches production until that merge.
+
+on:
+  schedule:
+    - cron: "30 0 * * 1,4" # Monday and Thursday, 06:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: providers
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Fetch India streaming data
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        # Prints counts and service names only, never titles or film ids (D-014).
+        run: npm run -s catalog:providers | tee "$RUNNER_TEMP/counts.txt"
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=bot/streaming-data
+          day=$(date -u +%F)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add catalog/real/providers.json
+          git commit -m "Streaming data: India refresh, $day"
+          git push --force origin "$branch"
+          {
+            echo "Fresh India streaming data for the catalogue (D-025). Data by JustWatch, via TMDB."
+            echo
+            echo "The app ignores this data seven days after it was fetched, so merge within a few days."
+            echo "Only \`catalog/real/providers.json\` changes."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/counts.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = "0" ]; then
+            gh pr create --base main --head "$branch" --title "Streaming data: India refresh" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          fi

@@ -21,6 +21,7 @@
     "db:cleanup": "tsx --env-file-if-exists=.env.local scripts/cleanup.ts",
     "report": "tsx --env-file-if-exists=.env.local scripts/report.ts",
     "catalog:signals": "tsx scripts/catalog-signals.ts",
+    "catalog:providers": "tsx scripts/fetch-providers.ts",
     "decks:compare": "tsx scripts/compare-decks.ts",
     "semantic:build": "tsx scripts/semantic-build.ts",
     "decks:blind": "tsx scripts/blind-decks.ts",

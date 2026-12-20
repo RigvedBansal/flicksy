@@ -3,6 +3,8 @@ import { getSql } from "@/server/db";
 import { getCatalog } from "@/server/catalog";
 import { checkWrite, INVITE_RE, readJson } from "@/server/http";
 import { countTraffic, parseSource, setRoomSignal, type RoomSignal } from "@/server/analytics";
+import { countHome } from "@/server/home";
+import { parseHomeVersion } from "@/lib/home";
 import { isOwnerSession, OWNER_COOKIE } from "@/server/owner";
 import { clientAddress, rateLimit } from "@/server/ratelimit";
 
@@ -25,6 +27,8 @@ const ROOM_SIGNAL_OF: Record<string, (props: Record<string, unknown>) => RoomSig
 /**
  * Best-effort client signals the server can't see by itself (D-020):
  * - home_view / start_tap: a daily counter per homepage source. No identifier of any kind is stored.
+ *   A home_view that names a homepage version (D-026) also counts a view of that version.
+ * - home_tap: a tap on one way to pick (quick / battle / room), counted per homepage version.
  * - invite_share / pool_warning / suggestion: a true/false flag on the room, deleted with it.
  * Anything else is ignored. Always answers 204, so it never breaks the page and reveals nothing.
  */
@@ -38,15 +42,20 @@ export async function POST(req: NextRequest) {
     const type = body.type;
     const props = (body.props ?? {}) as Record<string, unknown>;
     const now = Date.now();
+    const traffic = getCatalog().demo
+      ? "demo"
+      : req.headers.get("x-flicksy-test") === "1"
+        ? "test"
+        : isOwnerSession(req.cookies.get(OWNER_COOKIE)?.value)
+          ? "internal"
+          : process.env.FLICKSY_TRAFFIC || "internal";
+    const version = parseHomeVersion(props.v);
     if (type === "home_view" || type === "start_tap") {
-      const traffic = getCatalog().demo
-        ? "demo"
-        : req.headers.get("x-flicksy-test") === "1"
-          ? "test"
-          : isOwnerSession(req.cookies.get(OWNER_COOKIE)?.value)
-            ? "internal"
-            : process.env.FLICKSY_TRAFFIC || "internal";
       await countTraffic(sql, type, traffic, parseSource(props.src), now);
+      if (type === "home_view" && version) await countHome(sql, "view", traffic, version, now);
+    } else if (type === "home_tap") {
+      const mode = parseHomeVersion(props.mode);
+      if (version && mode) await countHome(sql, `tap_${mode}`, traffic, version, now);
     } else if (typeof type === "string" && type in ROOM_SIGNAL_OF) {
       const signal = ROOM_SIGNAL_OF[type](props);
       if (signal && typeof body.invite === "string" && INVITE_RE.test(body.invite)) {

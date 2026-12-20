@@ -1,3 +1,4 @@
+import { watchOptions } from "@/lib/watch";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import {
   CHOICES,
@@ -9,7 +10,8 @@ import {
   type RoundResult,
 } from "@/lib/types";
 import { cleanLabel, pickSeatName } from "@/lib/labels";
-import { getCatalog, hasServiceData, isAvailabilityFresh, isSafeProviderLink } from "./catalog";
+import { parseHomeVersion } from "@/lib/home";
+import { getCatalog, hasServiceData } from "./catalog";
 import { activeDeckPolicy, buildDeckDetailed, describeLimit, MIN_DECK, eligibleMovies } from "./deck";
 import { strongNearMisses, rankRound, RANKING_VERSION } from "./ranking";
 import { signalsFor } from "./signals";
@@ -153,6 +155,8 @@ export async function createRoom(
     from?: unknown;
     /** Allowlisted homepage tag (?src=). Anything else is "direct". Set once, never overwritten. */
     source?: unknown;
+    /** The homepage version this room was started from (D-026), or nothing. */
+    home?: unknown;
     /** The signed-in owner is creating this room: it is marked as internal test traffic. */
     owner?: boolean;
     /** A fresh room keeps its parent's test or internal class. */
@@ -178,15 +182,16 @@ export async function createRoom(
         ? "internal"
         : process.env.FLICKSY_TRAFFIC || "internal";
   const source = parseSource(input.source);
+  const home = parseHomeVersion(input.home);
   const experiment = process.env.FLICKSY_EXPERIMENT || "baseline-v1";
 
   await sql.begin(async (tx) => {
     const now = await dbNow(tx);
     await tx`
       INSERT INTO app.rooms (id, invite_token, host_member_id, phase, settings, seed, created_at, expires_at,
-                             catalog_version, traffic, experiment, source)
+                             catalog_version, traffic, experiment, source, home)
       VALUES (${roomId}, ${invite}, ${memberId}, 'lobby', ${tx.json(settings as never)}, ${newToken(8)}, ${now},
-              ${now + roomTtlMs()}, ${catalog.version}, ${traffic}, ${experiment}, ${source})`;
+              ${now + roomTtlMs()}, ${catalog.version}, ${traffic}, ${experiment}, ${source}, ${home})`;
     await tx`
       INSERT INTO app.members (id, room_id, credential_digest, join_key, label, seat, status, joined_at, last_active_at)
       VALUES (${memberId}, ${roomId}, ${digest(credential)}, ${joinKey}, ${label || "Host"}, 1, 'active', ${now}, ${now})`;
@@ -952,13 +957,6 @@ export async function getSnapshot(
   if (isMember && room.phase === "decided") {
     const [d] = await sql`SELECT * FROM app.decisions WHERE room_id = ${room.id}`;
     const movie = d.movie as Movie;
-    const link = movie.availability.find(
-      (a) =>
-        a.kind === "subscription" &&
-        a.url &&
-        isAvailabilityFresh(a, now) &&
-        isSafeProviderLink(a.service, a.url),
-    );
     decision = {
       movie,
       want: d.want,
@@ -968,7 +966,7 @@ export async function getSnapshot(
       followup: d.followup,
       followupReason: d.followup_reason,
       priorUse: isHost && priorUseSurveyOn() ? ((d.prior_use as string | null) ?? "unanswered") : null,
-      watchLink: link ? { service: link.service, url: link.url! } : null,
+      watch: watchOptions(movie.availability, movie.title, now),
     };
   }
 

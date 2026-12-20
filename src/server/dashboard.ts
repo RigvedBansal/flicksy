@@ -122,7 +122,22 @@ export interface SoloMode {
   /** Confirmed within 180 s of entering the mode (not of creating a room). */
   fast: Rate;
   fun: number;
+  /** Opened a streaming service from the chosen film (D-025). A tap, not proof of playback. */
+  provider: Rate;
   playback: { yes: number; no: number; later: number; unanswered: number };
+}
+
+/** One homepage version (D-026), from dim "home". */
+export interface HomeVersionRow {
+  key: "quick" | "battle" | "room";
+  label: string;
+  views: number;
+  taps: { quick: number; battle: number; room: number };
+  /** Sessions or rooms started from this version, and those that settled on a film (any mode). */
+  started: number;
+  chose: Rate;
+  /** Of views: the share that ended with a film chosen. The headline comparison. */
+  choseOfViews: Rate;
 }
 
 export interface Dashboard {
@@ -202,6 +217,8 @@ export interface Dashboard {
   stale: boolean;
   /** Single-screen pilot modes, from dim "mode". Separate from the room funnel above. */
   solo: SoloMode[];
+  /** Homepage versions (D-026). Visits with a forced ?v= are left out. */
+  home: HomeVersionRow[];
   observation: string;
   summary: string[];
 }
@@ -519,7 +536,28 @@ export function buildDashboard(input: {
         confirmed: { n: confirmed, d: starts },
         fast: { n: m("confirm_180"), d: starts },
         fun: m("fun"),
+        provider: { n: m("provider"), d: confirmed },
         playback: { yes, no, later, unanswered: Math.max(0, confirmed - yes - no - later) },
+      };
+    }),
+    home: (["quick", "battle", "room"] as const).map((k) => {
+      const m = (metric: string) => sum(cur, "home", k, metric);
+      const views = m("view");
+      const started = m("quick_start") + m("battle_start") + m("room_created");
+      const chose = m("quick_confirm") + m("battle_confirm") + m("room_confirmed");
+      return {
+        key: k,
+        label:
+          k === "quick"
+            ? "Leads with 3 films"
+            : k === "battle"
+              ? "Leads with Movie Battle"
+              : "Leads with a private vote",
+        views,
+        taps: { quick: m("tap_quick"), battle: m("tap_battle"), room: m("tap_room") },
+        started,
+        chose: { n: chose, d: started },
+        choseOfViews: { n: chose, d: views },
       };
     }),
     observation: "",
@@ -661,6 +699,14 @@ export function toCsv(d: Dashboard): string {
   rate("recommendations", "no_match_then_confirmed", "all", d.recs.recoveredOnRetry);
   if (d.medianConfirmSeconds !== null)
     count("timing", "median_confirm_seconds", "all", d.medianConfirmSeconds);
+  for (const h of d.home) {
+    count("home_version", "views", h.key, h.views);
+    count("home_version", "tap_quick", h.key, h.taps.quick);
+    count("home_version", "tap_battle", h.key, h.taps.battle);
+    count("home_version", "tap_room", h.key, h.taps.room);
+    rate("home_version", "chose_of_started", h.key, h.chose);
+    rate("home_version", "chose_of_views", h.key, h.choseOfViews);
+  }
   for (const m of d.solo) {
     count("single_screen", "entries", m.key, m.entries);
     count("single_screen", "replays", m.key, m.replays);
@@ -673,6 +719,7 @@ export function toCsv(d: Dashboard): string {
     }
     rate("single_screen", "confirmed_of_starts", m.key, m.confirmed);
     rate("single_screen", "confirmed_180s_of_starts", m.key, m.fast);
+    rate("single_screen", "provider_click_of_confirmed", m.key, m.provider);
     count("single_screen", "playback_yes", m.key, m.playback.yes);
     count("single_screen", "playback_no", m.key, m.playback.no);
     count("single_screen", "playback_later", m.key, m.playback.later);
