@@ -466,6 +466,8 @@ test("Movie Battle: long titles and missing art stay readable at every size", as
       }
       const fav = titles.findIndex((t) => favourites.includes(t));
       await win(page, (fav < 0 ? 0 : fav) as 0 | 1);
+      // Read the next match only once it is on screen (CI once read the old pair).
+      await expect.poll(() => page.locator(".bout .corner h2").allTextContents()).not.toEqual(titles);
     }
     await expect(page.getByText("Tonight's champion")).toBeVisible();
     await page.waitForTimeout(2200);
