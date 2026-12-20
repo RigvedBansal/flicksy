@@ -18,12 +18,31 @@ test("the homepage offers exactly what the switches allow", async ({ page }) => 
     await expect(battleLink).toHaveCount(0);
     return;
   }
-  await expect(page.getByRole("heading", { name: "Still deciding what to watch?" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Vote privately/ })).toBeVisible();
-  await expect(quickLink).toHaveCount(quick ? 1 : 0);
-  await expect(battleLink).toHaveCount(battle ? 1 : 0);
-  // Whichever single-screen mode is on leads.
-  await expect(quick ? quickLink : battleLink).toHaveClass(/primary/);
+  // One version per mode that is on (D-026), plus private votes. Each leads with its own way in.
+  const versions = [...(quick ? ["quick"] : []), ...(battle ? ["battle"] : []), "room"];
+  await expect(page.locator("[data-home]")).toHaveAttribute(
+    "data-home",
+    new RegExp(`^(${versions.join("|")})$`),
+  );
+  for (const v of versions) {
+    await page.goto(`/?v=${v}`);
+    await expect(page.locator("[data-home]")).toHaveAttribute("data-home", v);
+    await expect(page.getByRole("button", { name: /Vote privately|Start a movie night/ })).toBeVisible();
+    await expect(quickLink).toHaveCount(quick ? 1 : 0);
+    await expect(battleLink).toHaveCount(battle ? 1 : 0);
+    const lead =
+      v === "quick"
+        ? quickLink
+        : v === "battle"
+          ? battleLink
+          : page.getByRole("button", { name: /Start a movie night/ });
+    await expect(lead).toHaveClass(/primary/);
+  }
+  // A version for a switched-off mode can't be forced.
+  if (!battle) {
+    await page.goto("/?v=battle");
+    await expect(battleLink).toHaveCount(0);
+  }
 });
 
 test("switched-off modes are not there", async ({ request }) => {
@@ -46,7 +65,7 @@ test("a private room started from the homepage still reaches a result", async ({
   const host = await (await browser.newContext()).newPage();
   const guest = await (await browser.newContext()).newPage();
   await host.goto("/");
-  await host.getByRole("button", { name: /Vote privately/ }).click();
+  await host.getByRole("button", { name: /Vote privately|Start a movie night/ }).click();
   await expect(host.getByRole("heading", { name: "Who's watching?" })).toBeVisible();
   const invite = await host.getByLabel("Invite link").inputValue();
   // An invite opened directly goes to the room, with no mode chooser in the way.

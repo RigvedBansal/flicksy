@@ -79,8 +79,8 @@ Names only. Values live in Vercel (per environment), in `.env.local` on the Mac 
 | `FLICKSY_ANALYTICS`     | not set              | not set                  | not set           | `off` stops every analytics write (kill switch)  |
 | `FLICKSY_PRIOR_USE_SURVEY` | not set           | not set                  | not set           | `on` shows hosts the optional repeat-use question |
 | `FLICKSY_DECK`          | not set              | not set                  | not set           | Deck policy. Unset = `d` (D-022). `b` rolls back to the previous default. `e` adds local tags when a valid artifact is bundled |
-| `FLICKSY_QUICK_PICK`    | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | not set | `on` shows **Show us 3 films** and serves `/pick` (D-024). Unset or `off` = 404 and the old homepage |
-| `FLICKSY_BATTLE`        | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | not set | `on` shows **Movie Battle** and serves `/battle` (D-024). Unset or `off` = 404 |
+| `FLICKSY_QUICK_PICK`    | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | `on` (since 19 Dec 2026) | `on` shows **Show us 3 films** and serves `/pick` (D-024). Unset or `off` = 404 and the old homepage |
+| `FLICKSY_BATTLE`        | `on` in the pilot demo | `on` for branch `feat/movie-battle` only | `on` (since 19 Dec 2026) | `on` shows **Movie Battle** and serves `/battle` (D-024). Unset or `off` = 404 |
 | `TMDB_API_READ_TOKEN`   | optional             | not set                  | not set           | Used only by the offline catalogue import script |
 | `SENTRY_DSN`            | not set              | later                    | later             | Deferred                                         |
 
@@ -113,6 +113,8 @@ E2E_BASE_URL=https://<preview-url> npx playwright test
 
 - `/api/cron/cleanup` runs once a day via Vercel Cron (the Hobby plan allows daily jobs). It first adds every closed room's outcome to the daily counts, then deletes room details and ballots 24 hours after expiry (even if counting failed). Since D-020, room creation also triggers the same cleanup at most every 10 minutes (`maybeCleanup`), so deletion holds whenever the app is used. Before D-020 neither ran on production, because `CRON_SECRET` was never set.
 - The same job keeps the production Supabase project active, which matters because free projects pause after a week without activity.
+
+- **Refresh streaming data** (`.github/workflows/providers.yml`, D-025) runs on GitHub Actions at 06:00 IST on Monday and Thursday, and on demand from the Actions tab. It fetches India watch providers from TMDB into `catalog/real/providers.json` and force-pushes branch `bot/streaming-data`. It opens or updates one pull request. Nothing reaches production until Rigved merges it. The app treats the data as unknown seven days after the fetch, so a pull request left unmerged for a week makes the links and the services filter disappear; nothing breaks. Needs the repository secret `TMDB_API_KEY` and the setting *Allow GitHub Actions to create and approve pull requests* (Settings → Actions → General). CI doesn't run on pull requests opened with the Actions token; the Vercel preview still builds.
 
 ## Free tier limits and what we will hit first
 
@@ -203,5 +205,7 @@ Quick Pick (`/pick`) and Movie Battle (`/battle`) run on one shared screen, behi
 
 - **Local demo:** launch configuration `flicksy-pilot-demo` (`.claude/launch.json`) runs `next dev` on `127.0.0.1:3400`. It uses the database `flicksy_pilot`, the demo catalogue and both switches on. It is bound to loopback only, so it isn't reachable from a phone. To try it on a phone, use a Vercel preview with the switches set for Preview, after Rigved approves.
 - **Data:** migration `0005_solo_sessions.sql` (additive) adds `app.solo_sessions`, one short-lived row per session for deduplication. Counts go to `app.daily_metrics` under `dim = 'mode'`. No titles, film ids, search text or bracket history are stored.
+- **Production:** both switches were set to `on` and production was redeployed on 19 Dec 2026, at Rigved's request.
 - **Rollback:** unset both variables (or set them to `off`) and redeploy. To remove the table after reverting the code: `DROP TABLE app.solo_sessions; DELETE FROM app.schema_migrations WHERE name = '0005_solo_sessions.sql';`. The `mode` rows in `daily_metrics` can stay, because the dashboard ignores them without the code.
+- **Homepage versions (D-026):** with either switch on, every page load picks one version at random among the modes that are on. Migration `0006_home_versions.sql` (additive) adds a nullable `home` column to `app.rooms` and `app.solo_sessions`; counts go to `app.daily_metrics` under `dim = 'home'`. To remove after reverting the code: `ALTER TABLE app.rooms DROP COLUMN home; ALTER TABLE app.solo_sessions DROP COLUMN home; DELETE FROM app.schema_migrations WHERE name = '0006_home_versions.sql';`.
 - **Browser tests:** `playwright.config.ts` starts three extra `next start` servers on the same build and database: 3101 with both on, 3102 with Quick Pick only and 3103 with Battle only. The main server on 3100 keeps both off, as in production. Against a deployment (`E2E_BASE_URL`), add `E2E_QUICK_PICK=on` and/or `E2E_BATTLE=on` when that deployment has them on.

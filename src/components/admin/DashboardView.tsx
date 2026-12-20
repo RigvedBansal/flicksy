@@ -530,6 +530,53 @@ export default function DashboardView({ d, basePath }: { d: Dashboard; basePath:
         )}
       </Section>
 
+      {d.home.some((h) => h.views > 0) && (
+        <Section
+          title="Homepage versions"
+          summary={d.home.map((h) => `${h.label}: ${h.choseOfViews.n} of ${h.views}`).join(" · ")}
+        >
+          <div className="dash-table-wrap">
+            <table className="dash-table">
+              <caption className="hint">
+                Each page load shows one version at random. Films chosen count every way to pick.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Version</th>
+                  <th scope="col">Views</th>
+                  <th scope="col">Taps: 3 films / Battle / vote</th>
+                  <th scope="col">Started</th>
+                  <th scope="col">Chose a film, of started</th>
+                  <th scope="col">Chose a film, of views</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.home.map((h) => (
+                  <tr key={h.key}>
+                    <th scope="row">{h.label}</th>
+                    <td>{h.views}</td>
+                    <td>
+                      {h.taps.quick} / {h.taps.battle} / {h.taps.room}
+                    </td>
+                    <td>{h.started}</td>
+                    <td>
+                      <RateText r={h.chose} />
+                    </td>
+                    <td>
+                      <RateText r={h.choseOfViews} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="hint">
+            Views are best effort (a blocked script never counts) and a reload counts again. Visits that
+            forced a version with ?v= are left out.
+          </p>
+        </Section>
+      )}
+
       {d.solo.some((m) => m.entries + m.replays > 0) && (
         <Section
           title="Single-screen pilot"
@@ -579,6 +626,12 @@ export default function DashboardView({ d, basePath }: { d: Dashboard; basePath:
                 <dt>Chose within 3 min of opening the mode</dt>
                 <dd>
                   <RateText r={m.fast} />
+                </dd>
+              </div>
+              <div>
+                <dt>Opened a streaming service</dt>
+                <dd>
+                  <RateText r={m.provider} />
                 </dd>
               </div>
               <div>

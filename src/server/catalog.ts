@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { GENRES, MOODS, SERVICES, type Availability, type Movie } from "@/lib/types";
+import { isAvailabilityFresh, isSafeProviderLink } from "@/lib/watch";
 import demoCatalog from "../../catalog/demo-catalog.json";
 import realCatalog from "../../catalog/real/catalog.json";
+import realProviders from "../../catalog/real/providers.json";
 import { votesFor } from "./signals";
 
 export interface Catalog {
@@ -15,39 +17,13 @@ export interface Catalog {
 
 export const SUPPORTED_LANGUAGES = ["hi", "en", "ta", "te", "ml", "kn", "bn", "mr", "pa", "gu"];
 
-/** Outbound links must be https and on a known provider host. */
-export const ALLOWED_LINK_HOSTS: Record<string, string[]> = {
-  netflix: ["www.netflix.com", "netflix.com"],
-  prime: ["www.primevideo.com", "primevideo.com", "www.amazon.in"],
-  jiohotstar: ["www.hotstar.com", "hotstar.com", "www.jiohotstar.com", "jiohotstar.com"],
-  sonyliv: ["www.sonyliv.com", "sonyliv.com"],
-  zee5: ["www.zee5.com", "zee5.com"],
-};
-
-export const PROVIDER_FRESH_DAYS = 7;
-
-export function isSafeProviderLink(service: string, url: string): boolean {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    return false;
-  }
-  if (parsed.protocol !== "https:") return false;
-  if (parsed.username || parsed.password) return false;
-  return (ALLOWED_LINK_HOSTS[service] ?? []).includes(parsed.hostname.toLowerCase());
-}
-
-/**
- * Provider facts older than seven days are treated as unknown. Fictional demo
- * data ("demo") counts as fresh because it is clearly labelled as fake.
- */
-export function isAvailabilityFresh(a: Availability, now: number): boolean {
-  if (a.checkedAt === "demo") return true;
-  const t = Date.parse(a.checkedAt);
-  if (Number.isNaN(t)) return false;
-  return now - t <= PROVIDER_FRESH_DAYS * 24 * 60 * 60 * 1000 && t <= now + 24 * 60 * 60 * 1000;
-}
+// Link safety and freshness live in src/lib/watch.ts so the browser can use them too (D-025).
+export {
+  ALLOWED_LINK_HOSTS,
+  PROVIDER_FRESH_DAYS,
+  isAvailabilityFresh,
+  isSafeProviderLink,
+} from "@/lib/watch";
 
 export interface ValidationIssue {
   row: number;
@@ -213,12 +189,54 @@ export function getCatalog(): Catalog {
     cached = build(demoCatalog as never);
   } else if (choice === "real") {
     cached = build({ ...(realCatalog as never as Parameters<typeof build>[0]), demo: false });
+    withProviders(cached, realProviders as ProvidersFile);
   } else {
     const file = path.resolve(process.cwd(), choice);
     const data = JSON.parse(readFileSync(file, "utf8"));
     cached = build({ ...data, demo: false });
   }
   return cached;
+}
+
+/** India streaming data written by `npm run catalog:providers` (D-025). */
+export interface ProvidersFile {
+  version: number;
+  region: string;
+  /** ISO time of the fetch, or null before the first run. */
+  checkedAt: string | null;
+  source: string;
+  /** Film id → subscription services (s) and rental services (r). */
+  films: Record<string, { s?: string[]; r?: string[] }>;
+}
+
+/**
+ * Replaces each film's availability with the fetched India data. Unknown services are ignored, and a
+ * file without a date adds nothing. Freshness is judged where the data is used, so stale data simply
+ * stops showing.
+ */
+export function withProviders(catalog: Catalog, file: ProvidersFile): number {
+  if (!file?.checkedAt || Number.isNaN(Date.parse(file.checkedAt)) || file.region !== "IN") return 0;
+  const checkedAt = file.checkedAt;
+  let n = 0;
+  for (const [id, entry] of Object.entries(file.films ?? {})) {
+    const m = catalog.byId.get(id);
+    if (!m) continue;
+    const availability: Availability[] = [];
+    for (const [kind, list] of [
+      ["subscription", entry.s],
+      ["rent", entry.r],
+    ] as const) {
+      for (const service of list ?? []) {
+        if (service in SERVICES)
+          availability.push({ service: service as keyof typeof SERVICES, kind, checkedAt });
+      }
+    }
+    if (availability.length) {
+      m.availability = availability;
+      n++;
+    }
+  }
+  return n;
 }
 
 /** True when at least one film has fresh subscription data, so the services filter is meaningful. */

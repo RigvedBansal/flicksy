@@ -11,8 +11,8 @@
  * - From TMDB we take only the TMDB id, runtime and poster path. TMDB overviews are never fetched.
  * - TMDB data is written straight to disk and never printed, so it is not passed to an AI system.
  * - Facts are cached for at most 150 days (TMDB allows six months).
- * - Streaming availability is never taken from TMDB/JustWatch: it stays empty (unknown) unless a human
- *   adds an `availability` entry with a check date.
+ * - Streaming availability is not written here. `npm run catalog:providers` fetches it separately into
+ *   catalog/real/providers.json, which the app merges at load (D-025, superseding D-008's hand check).
  * The TMDB credential is read from ~/.config/flicksy/secrets.env and never written anywhere else.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

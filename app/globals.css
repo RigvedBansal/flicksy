@@ -4153,3 +4153,70 @@ main.battle-play {
     transition: none;
   }
 }
+
+/* ---------- Where to watch (D-025) ----------------------------------------- */
+
+.watch {
+  display: grid;
+  gap: var(--s3);
+  width: 100%;
+}
+
+.watch-subs {
+  display: grid;
+  gap: var(--s2);
+}
+
+/* The first service is the action; any others sit beside each other underneath. */
+.watch-subs.n2,
+.watch-subs.n3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.watch-subs > .btn.primary {
+  grid-column: 1 / -1;
+}
+
+.watch-rent {
+  color: var(--paper-2);
+  font-size: var(--t-sm);
+}
+
+.watch-rent a,
+.watch-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.watch-credit {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.45;
+}
+
+/* A quiet line on a card: the services, set in the mono used for small facts. */
+.streams {
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+}
+
+.card .info .streams {
+  margin-top: var(--s1);
+}
+
+.fd-watch {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.fd-watch-h {
+  color: var(--paper);
+  font-weight: 600;
+  font-size: var(--t-sm);
+}

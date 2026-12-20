@@ -63,6 +63,7 @@ One entry per significant decision. Newest at the bottom. Each entry records wha
 **Why** TMDB's free licence is non-commercial and requires attribution. Its watch-provider data comes from JustWatch, refreshes daily and has no deep links. CLAUDE.md forbids inventing availability. A live API dependency would also mean a TMDB outage breaks a movie night.
 **Note** TMDB's API terms restrict using TMDB content with a chatbot or large language model. The import script therefore fetches and writes data directly, without passing TMDB content through Claude. Confirm the current terms before the first import.
 **Revisit** Before any revenue: a commercial TMDB agreement is required.
+**Superseded in part by D-025 (19 Dec 2026)** India availability now comes from TMDB's JustWatch data by script, not a human check. The seven-day rule stands.
 
 ### D-009 · Functions and database pinned to Mumbai
 
@@ -351,3 +352,63 @@ On the default "anything" room D is both better rated (83% vs 77%) and more vari
 **Zero cost** No new provider, model, paid API, job, public endpoint or service. It uses the same app, database and catalogue.
 **Rollback** Unset `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE`, or set them to `off`, and redeploy. Migration `0005_solo_sessions.sql` is additive and can stay.
 **Revisit** After observing 3 groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Recommend the next experiment only from what was seen.
+**Update (19 Dec 2026)** Rigved merged the release (#15, then #18) and asked for the preview in production "asap". Both switches were set to `on` for Production and production was redeployed. Every visitor now gets the new homepage.
+- **Claude's caution:** nobody has yet played Quick Pick or Battle on real films; Claude can't view them (D-014). Rigved should play one round of each on production before observing groups.
+- **What production checks showed** (status codes and fixed strings only):
+  - the homepage has all three ways in; `/pick` and `/battle` return 200 and are noindex;
+  - their APIs answer; junk events get 204;
+  - room links and admin sign-in are unchanged;
+  - migration 0005 is applied, with 0 rows.
+- **Rollback:** unset both switches on Production and redeploy.
+
+### D-025 · Where to watch: India streaming data from TMDB/JustWatch, refreshed by a scheduled job
+
+**Date** 19 Dec 2026 · **By** Rigved (choices), Claude (build)
+**Decision** Show where a film streams in India and let groups filter by service. Rigved chose all three options Claude recommended:
+- **Source:** TMDB's watch-provider data for India (supplied by JustWatch), fetched by an offline script, `npm run catalog:providers`. It writes `catalog/real/providers.json` with the fetch time; the app merges it into the catalogue at load. The app never calls TMDB live (D-008 stands).
+- **Freshness:** a GitHub Action (`.github/workflows/providers.yml`) runs the script on Monday and Thursday mornings and keeps one pull request, "Streaming data: India refresh", up to date. It reaches production only when Rigved merges it. Data older than seven days counts as unknown (CLAUDE.md), so links and the filter disappear rather than mislead.
+- **Links:** TMDB gives no deep links, so each button opens that service's own search with the title filled in. The five search addresses were checked by hand in a browser on 19 Dec 2026. SonyLIV needs `?q=`, not `?searchTerm=`.
+**Where it shows**
+- Ballot cards and Quick Pick cards: a quiet "On Netflix · Prime Video" line.
+- After a film is chosen (rooms, Quick Pick, Movie Battle) and in film details:
+  - one button per subscription service, the first prominent;
+  - rentals as plain links;
+  - a "Streaming info from JustWatch, checked 19 Dec" credit.
+- No fresh option: "Copy movie title" stays, with an honest note.
+- The "On the big screen" services filter, built earlier and hidden without data, now appears in room settings, Quick Pick and Battle.
+**Mapping** Ads plans count as the service. JioCinema and Disney+ Hotstar count as JioHotstar. "Amazon Video" is Prime's rental store. Other services, such as Apple TV, MUBI or Amazon channels, are ignored.
+**First fetch (19 Dec 2026)**
+- 3,443 films, 0 failures.
+- 1,852 are on at least one of the five subscriptions: Netflix 595, Prime Video 718, JioHotstar 832, SonyLIV 142, ZEE5 130.
+- Prime rentals: 1,148.
+**Measurement** A tap on a service button counts as `provider` once per single-screen session, after a choice ("Opened a streaming service" on the dashboard). Rooms already counted provider clicks. A tap is not proof of playback.
+**Terms** Checked 19 Dec 2026 against developer.themoviedb.org (watch providers, FAQ) and themoviedb.org/api-terms-of-use:
+- watch-provider data must be credited to JustWatch;
+- caching is allowed for up to six months;
+- free use is non-commercial;
+- TMDB content must not go to AI systems. The script prints counts and service names only (D-014).
+**Setup** The Action needs a `TMDB_API_KEY` repository secret. It also needs the repository setting that lets Actions create pull requests. Its pull requests are opened with the Actions token, so CI doesn't run on them automatically. They change one data file. The Vercel preview still builds.
+**Rejected**
+- A human check per film: it can't keep 3,443 films inside seven days.
+- Live API calls: an outage would break a movie night.
+- Scraping services: forbidden.
+- Auto-merging the refresh: production changes stay Rigved's merge.
+**Revisit** If the refresh pull request is regularly merged late, consider a longer freshness window. That would loosen a CLAUDE.md rule, so it is Rigved's call.
+
+### D-026 · Three homepage versions, one at random per page load
+
+**Date** 19 Dec 2026 · **By** Rigved (request), Claude (build)
+**Decision** Rigved asked for several homepage versions, "each prioritising one of the 3 options", changing on every reload. The server picks one uniformly at random on each load, among the modes switched on:
+- **3 films first:** "Still deciding what to watch?"
+- **Movie Battle first:** "Let the films fight it out."
+- **Private vote first:** "Less scrolling. More watching."
+Each leads with its own big button, and the other two sit beside it as quieter options. With both pilot switches off, the original homepage shows unchanged.
+**Why** It answers D-024's open question. On the old homepage, "Show us 3 films" always led, so its tap share was inflated by position. Rotating the lead gives each mode the same placement and makes the modes comparable.
+**Measurement** All counts are daily, under `dim 'home'`, with no identifier:
+- views and taps per version;
+- the version travels to the mode it opens (`?home=` for Quick Pick and Battle, read once and removed from the address; a `home` column on the room);
+- starts and chosen films are counted per version.
+The dashboard's "Homepage versions" table shows chose a film ÷ views per version, the headline comparison. Migration `0006_home_versions.sql` adds a nullable `home` column to `app.rooms` and `app.solo_sessions`. It holds one of three fixed words and is deleted with the row.
+**Forced versions** `/?v=quick|battle|room` shows a given version for checking or sharing. Such visits are left out of the counts.
+**Claude's caution** With a handful of groups, the per-version differences will be noise. Read it after at least a few dozen chosen films per version.
+**Rollback** Turn both pilot switches off for the original homepage, or revert this change. The migration is additive and can stay.

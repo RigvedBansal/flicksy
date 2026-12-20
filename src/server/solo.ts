@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type postgres from "postgres";
 import { SESSION_TTL_MS, type Playback, type PilotMode, type SoloEvent } from "@/lib/pilot";
 import { analyticsEnabled, istDay } from "./analytics";
+import { parseHomeVersion, type HomeVersion } from "@/lib/home";
 
 /**
  * Measurement for the single-screen pilot (DECISIONS.md D-024). A shared screen is one session of
@@ -14,6 +15,7 @@ import { analyticsEnabled, istDay } from "./analytics";
  *
  *   entry (or replay) → start → [battle: first_match → champion | empty] → confirm | fun
  *   confirm → playback (yes / no / later; a corrected answer moves the count)
+ *   confirm → provider (a streaming-service button was tapped; once per session, D-025)
  *
  * Times are server times. The clock starts at mode entry, not at room creation as for private rooms,
  * so "confirmed within 180 s" here and "time to decide" for rooms measure different spans.
@@ -33,6 +35,13 @@ async function bump(tx: Tx, day: string, traffic: string, mode: PilotMode, metri
     ON CONFLICT (day, traffic, dim, key, metric) DO UPDATE SET value = app.daily_metrics.value + EXCLUDED.value`;
 }
 
+async function bumpHome(tx: Tx, day: string, traffic: string, home: HomeVersion, metric: string) {
+  await tx`
+    INSERT INTO app.daily_metrics (day, traffic, dim, key, metric, value)
+    VALUES (${day}, ${traffic}, 'home', ${home}, ${metric}, 1)
+    ON CONFLICT (day, traffic, dim, key, metric) DO UPDATE SET value = app.daily_metrics.value + 1`;
+}
+
 export interface SoloInput {
   session: string;
   mode: PilotMode;
@@ -43,6 +52,8 @@ export interface SoloInput {
   replay?: boolean;
   /** playback only. */
   answer?: Playback;
+  /** entry only: the homepage version that opened this mode (D-026). */
+  home?: HomeVersion;
 }
 
 type Marks = {
@@ -53,6 +64,7 @@ type Marks = {
   confirm?: boolean;
   fun?: boolean;
   playback?: Playback;
+  provider?: boolean;
 };
 
 /** Whether an event may count now, given what this session has already counted. */
@@ -71,6 +83,8 @@ export function allowed(mode: PilotMode, e: SoloEvent, k: Marks): boolean {
       return mode === "battle" && !!k.champion && !k.confirm && !k.fun;
     case "playback":
       return !!k.confirm;
+    case "provider":
+      return !!k.confirm && !k.provider;
     default:
       return false;
   }
@@ -88,15 +102,16 @@ export async function recordSolo(sql: postgres.Sql, input: SoloInput): Promise<b
     return await sql.begin(async (tx) => {
       if (event === "entry") {
         const rows = await tx`
-          INSERT INTO app.solo_sessions (ref, mode, traffic, entered_at, expires_at, replay)
-          VALUES (${ref}, ${mode}, ${traffic}, ${now}, ${now + SESSION_TTL_MS}, ${!!input.replay})
+          INSERT INTO app.solo_sessions (ref, mode, traffic, entered_at, expires_at, replay, home)
+          VALUES (${ref}, ${mode}, ${traffic}, ${now}, ${now + SESSION_TTL_MS}, ${!!input.replay},
+                  ${input.replay ? null : (parseHomeVersion(input.home) ?? null)})
           ON CONFLICT (ref) DO NOTHING RETURNING ref`;
         if (!rows.length) return false;
         await bump(tx, istDay(now), traffic, mode, input.replay ? "replay" : "entry");
         return true;
       }
       const [s] = await tx`
-        SELECT mode, traffic, entered_at, marks FROM app.solo_sessions
+        SELECT mode, traffic, entered_at, marks, home FROM app.solo_sessions
         WHERE ref = ${ref} AND expires_at > ${now} FOR UPDATE`;
       if (!s || s.mode !== mode) return false;
       const marks = (s.marks ?? {}) as Marks;
@@ -114,6 +129,10 @@ export async function recordSolo(sql: postgres.Sql, input: SoloInput): Promise<b
       }
       await tx`UPDATE app.solo_sessions SET marks = marks || ${tx.json({ [event]: true })} WHERE ref = ${ref}`;
       await bump(tx, day, t, mode, event);
+      // Per homepage version (D-026): sessions that started and that chose a film.
+      const home = parseHomeVersion(s.home);
+      if (home && (event === "start" || event === "confirm"))
+        await bumpHome(tx, day, t, home, `${mode}_${event}`);
       if (event === "confirm" && now - (s.entered_at as number) <= FAST_CONFIRM_MS)
         await bump(tx, day, t, mode, "confirm_180");
       return true;

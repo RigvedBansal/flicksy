@@ -1,6 +1,8 @@
 "use client";
 
-import { normalizeSettings, type RoomSettings } from "@/lib/types";
+import { SERVICES, normalizeSettings, type RoomSettings } from "@/lib/types";
+import { isSafeProviderLink } from "@/lib/watch";
+import { HOME_PARAM, parseHomeVersion, type HomeVersion } from "@/lib/home";
 import {
   FILM_ID_RE,
   SESSION_RE,
@@ -103,6 +105,31 @@ export function validBase(x: unknown, now = Date.now()): SessionBase | null {
   };
 }
 
+/**
+ * Where-to-watch options must be safe links on a known service. A snapshot saved before D-025 held a
+ * single link or null; it is upgraded to an empty list so the screen falls back to "Copy movie title".
+ */
+function isWatch(x: Record<string, unknown>): boolean {
+  if (x.watch === null || (isObj(x.watch) && !Array.isArray(x.watch))) {
+    x.watch = [];
+    return true;
+  }
+  return (
+    Array.isArray(x.watch) &&
+    x.watch.every(
+      (o) =>
+        isObj(o) &&
+        isStr(o.service) &&
+        o.service in SERVICES &&
+        isStr(o.name) &&
+        (o.kind === "subscription" || o.kind === "rent") &&
+        isStr(o.url) &&
+        isStr(o.checkedAt) &&
+        isSafeProviderLink(o.service, o.url),
+    )
+  );
+}
+
 export function validFilm(x: unknown): x is PilotFilm {
   return (
     isObj(x) &&
@@ -116,7 +143,7 @@ export function validFilm(x: unknown): x is PilotFilm {
     isStr(x.blurb) &&
     (x.poster === null || isStr(x.poster)) &&
     isStr(x.reason) &&
-    (x.watch === null || (isObj(x.watch) && isStr(x.watch.service) && isStr(x.watch.url)))
+    isWatch(x)
   );
 }
 
@@ -136,11 +163,29 @@ let queue: Promise<unknown> = Promise.resolve();
  * Reports one transition for this session. Calls are sent one after another, so "start" never overtakes
  * "entry". Fire and forget: a failed or blocked write changes nothing on screen.
  */
+/**
+ * The homepage version that opened this mode (D-026), read once from ?home= and then removed from the
+ * address, so a reload or a copied link doesn't carry it.
+ */
+export function homeFromUrl(): HomeVersion | undefined {
+  try {
+    const url = new URL(window.location.href);
+    const v = parseHomeVersion(url.searchParams.get(HOME_PARAM));
+    if (url.searchParams.has(HOME_PARAM)) {
+      url.searchParams.delete(HOME_PARAM);
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    }
+    return v ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function soloEvent(
   session: string,
   mode: PilotMode,
   event: SoloEvent,
-  extra: { replay?: boolean; answer?: Playback } = {},
+  extra: { replay?: boolean; answer?: Playback; home?: HomeVersion } = {},
 ) {
   queue = queue
     .then(() =>

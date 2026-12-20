@@ -9,7 +9,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 | | |
 |---|---|
 | **Live** | https://flicksy-wheat.vercel.app (early pilot, 3,443 real Hindi and English films) |
-| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). Deck policy D picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). A lower vote floor for Hindi only added 182 Hindi films, for 3,443 in all ([docs/recs/hindi-supply.md](docs/recs/hindi-supply.md), [D-023](DECISIONS.md)). A **single-screen pilot** is in production but switched off: *Quick Pick* (three films to talk about) and *Movie Battle* (an 8-film knockout the group argues out loud). Visitors see the current homepage until Rigved turns the switches on ([D-024](DECISIONS.md), [docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Next: the first five-phone test and three observed groups |
+| **Stage** | Milestones 1–4 and the discovery sprint are live. That covers the multiplayer decision, the phone-ready redesign, real films and measurement. It also covers a discovery deck that deals fewer obvious hits, a "less obvious picks" rescue when a round is lost to *Seen it*, and 1,761 more well-rated films so decks aren't all famous titles ([docs/discovery/REPORT.md](docs/discovery/REPORT.md)). A private founder analytics dashboard is live for Rigved ([D-020](DECISIONS.md)). Deck policy D picks films that fit the request first, keeps the most-seen ones out and adds a "Skip the obvious ones" toggle ([docs/recs/REPORT.md](docs/recs/REPORT.md), [D-022](DECISIONS.md)). A lower vote floor for Hindi only added 182 Hindi films, for 3,443 in all ([docs/recs/hindi-supply.md](docs/recs/hindi-supply.md), [D-023](DECISIONS.md)). A **single-screen pilot** is live: the homepage offers *Show us 3 films* (Quick Pick, three films to talk about), *Movie Battle* (an 8-film knockout the group argues out loud) and *Vote privately* (the room) ([D-024](DECISIONS.md), [docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)). Each page load shows one of three homepage versions at random, each leading with one of those ([D-026](DECISIONS.md)). Chosen films show **where to watch in India** (Netflix, Prime Video, JioHotstar, SonyLIV, ZEE5), and groups can filter by service, from JustWatch data refreshed twice a week ([D-025](DECISIONS.md)). Next: the first five-phone test and three observed groups |
 | **Pitch** | [`pitch/Flicksy-vision.pdf`](pitch/Flicksy-vision.pdf), five phone-sized pages for friends: what Flicksy is, how it works, how the pick is decided, “the film we almost watched”, and what’s coming next. Famous real films appear as our own title cards. `node scripts/make-pitch.mjs --posters` makes a private edition with the real posters, which is not committed. Its QR code is tagged `?src=warm`. `node scripts/make-pitch.mjs --stories` also writes 1080 × 1920 images for WhatsApp status |
 
 ## Try it
@@ -20,7 +20,7 @@ No app, no signup, no streaming. It picks, then gets out of the way.
 4. Everyone sees the same pick. The host presses **We're watching this**. If nothing works because the group had seen most of the films, the host can deal **Same mood, less obvious picks**.
 5. Lost the tab? The home page shows **Return to your room** in the same browser.
 
-## Single-screen pilot (switches, off in production)
+## Single-screen pilot (live since 19 Dec 2026, behind switches)
 
 Some groups enjoy arguing about what to watch. The pilot tests whether one shared screen can make that argument fun and still end with a film ([D-024](DECISIONS.md)). With `FLICKSY_QUICK_PICK=on` and `FLICKSY_BATTLE=on` the homepage asks "Still deciding what to watch?" and offers three ways in:
 
@@ -28,7 +28,9 @@ Some groups enjoy arguing about what to watch. The pilot tests whether one share
 - **Movie Battle** (`/battle`): everyone backs a film, Flicksy deals wildcards up to 8, then a knockout of seven matches. The group argues, and the person holding the device taps the winner, flips a coin or rules a film out. It ends with *Tonight's champion* and the path it took.
 - **Vote privately**: the existing room, unchanged.
 
-With both switches off the homepage and rooms are exactly as before. Counts per mode appear on the founder dashboard; no titles, searches or brackets are stored.
+Each page load shows one of three versions of the homepage at random ([D-026](DECISIONS.md)): "Still deciding what to watch?" leads with *Show us 3 films*, "Let the films fight it out." with *Movie Battle*, and "Less scrolling. More watching." with the private vote. The other two ways in sit beside the lead. `/?v=quick`, `/?v=battle` or `/?v=room` shows one version without counting it. The founder dashboard compares versions on films chosen per view.
+
+Both switches are on in production. Turning both off restores the previous homepage exactly, and rooms are unaffected either way. Counts per mode appear on the founder dashboard; no titles, searches or brackets are stored.
 
 ```bash
 # local pilot demo: demo films, both switches on, http://127.0.0.1:3400
@@ -36,6 +38,16 @@ export PILOT_DB=postgres://localhost:5432/flicksy_pilot
 createdb flicksy_pilot && DATABASE_URL_UNPOOLED=$PILOT_DB npx tsx scripts/migrate.ts
 DATABASE_URL=$PILOT_DB DATABASE_URL_UNPOOLED=$PILOT_DB FLICKSY_CATALOG=demo FLICKSY_QUICK_PICK=on FLICKSY_BATTLE=on npx next dev -H 127.0.0.1 -p 3400
 ```
+
+## Where to watch (D-025)
+
+Films show which of Netflix, Prime Video, JioHotstar, SonyLIV and ZEE5 have them on a subscription in India. Rentals are shown separately. A button opens that service's own search for the title. The services filter ("On the big screen") narrows any deck to the services on your screen. Data comes from TMDB's India watch providers (by JustWatch) and counts as unknown seven days after it was fetched, so links and the filter disappear rather than mislead.
+
+```bash
+npm run catalog:providers   # fetch India data for every film into catalog/real/providers.json (prints counts only)
+```
+
+A GitHub Action, *Refresh streaming data*, runs this on Monday and Thursday mornings and keeps one pull request up to date. Merge it to put the fresh data in production. It needs the `TMDB_API_KEY` repository secret.
 
 ## How it's built
 

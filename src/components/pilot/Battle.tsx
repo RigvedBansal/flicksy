@@ -38,7 +38,7 @@ import {
   SettingsSheet,
   useFocusOnChange,
 } from "./parts";
-import { readSnapshot, snapKey, soloEvent, writeSnapshot } from "./session";
+import { readSnapshot, snapKey, soloEvent, writeSnapshot, homeFromUrl } from "./session";
 import { newBattle, validBattle, type BattleSnap, type Spot } from "./battle-state";
 
 const KEY = snapKey("battle");
@@ -84,7 +84,7 @@ export default function Battle({
 
   useEffect(() => {
     writeSnapshot(KEY, init.snap);
-    if (init.isNew) soloEvent(init.snap.session, "battle", "entry", { replay: false });
+    if (init.isNew) soloEvent(init.snap.session, "battle", "entry", { replay: false, home: homeFromUrl() });
   }, [init]);
 
   const restart = (replayed: boolean) => {
@@ -95,7 +95,15 @@ export default function Battle({
   };
 
   return snap.game ? (
-    <Game snap={snap} snapRef={snapRef} commit={commit} demo={demo} quick={quick} restart={restart} />
+    <Game
+      snap={snap}
+      snapRef={snapRef}
+      commit={commit}
+      demo={demo}
+      quick={quick}
+      restart={restart}
+      servicesAvailable={servicesAvailable}
+    />
   ) : (
     <Lineup
       snap={snap}
@@ -541,7 +549,8 @@ function Game({
   demo,
   quick,
   restart,
-}: Shared & { restart: (replayed: boolean) => void }) {
+  servicesAvailable,
+}: Shared & { restart: (replayed: boolean) => void; servicesAvailable: boolean }) {
   const g = snap.game!;
   const ids = g.field.map((f) => f.id);
   const { bracket } = replay(ids, g.seed, g.log);
@@ -630,6 +639,7 @@ function Game({
         {bracket.champion ? (
           <Champion
             snap={snap}
+            servicesAvailable={servicesAvailable}
             bracket={bracket}
             byId={byId}
             headingRef={headingRef}
@@ -916,8 +926,10 @@ function Champion({
   onOutcome,
   onPlayback,
   onAgain,
+  servicesAvailable,
 }: {
   snap: BattleSnap;
+  servicesAvailable: boolean;
   bracket: Bracket;
   byId: Map<string, FieldFilm>;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
@@ -964,6 +976,8 @@ function Champion({
           film={champ}
           heading="You're watching tonight's champion"
           playback={snap.playback}
+          onWatch={() => soloEvent(snap.session, "battle", "provider")}
+          servicesChecked={servicesAvailable}
           onPlayback={onPlayback}
         >
           <div className="stack chosen-more">

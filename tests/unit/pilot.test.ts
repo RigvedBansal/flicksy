@@ -9,6 +9,7 @@ import { buildDashboard, resolveWindow, toCsv } from "@/server/dashboard";
 import { istDay } from "@/server/analytics";
 import { pairReasons, SESSION_TTL_MS, type FieldFilm, type PilotFilm, type SearchHit } from "@/lib/pilot";
 import { DEFAULT_SETTINGS, type RoomSettings } from "@/lib/types";
+import { isSafeProviderLink } from "@/lib/watch";
 import { POST } from "../../app/api/pilot/[action]/route";
 
 // The single-screen pilot (DECISIONS.md D-024): Quick Pick, Movie Battle and their counts.
@@ -158,9 +159,17 @@ describe("Quick Pick", () => {
     ).toBe(404);
   });
 
-  it("only shows a viewing link that is verified, fresh and safe (demo films have none)", async () => {
+  it("offers where to watch only as safe searches on known services (D-025)", async () => {
     const r = await pick({ replace: "all" });
-    for (const c of r.body.cards) expect(c.watch).toBeNull();
+    for (const c of r.body.cards as PilotFilm[]) {
+      expect(Array.isArray(c.watch)).toBe(true);
+      for (const o of c.watch) {
+        expect(isSafeProviderLink(o.service, o.url)).toBe(true);
+        expect(o.url).toContain(encodeURIComponent(c.title));
+      }
+    }
+    // Every demo film carries labelled demo services, so each card has at least one.
+    expect((r.body.cards as PilotFilm[]).every((c) => c.watch.length > 0)).toBe(true);
   });
 });
 
@@ -185,7 +194,7 @@ describe("reasons", () => {
       blurb: "",
       poster: null,
       reason: "Field reason.",
-      watch: null,
+      watch: [],
       ...p,
     });
     expect(pairReasons(film({ genres: ["thriller"] }), film({ genres: ["comedy"] }))).toEqual([
@@ -468,6 +477,7 @@ describe("single-screen measurement", () => {
     expect(Object.keys(rows[0]).sort()).toEqual([
       "entered_at",
       "expires_at",
+      "home", // one of three fixed words for the homepage version (D-026), or null
       "marks",
       "mode",
       "ref",

@@ -1,23 +1,38 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 19 December 2026 (single-screen pilot built locally, D-024).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 20 December 2026 (where to watch, D-025, and three homepage versions, D-026).
 
 ## Next action
 
-**One release PR: #18** (`feat/movie-battle` → `main`, approved by Rigved on 19 Dec 2026: "good to go", "give me one PR to merge").
-- #15 (deck policy D, D-022) merged into `main` at 13:32 UTC and is live. Rollback: `FLICKSY_DECK=b`.
-- #16 and #17 were merged into their stacked base branches, not into `main`, so their changes ride in #18:
-  1. Hindi supply dry-run tooling (D-023 proposal).
-  2. 182 more Hindi films, 3,443 in all (D-023, accepted by Rigved).
-  3. The single-screen pilot, Quick Pick and Movie Battle (D-024). The production build runs migration `0005_solo_sessions.sql`, which is additive. `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are **not set in Production**, so the homepage stays as it is.
+**Where to watch and random homepage versions** (D-025, D-026; branch `feat/where-to-watch`). Rigved asked for both, then said to merge without him.
+- Chosen films show which of Netflix, Prime Video, JioHotstar, SonyLIV and ZEE5 have them in India, with a button that opens the service's search for the title. Cards show a quiet "On Netflix" line. The services filter now appears in rooms, Quick Pick and Battle.
+- First fetch: 3,443 films, 0 failures, 1,852 on at least one of the five subscriptions (Netflix 595, Prime 718, JioHotstar 832, SonyLIV 142, ZEE5 130).
+- The data counts as unknown after seven days. The *Refresh streaming data* Action keeps a pull request fresh on Mondays and Thursdays. **Merge it at least once a week**, or the links and filter disappear (nothing breaks).
+- The homepage shows one of three versions at random on each load. `/admin/analytics` compares them in "Homepage versions": films chosen per view. Expect noise until each version has a few dozen chosen films.
+- **Not done, Rigved's step:** the refresh Action needs the `TMDB_API_KEY` repository secret. Claude's attempt to add it was blocked by the app's auto mode. Run `gh secret set TMDB_API_KEY` in this repository and paste the key, or use GitHub → Settings → Secrets and variables → Actions. Also tick *Allow GitHub Actions to create and approve pull requests* under Settings → Actions → General. Then run the Action once from the Actions tab. Until then the shipped data is fresh until 26 Dec 2026.
+- Evidence: unit tests for links, freshness, provider mapping, version picking and per-version counts. Browser tests cover every version at 360×740 and 390×844, random visits, and where-to-watch in Quick Pick. All checks were run locally before the merge.
 
-After the merge:
-- Check production with status codes only (D-014).
-- Turning the pilot on for real visitors is a separate step and waits for Rigved's word: set both switches on Production, then redeploy.
+**The single-screen pilot is live in production** (D-024, 19 Dec 2026). Rigved merged #15 and #18 and asked for the preview "asap". Both `FLICKSY_QUICK_PICK` and `FLICKSY_BATTLE` are `on` for Production.
+- Also live: deck policy D (D-022; rollback `FLICKSY_DECK=b`) and 182 more Hindi films, 3,443 in all (D-023).
+- Rollback for the pilot: unset both switches on Production and redeploy. The previous homepage returns exactly.
 
-The preview with both switches on (Vercel login needed) is https://flicksy-git-feat-movie-battle-rigvedkbansal-9730s-projects.vercel.app. Rigved: play one Quick Pick and one Battle on real films there (Claude can't view them, D-014), then observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
+Production checks after the switch, 19 Dec 2026 (status codes, fixed strings and counts only, D-014):
+- With the switches still off, the production build applied migration `0005_solo_sessions.sql` (`solo_sessions` has 0 rows). `/pick` and `/battle` returned 404, and the homepage was the old one.
+- Hindi comedies up to 2 h: 45 films, via `/api/deck-count`.
+- After the redeploy with the switches on:
+  - `/` shows "Still deciding what to watch?" with all three ways in;
+  - `/pick` and `/battle` return 200 and are noindex;
+  - `POST /api/pilot/pick` and `/search` return 200, and junk events get 204;
+  - `/r/…` and `/admin/analytics` (307 to sign-in) are unchanged.
+- `pilot-switches.spec.ts` against production: 2 of 2 read-only tests passed. The room test was skipped so no room was created in production.
+- CI on #18 and on `main` was still running at the time of the switch. The same code passed `npm run check` locally.
 
-Skipped by Rigved's call: the blind A/B page (`reports/recs-blind-bd.html`) suggested before merging D-022. A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-tags`. Re-run `npm run tags:enrich` after this merges, or its tags will be ignored.
+Rigved, next:
+1. Play one Quick Pick and one Battle on https://flicksy-wheat.vercel.app (Claude can't view real films, D-014).
+2. Observe three groups ([docs/pilot/observation-plan.md](docs/pilot/observation-plan.md)).
+3. Read the "Single-screen pilot" section of `/admin/analytics` after a few days. Compare modes on what happens after the first tap, not on tap share (D-024).
+
+A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-tags`. Re-run `npm run tags:enrich` now that D-023 is in, or its tags will be ignored.
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 

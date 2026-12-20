@@ -44,21 +44,60 @@ async function inView(page: Page, locator: ReturnType<Page["locator"]>) {
 
 /* ------------------------------------------------------------------------------------------------ */
 
-test("home: three ways in, all in the first phone screen, Quick Pick first", async ({ page }) => {
+// Homepage versions (D-026): each leads with one way to pick and offers the other two beside it.
+const VERSIONS = [
+  { v: "quick", title: "Still deciding what to watch?", lead: /Show us 3 films/ },
+  { v: "battle", title: "Let the films fight it out.", lead: /Start a Movie Battle/ },
+  { v: "room", title: "Less scrolling. More watching.", lead: /Start a movie night/ },
+] as const;
+
+test("home: every version shows all three ways in on the first phone screen, its own first", async ({
+  page,
+}) => {
   for (const vp of [PHONE, { width: 390, height: 844 }]) {
     await page.setViewportSize(vp);
-    await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Still deciding what to watch?" })).toBeVisible();
-    const quick = page.getByRole("link", { name: /Show us 3 films/ });
-    const battle = page.getByRole("link", { name: /Movie Battle/ });
-    const room = page.getByRole("button", { name: /Vote privately/ });
-    for (const l of [quick, battle, room]) expect(await inView(page, l)).toBe(true);
-    await expect(quick).toHaveAttribute("href", "/pick");
-    await expect(battle).toHaveAttribute("href", "/battle");
-    await expect(quick).toHaveClass(/primary/);
-    expect((await quick.boundingBox())!.y).toBeLessThan((await battle.boundingBox())!.y);
-    expect(await noSideScroll(page)).toBe(true);
+    for (const { v, title, lead } of VERSIONS) {
+      await page.goto(`/?v=${v}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      const quick = page.getByRole("link", { name: /Show us 3 films/ });
+      const battle = page.getByRole("link", { name: /Movie Battle/ });
+      const room = page.getByRole("button", { name: /Vote privately|Start a movie night/ });
+      for (const l of [quick, battle, room]) expect(await inView(page, l), `${v} ${vp.width}`).toBe(true);
+      const first = v === "quick" ? quick : v === "battle" ? battle : room;
+      await expect(first).toHaveAccessibleName(lead);
+      await expect(first).toHaveClass(/primary/);
+      for (const other of [quick, battle, room].filter((l) => l !== first)) {
+        await expect(other).toHaveClass(/ghost/);
+        expect((await first.boundingBox())!.y).toBeLessThan((await other.boundingBox())!.y);
+      }
+      // A forced version isn't part of the comparison, so its links carry no version.
+      await expect(quick).toHaveAttribute("href", "/pick");
+      await expect(battle).toHaveAttribute("href", "/battle");
+      expect(await noSideScroll(page)).toBe(true);
+    }
   }
+});
+
+test("home: a plain visit gets a random version, and its links say which one", async ({ page }) => {
+  const seen = new Set<string>();
+  for (let i = 0; i < 15 && seen.size < 3; i++) {
+    await page.goto("/");
+    const v = (await page.locator("[data-home]").getAttribute("data-home"))!;
+    seen.add(v);
+    await expect(page.getByRole("link", { name: /Show us 3 films/ })).toHaveAttribute(
+      "href",
+      `/pick?home=${v}`,
+    );
+    await expect(page.getByRole("link", { name: /Movie Battle/ })).toHaveAttribute(
+      "href",
+      `/battle?home=${v}`,
+    );
+  }
+  expect([...seen].sort()).toEqual(["battle", "quick", "room"]);
+  // Following one into a mode drops the version from the address once it has been read.
+  await page.getByRole("link", { name: /Show us 3 films/ }).click();
+  await expect(page.getByRole("heading", { name: "Three to talk about" })).toBeVisible();
+  await expect(page).toHaveURL(/\/pick$/);
 });
 
 test("Quick Pick: swap, undo, three more, reload, settings, confirm", async ({ page }) => {
@@ -112,8 +151,15 @@ test("Quick Pick: swap, undo, three more, reload, settings, confirm", async ({ p
   await page.getByRole("button", { name: `We're watching this: ${pick.title}` }).click();
   await expect(page.getByText("You're watching")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(pick.title);
-  await expect(page.getByRole("button", { name: "Copy movie title" })).toBeVisible();
-  await expect(page.getByText("We haven't checked where this is streaming.")).toBeVisible();
+  // Where to watch (D-025): the service's own search for the title, on a known host, opened in a new tab.
+  const open = page.getByRole("link", { name: /^Open / });
+  await expect(open).toBeVisible();
+  const href = (await open.getAttribute("href"))!;
+  expect(new URL(href).protocol).toBe("https:");
+  expect(href).toContain(encodeURIComponent(pick.title));
+  await expect(open).toHaveAttribute("target", "_blank");
+  await expect(open).toHaveAttribute("rel", /noreferrer/);
+  await expect(page.getByText("Demo films are fictional, so these searches find nothing.")).toBeVisible();
   await page.getByRole("button", { name: "Yes" }).click();
   await expect(page.getByRole("button", { name: "Yes" })).toHaveAttribute("aria-pressed", "true");
   await page.reload();
@@ -486,7 +532,7 @@ test("a private room still works with both switches on", async ({ browser }) => 
   const host = await (await browser.newContext()).newPage();
   const guest = await (await browser.newContext()).newPage();
   await host.goto("/");
-  await host.getByRole("button", { name: /Vote privately/ }).click();
+  await host.getByRole("button", { name: /Vote privately|Start a movie night/ }).click();
   await expect(host.getByRole("heading", { name: "Who's watching?" })).toBeVisible();
   const invite = await host.getByLabel("Invite link").inputValue();
   await guest.goto(invite);

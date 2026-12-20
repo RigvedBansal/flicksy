@@ -71,6 +71,7 @@ export function demoOutcomes(now: number): RoomOutcome[] {
           day: istDay(created),
           traffic: "pilot",
           source: src,
+          home: null,
           closed,
           joined,
           started,
@@ -130,6 +131,23 @@ function demoTraffic(outcomes: RoomOutcome[]): MetricRow[] {
     const [day, src] = k.split("|");
     const views = rooms * (src === "ig" ? 9 : src === "next" ? 3 : 4);
     rows.push({ day, traffic: "pilot", dim: "traffic", key: src, metric: "home_view", value: views });
+    // Sample homepage versions (D-026): the same views split three ways, with made-up taps and choices.
+    const vs = ["quick", "battle", "room"] as const;
+    vs.forEach((v, i) => {
+      const n = Math.round(views / 3);
+      const add = (metric: string, value: number) =>
+        value && rows.push({ day, traffic: "pilot", dim: "home", key: v, metric, value });
+      add("view", n);
+      add("tap_quick", Math.round(n * [0.3, 0.1, 0.12][i]));
+      add("tap_battle", Math.round(n * [0.08, 0.28, 0.1][i]));
+      add("tap_room", Math.round(n * [0.1, 0.1, 0.25][i]));
+      add("quick_confirm", Math.round(n * [0.18, 0.05, 0.06][i]));
+      add("battle_confirm", Math.round(n * [0.04, 0.15, 0.05][i]));
+      add("room_confirmed", Math.round(n * [0.03, 0.03, 0.08][i]));
+      add("quick_start", Math.round(n * [0.28, 0.09, 0.11][i]));
+      add("battle_start", Math.round(n * [0.07, 0.25, 0.09][i]));
+      add("room_created", Math.round(n * [0.09, 0.09, 0.22][i]));
+    });
     rows.push({
       day,
       traffic: "pilot",

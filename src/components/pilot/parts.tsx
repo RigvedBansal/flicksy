@@ -1,8 +1,9 @@
 "use client";
 
+import { WatchButtons, notStreamingNote } from "../Watch";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { DEFAULT_SETTINGS, SERVICES, type RoomSettings } from "@/lib/types";
+import { DEFAULT_SETTINGS, type RoomSettings } from "@/lib/types";
 import { genreName, metaLine, type PilotFilm, type Playback } from "@/lib/pilot";
 import Filters, { summarise, useDeckCount } from "../Filters";
 import { Icon, Poster, posterUrl, useToast } from "../ui";
@@ -164,6 +165,12 @@ export function FilmSheet({
             {f.genres.length > 0 && <p className="meta">{f.genres.map(genreName).join(", ")}</p>}
             <p className="reason-line">{f.reason}</p>
             <p className="fd-blurb">{f.blurb}</p>
+            {f.watch.length > 0 && (
+              <div className="fd-watch">
+                <p className="fd-watch-h">Where to watch</p>
+                <WatchButtons options={f.watch} />
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -187,6 +194,8 @@ export function Chosen({
   note,
   playback,
   onPlayback,
+  onWatch,
+  servicesChecked = false,
   children,
 }: {
   film: PilotFilm;
@@ -194,6 +203,10 @@ export function Chosen({
   note?: ReactNode;
   playback: Playback | null;
   onPlayback: (p: Playback) => void;
+  /** A streaming-service button was tapped (counted once per session). */
+  onWatch?: () => void;
+  /** Fresh streaming data exists, so a film without options isn't on the services we track. */
+  servicesChecked?: boolean;
   children?: ReactNode;
 }) {
   const toast = useToast();
@@ -225,16 +238,14 @@ export function Chosen({
         <p className="meta">{metaLine(film)}</p>
         {note}
         <div className="stack chosen-actions">
-          {film.watch ? (
-            <a className="btn primary" href={film.watch.url} target="_blank" rel="noopener noreferrer">
-              Open on {SERVICES[film.watch.service as keyof typeof SERVICES] ?? film.watch.service}
-            </a>
+          {film.watch.length > 0 ? (
+            <WatchButtons options={film.watch} onOpen={onWatch} />
           ) : (
             <>
               <button className="btn primary" onClick={copy}>
                 <Icon name="copy" /> Copy movie title
               </button>
-              <p className="hint">We haven&apos;t checked where this is streaming.</p>
+              <p className="hint">{notStreamingNote(servicesChecked)}</p>
             </>
           )}
         </div>

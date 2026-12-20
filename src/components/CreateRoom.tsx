@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DEFAULT_SETTINGS } from "@/lib/types";
 import { postJson, track } from "@/lib/client";
+import type { HomeVersion } from "@/lib/home";
 import { Icon } from "./ui";
 
 const SOURCES = ["ig", "warm", "partner", "next"];
@@ -38,10 +39,16 @@ let viewCounted = false;
 export default function CreateRoom({
   label = "Start a movie night",
   sub,
+  lead = false,
+  version = null,
 }: {
   label?: string;
-  /** Pilot homepage only (D-024): a quieter, two-line button with a short explanation. */
+  /** Pilot homepage only (D-024): a two-line button with a short explanation. */
   sub?: string;
+  /** The two-line button is this homepage version's main action (D-026). */
+  lead?: boolean;
+  /** The homepage version being compared on this visit (D-026), or null when not counted. */
+  version?: HomeVersion | null;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -52,23 +59,25 @@ export default function CreateRoom({
     const count = () => {
       if (viewCounted || document.visibilityState !== "visible") return;
       viewCounted = true;
-      track("home_view", { props: { src: visitSource() } });
+      track("home_view", { props: version ? { src: visitSource(), v: version } : { src: visitSource() } });
     };
     count();
     document.addEventListener("visibilitychange", count);
     return () => document.removeEventListener("visibilitychange", count);
-  }, []);
+  }, [version]);
 
   async function create() {
     setBusy(true);
     setError(null);
     const source = visitSource();
     track("start_tap", { props: { src: source } });
+    if (version) track("home_tap", { props: { v: version, mode: "room" } });
     const r = await postJson<{ invite: string }>("/api/rooms", {
       label: "",
       settings: DEFAULT_SETTINGS,
       joinKey: crypto.randomUUID(),
       source,
+      ...(version ? { home: version } : {}),
     });
     if (r.ok) router.push(`/r/${r.data.invite}`);
     else {
@@ -80,7 +89,12 @@ export default function CreateRoom({
   return (
     <div className="stack">
       {sub ? (
-        <button className="btn ghost mode-btn" type="button" onClick={create} disabled={busy}>
+        <button
+          className={`btn ${lead ? "primary" : "ghost"} mode-btn`}
+          type="button"
+          onClick={create}
+          disabled={busy}
+        >
           <span className="mode-name">{busy ? "Setting up your room…" : label}</span>
           <span className="mode-sub">{sub}</span>
         </button>

@@ -1,0 +1,15246 @@
+{
+ "version": 1,
+ "region": "IN",
+ "checkedAt": "2026-12-19T13:53:12.506Z",
+ "source": "TMDB watch providers for India, data by JustWatch (npm run catalog:providers)",
+ "films": {
+  "en-21-jump-street": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-a-quiet-place": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-about-time": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "en-avatar": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-avengers-endgame": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-barbie": {
+   "s": [
+    "prime"
+   ]
+  },
+  "en-catch-me-if-you-can": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-coco": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-conjuring": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-crazy-rich-asians": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-dark-knight": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-dune": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-everything-everywhere": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "en-ford-v-ferrari": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-forrest-gump": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-get-out": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-glass-onion": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "en-grand-budapest": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-gravity": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-hangover": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-hereditary": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "en-inception": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-inside-out": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-interstellar": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-john-wick": {
+   "r": [
+    "prime"
+   ]
+  },
+  "en-jurassic-park": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-knives-out": {
+   "s": [
+    "prime"
+   ]
+  },
+  "en-la-la-land": {
+   "s": [
+    "prime"
+   ]
+  },
+  "en-mad-max": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-mean-girls": {
+   "s": [
+    "prime"
+   ]
+  },
+  "en-mission-impossible-fallout": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "en-moneyball": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "en-notting-hill": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-oppenheimer": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "en-shawshank": {
+   "r": [
+    "prime"
+   ]
+  },
+  "en-shrek": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-shutter-island": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-social-network": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "en-spider-verse": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "en-superbad": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "en-the-lion-king": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-the-martian": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-the-prestige": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "en-the-truman-show": {
+   "s": [
+    "prime"
+   ]
+  },
+  "en-the-wolf-of-wall-street": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "en-top-gun-maverick": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "en-toy-story": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-up": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "en-zootopia": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-12th-fail": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-3-idiots": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-a-wednesday": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-andaz-apna-apna": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-andhadhun": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-badhaai-ho": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-barfi": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-bhool-bhulaiyaa": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "hi-chak-de": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-dangal": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "hi-ddlj": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-dil-chahta-hai": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-drishyam": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-drishyam-2": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-english-vinglish": {
+   "s": [
+    "netflix",
+    "zee5"
+   ]
+  },
+  "hi-gully-boy": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-hera-pheri": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-jab-we-met": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-jawan": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-kahaani": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-kai-po-che": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-kkhh": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "hi-laapataa-ladies": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-lage-raho": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-masaan": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-munna-bhai": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "hi-pathaan": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-phir-hera-pheri": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-piku": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "hi-pk": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-queen": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-rang-de-basanti": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-rock-on": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-shershaah": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-stree": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "hi-stree-2": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-swades": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-talvar": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-tanu-weds-manu": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-tumbbad": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-udaan": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "hi-uri": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "hi-wake-up-sid": {
+   "s": [
+    "prime"
+   ]
+  },
+  "hi-war": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-yjhd": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "hi-znmd": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-100": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10020": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10024": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-100402": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1005331": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-100681": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10072": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1007734": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1007757": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1008042": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1008409": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-10096": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-10098": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10110": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1011477": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1011985": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-101299": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10135": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10138": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1013850": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10139": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10140": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10144": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10147": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1015981": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-10166": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1018228": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10184": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10189": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10191": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-10192": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-10193": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10195": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10198": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10201": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1020376": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1020951": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10220": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10222": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1022787": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1022789": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10229": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-102382": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-10242": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-102632": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-102651": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-102899": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-103": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10312": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10316": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-10340": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1034541": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-103640": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1038392": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10386": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10398": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1041054": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10436": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10437": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10439": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10440": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1045931": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10466": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1046991": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-105": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10501": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1051023": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10518": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1052": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10527": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-10528": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1052873": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10530": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10537": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1054867": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10555": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-10585": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10586": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-105864": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-106": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10601": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1061474": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1062722": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10633": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10634": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1064213": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10647": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10648": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1065426": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1066714": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-10669": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10674": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10675": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10681": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10693": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-107": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1071585": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-10719": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1072790": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-10734": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10747": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-107548": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10757": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1075794": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-10764": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10774": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-107745": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-10776": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10778": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10779": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1078605": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1079091": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-107985": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-108016": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1081003": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10830": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1083381": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-1084199": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1084242": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1084244": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10843": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10849": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10866": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1086729": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1087192": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1087891": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10882": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1089": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10895": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10897": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1090": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1091": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1092": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-109221": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-10925": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1093971": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-109410": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-109414": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-109424": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-109428": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-109439": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-109445": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-10998": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11000": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11001": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11003": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11005": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1100782": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11009": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1100988": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11013": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1101383": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11031": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11036": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-110416": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1106739": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11072": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1108828": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1109086": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-111": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1110390": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11113": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1111873": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-11130": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1114114": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1114513": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-11153": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1119449": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-11224": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1122573": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1123960": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-11247": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11253": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11259": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11281": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11283": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11287": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-112936": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1131409": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11321": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11322": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-11327": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11360": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11368": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11371": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1137339": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1138194": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-114": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11412": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-114150": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1142127": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1143407": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-114436": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11454": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1146577": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11474": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1147546": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1148172": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11482": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-115": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1151031": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-115124": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11518": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11522": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11527": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11544": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11549": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11551": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1156202": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-116": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1160018": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11601": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-116149": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11615": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11622": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11631": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11639": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1168190": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11690": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11697": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-117": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1171099": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1171145": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-117251": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-117263": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-117361": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-11763": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11774": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11778": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11797": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-118": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-11808": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11814": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11820": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11831": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-118340": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11836": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1184889": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1184918": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-11850": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1187619": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-11886": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11887": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-11901": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-119450": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1195430": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1195506": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1196943": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1196946": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11970": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1197137": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1197306": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-11974": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11975": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-11977": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1198208": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1198994": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-12": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-120": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1201012": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-12092": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-12094": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-121": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-12101": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12102": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12113": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1212763": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1213": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12133": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1213777": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1213898": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-12144": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12149": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1214931": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-12153": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12155": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-12159": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12162": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-12184": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-122": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-12230": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-12244": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12259": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1225915": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1226572": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1226578": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1226863": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1227128": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1227136": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-12273": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1227739": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1228246": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1228710": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-122917": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-123025": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1233413": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1233531": {
+   "s": [
+    "netflix",
+    "zee5"
+   ]
+  },
+  "tmdb-1236153": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1239134": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1241436": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1241634": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1241693": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1241982": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1241983": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1242011": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1242898": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-12437": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12444": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-12445": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1245": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1245700": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1245993": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1246": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-124905": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1250": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1251": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1252457": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-12573": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1257960": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1262": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1262530": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1263337": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1264800": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1265": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1265609": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1266": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1266127": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-126889": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1269325": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1271": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1272837": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-127380": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1275779": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-127585": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1281": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-128206": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1284041": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1290821": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1291608": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-1292695": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13002": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1301421": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-130150": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13027": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1304313": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13053": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1306368": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-13123": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1314481": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1315772": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1316092": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-131631": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-131634": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1317288": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-13179": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-13183": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1318447": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-13223": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-132316": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1325734": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1327819": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-13342": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1339713": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1339876": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-134": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13448": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-13466": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13475": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13483": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-135199": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-135397": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-1355228": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-135718": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1359": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-13597": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-136": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1360": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-136400": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1366": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1367": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-136797": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-136799": {
+   "s": [
+    "netflix",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1368": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1368166": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1368337": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-13685": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1369": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-137": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1371": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-137106": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-137113": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1374": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1376434": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1378537": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-138": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13804": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-13809": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-138103": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13811": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-138122": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1383072": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1384216": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-138832": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-13885": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1389": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1389149": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1389158": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-13971": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-13986": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1402": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-140300": {
+   "s": [
+    "netflix",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1404864": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-140607": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-14070": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-14071": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-14072": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14073": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-140823": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-141": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-141052": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-14134": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14161": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-14165": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1417941": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14194": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-142": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-142061": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1422": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1423191": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1431068": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14359": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-143889": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-14395": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-14411": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1443": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-14442": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1446616": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-14546": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-14574": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-146216": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-146233": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-146270": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-14705": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-147405": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-14784": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-14785": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1480": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1487": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-14919": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-14926": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1493": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-150": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15015": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-150689": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-15084": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-15144": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15157": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15165": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15196": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-152532": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1525484": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-152737": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-153": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1538": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-154": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1541": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15419": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1547": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-155308": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-156022": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-157": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1571": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-157129": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-1572": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-157293": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1573": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-157350": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-157386": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1574": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1576": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15761": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-15772": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1578": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1579": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1580": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-158011": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-158015": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1581": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1582770": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-1584": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1585": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-158519": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1586": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15864": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-158852": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-158999": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-159090": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1592": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1593": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-159487": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-159657": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1597": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-15974": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-15975": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-15977": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1598": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-159824": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-160265": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-16052": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-160588": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-161": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-161040": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-161226": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1621": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16234": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1624": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16281": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16283": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1628367": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-16290": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16296": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-163": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1630": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16307": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1632": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-16320": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16344": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-16345": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1635": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1637": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-164": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-164457": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1646": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-165": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-16523": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16537": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-16538": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1654": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-165402": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-16566": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-166259": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-16642": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-166424": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-166426": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-166428": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-1669": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-167": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1677": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-168": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-168259": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-168498": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-16869": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-16894": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-16987": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-16995": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-16996": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-170": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-1700": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1701": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1709391": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ]
+  },
+  "tmdb-170998": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-171274": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1715": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-171879": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-172385": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1724": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1725": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1726": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-172817": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1729": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1734": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-174": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-17431": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-17478": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-17501": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-17578": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-176": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-177": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1771": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-177358": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-177494": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-177572": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-177677": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-1788": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-180": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1807": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-180863": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1813": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-181533": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-181808": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-181812": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-18239": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1824": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-18240": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-183011": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-18360": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-184": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-18405": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-185640": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-1858": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-18609": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-1865": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-187": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-187017": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-1878": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-18823": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1883": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1885": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-1887": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-188927": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1891": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1892": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1893": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1894": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-18947": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1895": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1900": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1903": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1904": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-190859": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-191121": {
+   "s": [
+    "netflix",
+    "zee5"
+   ]
+  },
+  "tmdb-191562": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-191714": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-191726": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-1921": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1924": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1927": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-193": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1930": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-1933": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-1934": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-194522": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1946": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1949": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1954": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1955": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-195589": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1957": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-196": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-19616": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-19624": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-19636": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-19637": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1965": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-19657": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-19663": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-19670": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-1979": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-198184": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1985": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-198663": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-199": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-19908": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-1991": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-19913": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-199139": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-1992": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-1995": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-19980": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-2001": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-201085": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-20130": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-20132": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-2019": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2024": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-20294": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-203": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2034": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-20352": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-20360": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-20364": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-203801": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-20390": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-204082": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-20413": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-2044": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-204435": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv",
+    "zee5"
+   ]
+  },
+  "tmdb-20492": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-20495": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-20496": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-205": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-205017": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-205022": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-20504": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-20526": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-205587": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-205775": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2062": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-20622": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-206324": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-206487": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-20651": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-206647": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-206851": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-20688": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-207": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-20742": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-20769": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-207703": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-207932": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-207933": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-2080": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-209112": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-20929": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-209410": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-20943": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-20968": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-2100": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-21032": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-210479": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2105": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-2108": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2109": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2112": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-211672": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-21175": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-21184": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-21208": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-21210": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-21265": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-212716": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-212778": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-213": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2133": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2142": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-21459": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-21462": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-21466": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-214756": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-215": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-21566": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-21567": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-21570": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-215776": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-216015": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-2164": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-21665": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-217": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-21734": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2179": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-217993": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-218": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-21906": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-21982": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-21984": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-22": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-221": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-222430": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-222935": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-22315": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-223702": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-22448": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-22460": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-2252": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2253": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22538": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2255": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-225574": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-226857": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-227": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2270": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-227156": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-227306": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2277": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-227719": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22794": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-228161": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-22832": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-228355": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-2288": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22881": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2289": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-228967": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-22897": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2291": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2292": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2293": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22947": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2295": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22954": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-22970": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-2300": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-23168": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-23169": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-23202": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2323": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-232672": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-232791": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-235": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2355": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-23629": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-23715": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-238": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-238636": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-239": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-239563": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-239678": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-24": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-240": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-24021": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-240832": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-241882": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-242": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-242224": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-242643": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-243683": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-24420": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-244237": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-24428": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-245": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-245168": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2454": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-246655": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-247": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-24803": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-248698": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-249164": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2493": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-25": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2501": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-2502": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-2503": {
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-250546": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-250551": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-251": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-251519": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-251626": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-25195": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-252": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-252178": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-252841": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-253412": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-254": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-254128": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-254470": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-25499": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-25516": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-25519": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-256274": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-256591": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2567": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-257211": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-257344": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-258489": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-25868": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-259316": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-259693": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-259720": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-26022": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-260346": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-2604": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-260513": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-260514": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-2609": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-261023": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2614": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2616": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2623": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-26237": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-262500": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-262504": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-26277": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-262903": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-263109": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-263115": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-264085": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-264644": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-264660": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2649": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2657": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-266038": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-2667": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2668": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-266856": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-267860": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-268": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-26815": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-268896": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-270946": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-271110": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-271200": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-272": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-272693": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-27298": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-273248": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-273477": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-273481": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-273886": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-274855": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-274857": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-274870": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-275": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2755": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2757": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-27576": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-27578": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2758": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-27582": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-27624": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-276928": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-276935": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-2770": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-277216": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-277432": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-277834": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-2787": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2789": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-278927": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-28": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-280": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-280180": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-280217": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-280690": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-280795": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-281": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-281338": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-28178": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-282035": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-2832": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-283587": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-283589": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-283995": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-284": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-284052": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-284053": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-284054": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-284288": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-284293": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-285": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-285783": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-285803": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-287499": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-287637": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-287767": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-287947": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-288": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-289": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2898": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-290": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-290250": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2907": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-290859": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-291154": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-291157": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-291270": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-291805": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-292011": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-2924": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-293167": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-293660": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-293863": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-294016": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-294254": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-295693": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-295964": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-296": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-296096": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-296524": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-297": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-297270": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-2976": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-297608": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-297761": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-297762": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-2978": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-297802": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-298": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-298312": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-298618": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-299536": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-299537": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-299687": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-29988": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-30066": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-300668": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-300669": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-300671": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-301": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-301528": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-3021": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-302699": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-302946": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-3035": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-303991": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-3049": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3078": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-308": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3082": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-308266": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3083": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-308639": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3090": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-310": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-310131": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-310307": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-3112": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-311324": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-3114": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3116": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-312221": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-31235": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-3131": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-3133": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-313922": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-314365": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-314389": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-31458": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-315162": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-31524": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-31525": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-315635": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-316152": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-316727": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3170": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-3175": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-318121": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-318846": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-31977": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-320": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-320288": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-320295": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-321612": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-321697": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-321741": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-322": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-32295": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-323517": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-324552": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-324668": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-324670": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-324849": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-324852": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-325138": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-325389": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-32657": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-32680": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-327331": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-32740": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-328111": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-328387": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-328425": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-329865": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-329996": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-33": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-330": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-330037": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-330431": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-330457": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-330459": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-330483": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-33081": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-331": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-33104": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-33125": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-33142": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-33145": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-331482": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-332210": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-332562": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-332567": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-333339": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-333352": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-333371": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-333484": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-334": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-334533": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-334541": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-334543": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-33457": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-335392": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-33556": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-335787": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-335797": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-335983": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-335984": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-335988": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-336211": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-336790": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-336843": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-337167": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-337339": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-337401": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-337404": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-337876": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-338065": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-338762": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-338766": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-338952": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-338953": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-338967": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-338970": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-339274": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-339403": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-339692": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-339846": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-339877": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-339984": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-34016": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-340666": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-341012": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-341013": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-341174": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-342470": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-343": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-343611": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-343668": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-345009": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-345887": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-345920": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-345938": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-345940": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-346364": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-346648": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-346910": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-34764": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-348350": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-348892": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-35": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-350": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-35053": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-3509": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-351286": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-353070": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-353486": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-353491": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3536": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-353616": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-353898": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-3558": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-357563": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-3580": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-359410": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-360784": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-360920": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-361292": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-36204": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-362136": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-362140": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-363088": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-363676": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-3638": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-364": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-364689": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-36557": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-36586": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-36593": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-36647": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-36657": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-36658": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-36668": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-3683": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-369885": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-369972": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-370172": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-37056": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-370665": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-37094": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37135": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-37136": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37137": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-371638": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37233": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37247": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37257": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-373571": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-37403": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-374173": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-374720": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-375290": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-375366": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-376290": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-376812": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-37686": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-376869": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-377": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37710": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37724": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-37735": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37737": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-377985": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-37950": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-37951": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-379686": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-380": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-38022": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-38050": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-38055": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-381": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-381283": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-381288": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-381418": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-381719": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-382322": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-382614": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-383498": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-38356": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-38365": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-384018": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-38408": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-384677": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-385103": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-385128": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-385687": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-38575": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-38684": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-38700": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-387426": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-38757": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-388": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-388333": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-388399": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-389": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-390043": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-39039": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-391629": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-391713": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-391779": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-392": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-39217": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-392572": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-393": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-3933": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-393445": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-393457": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-394117": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-39514": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-39538": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-395991": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-395992": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-395993": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-396422": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-397243": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-397365": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-398": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3981": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-398175": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-398181": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-39839": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-398535": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-398818": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-3989": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-398978": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-399057": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-399170": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-399360": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-399402": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-399404": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-399566": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-399624": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-400106": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-400155": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-400160": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-400535": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-400617": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-400650": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-4011": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-401104": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-401285": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-401552": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-401981": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-402": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-402431": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-402672": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-402900": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-4032": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-403867": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-404378": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-404604": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-405774": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-40662": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-406990": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-406994": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-406997": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-40777": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-408": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-40807": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-408624": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-409": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4105": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-41053": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4108": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-411": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-41109": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-41154": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-41188": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-412090": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-412117": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-41216": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-41233": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-412656": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4133": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-413543": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-413547": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-413646": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-413727": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-413882": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-413884": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-414": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-414425": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4148": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-414906": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-415": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-41518": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-415358": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4157": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-416144": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-416477": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-41733": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4176": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-417678": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-417859": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-417870": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-418235": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-41903": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-419743": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-420809": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-420817": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-420818": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-420821": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-42297": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-423": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-423108": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-4232": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-423204": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4233": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-423899": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-424": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-424139": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-4247": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-424783": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-4248": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-425": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-4251": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4252": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4253": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4254": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-425591": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-425909": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-426": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-426063": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-426558": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-427641": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-428078": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-429300": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-429617": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-42966": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-43074": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-431": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-431580": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-431693": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-431892": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-432527": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-433": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-433310": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-43410": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4347": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4348": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4349": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-436270": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-436969": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-437342": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-438148": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-438695": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-438799": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-439079": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-439128": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-43923": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-43949": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-43959": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-440021": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-441875": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-441881": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-441906": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-441909": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-44264": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-443463": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4435": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-444000": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-44425": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-44519": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-445571": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-445629": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-44565": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-44613": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-446893": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-446894": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-447200": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-447362": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-447365": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-447404": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-44749": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-4476": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-447856": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-448119": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-44826": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-44827": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-44833": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-44896": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-44912": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-449443": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-44977": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-44978": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-45001": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-45002": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-45003": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-450465": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-451": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-451048": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-4512": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-45129": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-451480": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4517": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4518": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-451915": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-45243": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-453": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-453395": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-453405": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-454227": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4543": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-454619": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-454626": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-454639": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-454640": {
+   "s": [
+    "netflix",
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-4547": {
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-454769": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-454776": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-454983": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-455980": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4564": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-456558": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-456565": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-456570": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-457136": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-457799": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-458156": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4584": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-458423": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-458594": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-458723": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-458737": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-459151": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-459992": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-460465": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-460503": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-460713": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-460844": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-46195": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-462": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-462405": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-463257": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4638": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-46387": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-464052": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-46418": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-46428": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-464458": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-465136": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-465642": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-465656": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-465914": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-46618": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-46619": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-466272": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-466282": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-466420": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-467106": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-467244": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-468": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4688": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-469872": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-470": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-470641": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-471892": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-472123": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-472138": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-472451": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-473033": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-474350": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-474354": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-474395": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-475": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-475250": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-475557": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-476669": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-4771": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-478682": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-47933": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-479455": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-47964": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-47971": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-479918": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-480530": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4808": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-480810": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-481084": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-482154": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-482373": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-483": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-4836": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-484247": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-484641": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-486131": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-487558": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-489": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-48926": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-48929": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-489852": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-489925": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-489931": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-489999": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-49013": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-49017": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-49026": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-49028": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-49040": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-49051": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-4912": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-491283": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-491418": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-491480": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-491622": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-491629": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-492": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-492188": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4922": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-493529": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-493623": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-4944": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-49444": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-4951": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-49517": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-49519": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-49521": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-49529": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-49538": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-495764": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-496076": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-496316": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-496320": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-496327": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-496328": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-496331": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-496339": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-496524": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-496527": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-49679": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-497": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-497582": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-497698": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-4978": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-497828": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-4982": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-498448": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-4995": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-499701": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-499932": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-500": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-500664": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-500682": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-500840": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-501170": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-501907": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-501929": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-502033": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-502356": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-503129": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-50348": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-5038": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-503838": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-503919": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-504172": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-50456": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-504562": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-504608": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-504949": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-505175": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-50544": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-50546": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-505642": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-505948": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-506": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-50619": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-50620": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-50646": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-507086": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-507089": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-507941": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-508": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-50839": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-508442": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-508763": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-508943": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-508947": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-508965": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-509967": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-51052": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-511322": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-511785": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-512195": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-512200": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-513576": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-514586": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-514847": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-514921": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-51497": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-515001": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-515195": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-51540": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-5174": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-5175": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-5176": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-51828": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-518497": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-51876": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-519182": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-520172": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-520763": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-521": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-521777": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-522162": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-522212": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-522241": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-522627": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-522681": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ]
+  },
+  "tmdb-522931": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-522938": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-523277": {
+   "s": [
+    "netflix",
+    "zee5"
+   ]
+  },
+  "tmdb-523278": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-5236": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-524": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-524047": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-524251": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-524348": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-524434": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-525": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-5255": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-526090": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-52696": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-527435": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-527511": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-527774": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-528888": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-529203": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-529485": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-530154": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-530385": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-53182": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-531876": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-5319": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-532865": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-533": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-533148": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-533535": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-534": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-534075": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-535144": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-535544": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-53569": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-536554": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-537116": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-53767": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-537915": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-537996": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-539": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-539036": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-539681": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-540620": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-54081": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-541134": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-54138": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-541671": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-54352": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-54357": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-545609": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-546121": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-547016": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-54814": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-549053": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-549509": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-550": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-550205": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-5503": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-550485": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-550988": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-551332": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-551804": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-552524": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-552688": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-5548": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-555604": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-5559": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-556678": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-556694": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-556803": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-556984": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-557": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-55721": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-558": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-558449": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-559": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-559907": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-559969": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-560050": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-560057": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-560964": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-561": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-562": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-56292": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-56317": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-564": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-565": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-565310": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-565426": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-565770": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-566525": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-567": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-567189": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-567609": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-568": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-568091": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-568124": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-56897": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-569094": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-569594": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-570670": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-571": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-57158": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-57214": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-5723": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-573435": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-574": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-574475": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-575264": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-575265": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-576845": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-577328": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-577922": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-578": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-57800": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-578701": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-579230": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-58": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-580489": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-58051": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-581032": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-581361": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-581726": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-582014": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-5825": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-583083": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-583406": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-584": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-584850": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-58496": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-585": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-585062": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-585083": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-585244": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-585245": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-58574": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-58595": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-587": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-587317": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-5876": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-587792": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-587807": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-588228": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-589615": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-59": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-590": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-590223": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-590401": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-590404": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-591": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-591101": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-591273": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-591274": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-591275": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-5915": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-592": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-5925": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-592508": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-592834": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-594": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-59440": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-594669": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-594673": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-595": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-596650": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-597": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-597219": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-597891": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-59859": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-598826": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-598859": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-599": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-600": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-600354": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-600583": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-601": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-601337": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-601635": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-601643": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-601666": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-601807": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-602": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-602223": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-6023": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-603": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-60304": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-603661": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-603692": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-60389": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-60397": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-604": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-604079": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-605": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-605886": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-606": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-606535": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-606599": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-606717": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-6069": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-607": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-607259": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-6075": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-608": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-609": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-611359": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-6114": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-611594": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-611748": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-612": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-612706": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-613446": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-613504": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-614179": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-614409": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-614479": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-6145": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-614560": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-614917": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-614930": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-614933": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-614934": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-615457": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-615643": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-615665": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-615667": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-615777": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-616": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-616037": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-617126": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-61791": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-618162": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-618344": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-618911": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-619": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-619297": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-619730": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-619778": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-62": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-620": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-621": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-62177": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-62211": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-62213": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-623": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-623195": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-624": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-624860": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-627": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-627715": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-628": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-6283": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-62883": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-629": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-629176": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-629542": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-63": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-630": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-632357": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-634": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-634528": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-634649": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-635": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-635503": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-635744": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-636449": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-637649": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-638597": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-639": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-639720": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-639721": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-639933": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-640146": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-641662": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-642885": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-64328": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-6435": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-643534": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-644": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-644583": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-645484": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-645489": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-645710": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-645788": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-645886": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-646": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-646097": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-64635": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-646380": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-646385": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-646389": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-64682": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-64685": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-6479": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-648579": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-64879": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-64880": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-65": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-650": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-652": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-652049": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-653346": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-653457": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-6538": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-654": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-65521": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-656007": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-656690": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-656908": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-657": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-65754": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-658": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-658412": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-65946": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-66": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-660": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-661043": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-661539": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-6620": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-663712": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-664": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-664332": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-664767": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-665": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-665685": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-666277": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-667": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-667538": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-668": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-668340": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-668435": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-670292": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-671": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-671909": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-672": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-673": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-674": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-674531": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-675": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-675353": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-675445": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-675592": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-677179": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-678512": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-679018": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-679844": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ]
+  },
+  "tmdb-680": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-682401": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-682507": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-6844": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-686": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-687": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-687163": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-68718": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-68721": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-68724": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-68726": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-68734": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-68735": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-688": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-68817": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-691": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-693": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-693134": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-694": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-6950": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-6957": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-695721": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-695958": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-695962": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-695969": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-696": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-6964": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-696506": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-696806": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-6977": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-697843": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-698687": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-69891": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-698948": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-699": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-70": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-701387": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-70160": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-702": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-703": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-705861": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-708": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-70981": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-71": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-710": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-711": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-712": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-71308": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-7131": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-713704": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-714338": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-71562": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-71756": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-717930": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-718789": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-718821": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-718930": {
+   "s": [
+    "netflix",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-7191": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-719949": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-720557": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-72105": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-72127": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-7214": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-72190": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-72197": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-722149": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-722913": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-724209": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-724495": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-725201": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-72559": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-72570": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-7270": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-727745": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7299": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-73": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-7305": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-73237": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-7326": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-7340": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-734253": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-734265": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7345": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-734780": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7350": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-73582": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-735919": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-73723": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-74": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-743382": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-744": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-744275": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-744276": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7443": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-7445": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-74458": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7446": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-74465": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-744653": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-744991": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-746": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-746036": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-747": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-7485": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-748783": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-749170": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-75": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-7504": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-75174": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-7518": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-752": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-75258": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-75352": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-754716": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-755": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-755566": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-756": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-75612": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-75656": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-756999": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-75745": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-75780": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-758323": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-75900": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-76": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-760161": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-760741": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-76163": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-76170": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-762441": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-762504": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-762509": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-76285": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-762975": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-763215": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-763285": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-76338": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-764": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-76492": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-76493": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-765": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-766": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-76600": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-766116": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-766507": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-76684": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-767": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-767377": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-76757": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-768362": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-769": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-77": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-770": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-77016": {
+   "s": [
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-771": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-772": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-774098": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-774825": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-776303": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-777270": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-77877": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-778946": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-779782": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-78": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-781732": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-782": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-783": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-783461": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-78442": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-784651": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-785084": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-786": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-786190": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-786892": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-787": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-787699": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-791177": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-791373": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-792": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-793": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-79464": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-795": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-795514": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-796499": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-7979": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-7980": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-798286": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-7984": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-798645": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-799155": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-799177": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-799583": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-799876": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-79990": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-80": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-800158": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8005": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-800815": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8009": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8012": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-801526": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-80156": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-802": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-80278": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-80321": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-803796": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-804": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-804095": {
+   "s": [
+    "sonyliv"
+   ]
+  },
+  "tmdb-8051": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8055": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-80556": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-8065": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8068": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-807": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8079": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-809": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-810": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-81005": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-81188": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-812": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-812583": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-81273": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-813": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-814": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-814215": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-817758": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-817866": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-818397": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-819": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8193": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8195": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8204": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8224": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-823464": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-824744": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-826": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-82633": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-82654": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-82675": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-82693": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-82695": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-82698": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-82700": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-82702": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-82703": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8271": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-829": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8292": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-829280": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-82992": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-8321": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8328": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8337": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-83382": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-834": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-83533": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-8355": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-8358": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8367": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-837": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8373": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-8374": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-838": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8390": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-840": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-840430": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-840705": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8413": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-842924": {
+   "s": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-843527": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-845": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8453": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8456": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-845781": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-8467": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8469": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8470": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-848116": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-84858": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-8488": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8489": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-84892": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-850": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85052": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-851783": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-853": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85350": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8536": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-854": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85446": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-855": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-857": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85708": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-858": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-859": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-85985": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-860": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-86004": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-861": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-863": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-8643": {
+   "s": [
+    "jiohotstar",
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-865": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-866": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-866398": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-866463": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8665": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-86834": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8699": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-87": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-870028": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-870387": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-87101": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-873": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-87502": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-875188": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-875828": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8764": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8769": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-87825": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-87827": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-879": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-88": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-88005": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-881": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8810": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-882569": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-882598": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-882826": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-883125": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-8834": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8835": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8840": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8844": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-884605": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8871": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-887109": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8872": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8874": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-88751": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8879": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-888710": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ]
+  },
+  "tmdb-89": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-890116": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-8909": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-891": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8913": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-8960": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8961": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-8966": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-897525": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-899112": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-90": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9007": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-900783": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-901": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9013": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9023": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-903": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-907": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-910": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9100": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-912649": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-913": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-91314": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-913290": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-914": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-915831": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-91586": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-916": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-917496": {
+   "s": [
+    "jiohotstar",
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-920": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-924": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-925": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-926": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-926393": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-927": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9270": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9276": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9277": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-928": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9281": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9291": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-929590": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-9297": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-930094": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-931": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-931285": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9313": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-9314": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9319": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9325": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9331": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-933260": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9336": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9339": {
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-9340": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9342": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-934419": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-934433": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-93456": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-935": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9350": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-93519": {
+   "s": [
+    "jiohotstar",
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-9352": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-9353": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9359": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-936": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-936075": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-9361": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9362": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9366": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-937278": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-937287": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9374": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9377": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9386": {
+   "s": [
+    "netflix",
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-9390": {
+   "s": [
+    "prime",
+    "sonyliv"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-9392": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-939243": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-940551": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-9408": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-941": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9411": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-942": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-943": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9437": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-944": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9441": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9451": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-945961": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9461": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-946652": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-947": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9475": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9476": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9479": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-948": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9480": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-9487": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9489": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-949423": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9495": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-950": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-950071": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-9502": {
+   "s": [
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-951491": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9522": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9529": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-953": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-9532": {
+   "s": [
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-9533": {
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-954": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-955": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-9552": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9559": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-956": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-9567": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-957": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9571": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9576": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-96": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9602": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9603": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-960876": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-961323": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-9614": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9615": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-9618": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-962": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-963": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-96398": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-9647": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-964980": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-965150": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9654": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9655": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-965653": {
+   "s": [
+    "zee5"
+   ]
+  },
+  "tmdb-9659": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-966": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9665": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-967": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-96721": {
+   "s": [
+    "jiohotstar",
+    "zee5"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-96724": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-967941": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-968": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-968051": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9691": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9693": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-969492": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-969681": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-969797": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-97": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-97020": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9732": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-97351": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-9737": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9738": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9739": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9740": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-974025": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-97449": {
+   "s": [
+    "jiohotstar",
+    "prime"
+   ]
+  },
+  "tmdb-974576": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-974635": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-974931": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-975": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-9762": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-976573": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9768": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9772": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9778": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9779": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-978": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9799": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-98": {
+   "s": [
+    "prime"
+   ],
+   "r": [
+    "zee5"
+   ]
+  },
+  "tmdb-9800": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-980431": {
+   "s": [
+    "prime"
+   ]
+  },
+  "tmdb-980489": {
+   "s": [
+    "sonyliv"
+   ],
+   "r": [
+    "prime",
+    "zee5"
+   ]
+  },
+  "tmdb-9806": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9816": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9829": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9833": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9836": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9837": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-984": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-98566": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-985939": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-986056": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-986594": {
+   "s": [
+    "netflix"
+   ]
+  },
+  "tmdb-9869": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9870": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9880": {
+   "s": [
+    "jiohotstar"
+   ]
+  },
+  "tmdb-9913": {
+   "s": [
+    "jiohotstar"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-9919": {
+   "s": [
+    "jiohotstar",
+    "netflix",
+    "prime"
+   ]
+  },
+  "tmdb-9944": {
+   "s": [
+    "netflix"
+   ],
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-996": {
+   "r": [
+    "prime"
+   ]
+  },
+  "tmdb-99861": {
+   "s": [
+    "jiohotstar"
+   ]
+  }
+ }
+}
