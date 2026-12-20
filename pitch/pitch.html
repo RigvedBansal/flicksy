@@ -748,6 +748,91 @@
       }
 
       /* =========================================================
+         4 · Then press play
+         ========================================================= */
+      .play .spot {
+        position: absolute;
+        left: 30%;
+        top: 96mm;
+        width: 110mm;
+        height: 90mm;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(215, 255, 59, 0.14), transparent);
+        z-index: 0;
+      }
+      .play h2 {
+        margin-top: 3.5mm;
+      }
+      .play .intro {
+        margin-top: 2.6mm;
+        font-size: 8.6pt;
+        line-height: 1.45;
+        color: var(--paper-2);
+        position: relative;
+        z-index: 1;
+      }
+      .play .stage {
+        display: grid;
+        grid-template-columns: 44mm 1fr;
+        gap: 4.5mm;
+        margin-top: 6mm;
+        position: relative;
+        z-index: 1;
+      }
+      .play .stage .phone {
+        position: relative;
+        transform: rotate(-3deg);
+        box-shadow:
+          0 0 0 0.25mm rgba(215, 255, 59, 0.35),
+          0 12mm 20mm -6mm rgba(0, 0, 0, 1);
+      }
+      .play .side {
+        display: grid;
+        align-content: center;
+        gap: 5mm;
+      }
+      .play .step b {
+        display: block;
+        font-size: 10pt;
+        line-height: 1.2;
+        margin-top: 1mm;
+      }
+      .play .step > span:not(.label) {
+        display: block;
+        font-size: 7.8pt;
+        line-height: 1.42;
+        color: var(--paper-2);
+        margin-top: 0.8mm;
+      }
+      .play .svc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2mm;
+        margin-top: 2mm;
+      }
+      .play .svc span {
+        font-size: 6.6pt;
+        font-weight: 600;
+        padding: 0.9mm 2mm;
+        border-radius: 99px;
+        border: 0.3mm solid var(--line-2);
+        color: var(--paper-2);
+      }
+      .play .svc span.on {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--lime-ink);
+      }
+      .play .facts {
+        margin-top: 9mm;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .play .play-credit {
+        position: static;
+        margin-top: 2.4mm;
+      }
+
+      /* =========================================================
          4 · The film we almost watched
          ========================================================= */
       .almost .spot {
@@ -1125,8 +1210,8 @@
         <div class="label">What are we watching tonight?</div>
         <h1>Less scrolling.<br /><em>More watching.</em></h1>
         <p class="lede">
-          Flicksy picks tonight’s movie with your friends. Drop one link in the group chat, everyone votes in
-          private on the same short list, and <b>you get the one film nobody vetoed.</b>
+          Flicksy picks tonight’s movie with your friends. Get three films to talk about, settle it with a
+          Movie Battle, or let everyone vote in private. <b>Then it shows you where to press play.</b>
         </p>
         <p class="who">
           For hostel rooms, flatmates and friend groups with one screen and five opinions. Works in any phone
@@ -1135,7 +1220,7 @@
         <div class="ticket">
           <div class="main">
             <strong>Five friends. One film. Three minutes.</strong>
-            <span>Live now and free, with 3,261 Hindi and English films.</span>
+            <span>Live now and free, with 3,443 Hindi and English films.</span>
           </div>
           <div class="stub">
             <div><big>ADMIT</big>2 to 6</div>
@@ -1153,21 +1238,19 @@
       </div>
     </section>
 
-    <!-- ======================= 2 · How it works ======================= -->
+    <!-- ======================= 2 · Three ways to pick ======================= -->
     <section class="page how">
       <div class="glow"></div>
       <div class="top">
         <div class="label">How it works</div>
         <div class="wordmark" style="font-size: 11pt">flicksy<i>.</i></div>
       </div>
-      <h2>From group chat<br />to <em>play.</em></h2>
+      <h2>Three ways<br />to <em>pick.</em></h2>
 
       <div class="trio">
-        <div class="phone l"><img src="screens/lobby.jpg" alt="Lobby: who's watching" /></div>
-        <div class="phone c"><img src="screens/ballot.jpg" alt="Voting on Zindagi Na Milegi Dobara" /></div>
-        <div class="phone r">
-          <img src="screens/reveal.jpg" alt="It's a match: Zindagi Na Milegi Dobara" />
-        </div>
+        <div class="phone l"><img src="screens/quick.jpg" alt="Show us 3 films: three to talk about" /></div>
+        <div class="phone c"><img src="screens/battle.jpg" alt="Movie Battle: the first match" /></div>
+        <div class="phone r"><img src="screens/ballot.jpg" alt="Voting privately on one film" /></div>
         <div class="pin" style="left: 10mm; top: 1mm">1</div>
         <div class="pin" style="left: 50%; margin-left: -3mm; top: -3.4mm">2</div>
         <div class="pin" style="right: 10mm; top: 1mm">3</div>
@@ -1177,38 +1260,38 @@
         <li>
           <span class="n">1</span>
           <div>
-            <b>Start a room, drop the link.</b
+            <b>Show us 3 films.</b
             ><span
-              >One tap on the laptop, with optional filters for language, length, mood and genre. Friends tap
-              the link in WhatsApp or scan the QR. No account.</span
+              >Three films on the one screen, each with a plain reason. Seen one? Swap it. Talk it over and
+              pick.</span
             >
           </div>
         </li>
         <li>
           <span class="n">2</span>
           <div>
-            <b>Everyone votes in private.</b
+            <b>Movie Battle.</b
             ><span
-              >Everyone gets the same ten films, one at a time, with year, length and a spoiler-free line.
-              Votes save as you tap, so dropped Wi-Fi loses nothing.</span
+              >Everyone backs a film and Flicksy deals the rest up to eight. Argue each match out loud, tap
+              the winner, crown tonight’s champion.</span
             >
           </div>
         </li>
         <li>
           <span class="n">3</span>
           <div>
-            <b>One pick, with the reason.</b
+            <b>Vote privately.</b
             ><span
-              >The film nobody refused, in plain counts: “Three want this and one is happy with it.” The host
-              taps “We’re watching this” and it locks on every phone.</span
+              >Drop one link in the group chat. Everyone votes on the same ten films on their own phone, and
+              you get the one nobody vetoed.</span
             >
           </div>
         </li>
       </ol>
 
       <div class="note">
-        <b>Not a streaming app.</b> Flicksy settles the argument, then you press play wherever you already
-        watch.
+        <b>No app, no signup.</b> All three work in any phone or laptop browser. Pick the one that suits the
+        room tonight.
       </div>
 
       <div class="foot">
@@ -1221,7 +1304,7 @@
     <!-- ======================= 3 · Fair by design ======================= -->
     <section class="page fair">
       <div class="top">
-        <div class="label">The rules</div>
+        <div class="label">Vote privately · the rules</div>
         <div class="wordmark" style="font-size: 11pt">flicksy<i>.</i></div>
       </div>
       <h2>Fair by <em>design.</em></h2>
@@ -1301,7 +1384,7 @@
       </p>
 
       <div class="facts">
-        <div><big>3,261</big><small>Hindi &amp; English films</small></div>
+        <div><big>3,443</big><small>Hindi &amp; English films</small></div>
         <div><big>0</big><small>accounts or apps</small></div>
         <div><big>2–6</big><small>people per room</small></div>
         <div><big>1 day</big><small>then names &amp; votes are deleted</small></div>
@@ -1320,87 +1403,54 @@
       </div>
     </section>
 
-    <!-- ======================= 4 · The film we almost watched ======================= -->
-    <section class="page almost">
+    <!-- ======================= 4 · Then press play ======================= -->
+    <section class="page play">
       <div class="spot"></div>
       <div class="top">
-        <div class="label">What’s next · the idea</div>
+        <div class="label">After the pick</div>
         <div class="wordmark" style="font-size: 11pt">flicksy<i>.</i></div>
       </div>
-      <h2>The film we<br /><em>almost</em> watched.</h2>
+      <h2>Then press<br /><em>play.</em></h2>
       <p class="intro">
-        Three films survived. You can only start one. <b>Right now the other two vanish</b>, and next Friday
-        starts from zero.
+        A pick only counts if you can watch it. Flicksy knows which films stream where in India, so the night
+        ends on the right app instead of another search.
       </p>
 
-      <div class="fan">
-        <figure class="side l">
-          <div class="tc t3" data-title="Inception" data-year="2010">
-            <span class="ini">I</span><span class="yr">2010</span><span class="tt">Inception</span>
+      <div class="stage">
+        <div class="phone"><img src="screens/decided.jpg" alt="You're watching: the result screen" /></div>
+        <div class="side">
+          <div class="step">
+            <span class="label">Before</span>
+            <b>Only what’s on your screen.</b>
+            <span>Tick the services you have. Every film you see is on one of them.</span>
+            <div class="svc">
+              <span class="on">Netflix</span><span class="on">Prime Video</span><span>JioHotstar</span
+              ><span>SonyLIV</span><span>ZEE5</span>
+            </div>
           </div>
-          <span class="stamp maybe">Almost</span>
-        </figure>
-        <figure class="side r">
-          <div class="tc t7" data-title="Andhadhun" data-year="2018">
-            <span class="ini">A</span><span class="yr">2018</span><span class="tt">Andhadhun</span>
+          <div class="step">
+            <span class="label">After</span>
+            <b>One tap to watch.</b>
+            <span
+              >The pick opens on the service. Rentals are shown separately. Not streaming? Copy the
+              title.</span
+            >
           </div>
-          <span class="stamp maybe">Almost</span>
-        </figure>
-        <figure class="c">
-          <div class="tc t2" data-title="Zindagi Na Milegi Dobara" data-year="2011">
-            <span class="ini">Z</span><span class="yr">2011</span
-            ><span class="tt">Zindagi Na Milegi Dobara</span>
-          </div>
-          <span class="stamp tonight">Tonight</span>
-        </figure>
-      </div>
-
-      <div class="sheet">
-        <div>
-          <div class="label">Concept · on your own phone</div>
-          <strong>You wanted to watch two more.</strong>
-          <small>Keep them for another night. Skip it and nothing changes.</small>
         </div>
-        <div class="btn">Save for later</div>
       </div>
 
-      <ul class="layers">
-        <li>
-          <span class="when now">Tonight</span>
-          <div>
-            <b>The room</b
-            ><span
-              >What’s live today. Anyone with the link, private votes, one result, gone after the night.</span
-            >
-          </div>
-        </li>
-        <li>
-          <span class="when">Later</span>
-          <div>
-            <b>Your list</b
-            ><span
-              >Films you saved or watched, private to you. Signing in is optional and only offered after a
-              pick.</span
-            >
-          </div>
-        </li>
-        <li>
-          <span class="when">All week</span>
-          <div>
-            <b>Friday Movie Club</b
-            ><span
-              >An opt-in shortlist for your group. Spot a trailer on Tuesday, add it for Friday, and start the
-              room from there.</span
-            >
-          </div>
-        </li>
-      </ul>
+      <div class="facts">
+        <div><big>1,852</big><small>films on the five services</small></div>
+        <div><big>7 days</big><small>oldest data we show</small></div>
+        <div><big>0</big><small>logins asked for</small></div>
+      </div>
 
-      <p class="promise">Guests never need an account. <span>Tonight’s vote always wins.</span></p>
+      <p class="credit play-credit">
+        Streaming information for India from JustWatch, via TMDB. Data older than a week is never shown.
+      </p>
 
       <div class="foot">
-        <span class="reel"><i></i><i></i><i></i><i class="on"></i><i></i></span
-        ><span>An idea, not a promise</span>
+        <span class="reel"><i></i><i></i><i></i><i class="on"></i><i></i></span><span>Live today</span>
       </div>
     </section>
 
@@ -1417,7 +1467,7 @@
           <div class="show live">
             <div>
               <span class="title">Movie night</span
-              ><span class="line">One link, private votes, one fair pick.</span>
+              ><span class="line">Three ways to pick, one film, and where to stream it.</span>
             </div>
             <span class="badge">● Now showing</span>
           </div>

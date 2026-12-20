@@ -1,10 +1,14 @@
 # Flicksy | Build status
 
-Short, current record of where the build stands. Update after every milestone or significant change. Last updated 20 December 2026 (where to watch, D-025, and three homepage versions, D-026).
+Short, current record of where the build stands. Update after every milestone or significant change. Last updated 20 December 2026 (where to watch, D-025, and three homepage versions, D-026, live; new five-page vision PDF).
 
 ## Next action
 
-**Where to watch and random homepage versions** (D-025, D-026; branch `feat/where-to-watch`). Rigved asked for both, then said to merge without him.
+**Where to watch and random homepage versions are live in production** (D-025, D-026; PR #19, merged by Rigved on 20 Dec 2026). The production build applied migration `0006_home_versions.sql`. Production checks (status codes, fixed strings and counts only):
+- 15 plain homepage loads showed all three versions (7 Battle, 6 private vote, 2 three films), and `?v=` forces each one.
+- The services filter narrows decks: 3,443 films with no filter, 595 on Netflix, 271 on SonyLIV or ZEE5, 236 on Netflix in Hindi.
+- A Quick Pick deal had service links on 2 of 3 cards, all on allowed hosts.
+- `/pick`, `/battle` and room links return 200, and admin redirects to sign-in.
 - Chosen films show which of Netflix, Prime Video, JioHotstar, SonyLIV and ZEE5 have them in India, with a button that opens the service's search for the title. Cards show a quiet "On Netflix" line. The services filter now appears in rooms, Quick Pick and Battle.
 - First fetch: 3,443 films, 0 failures, 1,852 on at least one of the five subscriptions (Netflix 595, Prime 718, JioHotstar 832, SonyLIV 142, ZEE5 130).
 - The data counts as unknown after seven days. The *Refresh streaming data* Action keeps a pull request fresh on Mondays and Thursdays. **Merge it at least once a week**, or the links and filter disappear (nothing breaks).
@@ -36,12 +40,21 @@ A local tagging run (99 of 103 films) sits on the unpushed branch `feat/local-ta
 
 **Founder analytics is in production** (PR #12, merged 19 Dec 2026). The production build applied migration `0004_analytics.sql`. `/admin/analytics` redirects to sign-in, and the export refuses requests without an owner session.
 
-**Friends' vision PDF, five pages** (branch `feat/vision-live-hero`): 9:16 pages that each fill a phone screen. They cover the cover, how it works, the rules and how the pick is decided (a worked example), "the film we almost watched" (labelled as an idea), and a "Coming soon" programme where each act has a sign it's working and waits for the last. Only real, famous films are shown (Rigved's request), as our own title cards (D-014). At Rigved's request a separate poster edition swaps in the real posters (see Pitch for friends). The phone screens are the real app running `pitch/showcase-catalog.json`. The plan is a document only. Nothing beyond the pilot is approved for building.
+**New vision PDF (20 Dec 2026), five pages, with posters.** At Rigved's request it covers the latest features:
+1. The cover.
+2. *Three ways to pick*, with real phone screens of Quick Pick, Movie Battle and the private vote.
+3. *Fair by design*, the private vote's rules.
+4. *Then press play*, where to watch and the services filter, with the JustWatch credit.
+5. *Coming soon*.
+
+The private poster edition is `pitch/out/Flicksy-vision-posters.pdf`, with Story images in `pitch/out/stories/`. Both are git-ignored, and Claude has not viewed them (D-014). Evidence: 41 of 41 films placed, 60 of 60 images loaded, and the result screen has 1 real streaming button. The layout was checked on the grey-box copy. The committed title-card edition, `pitch/Flicksy-vision.pdf`, can't use streaming data (D-014), so its result screen shows the "Copy movie title" fallback. "The film we almost watched" idea page was dropped to keep five pages. The idea is still Act 2 on the plan page.
+
+**Earlier friends' vision PDF, five pages** (branch `feat/vision-live-hero`): 9:16 pages that each fill a phone screen. They cover the cover, how it works, the rules and how the pick is decided (a worked example), "the film we almost watched" (labelled as an idea), and a "Coming soon" programme where each act has a sign it's working and waits for the last. Only real, famous films are shown (Rigved's request), as our own title cards (D-014). At Rigved's request a separate poster edition swaps in the real posters (see Pitch for friends). The phone screens are the real app running `pitch/showcase-catalog.json`. The plan is a document only. Nothing beyond the pilot is approved for building.
 
 Waiting on Rigved, in order:
 1. Sign in once on his phone at `/admin/analytics`. The passphrase is in `~/.config/flicksy/secrets.env`.
 2. The five-phone test ([docs/five-phone-test.md](docs/five-phone-test.md)), then the campus pilot. The first milestone is ten confirmed nights in one week that he didn't organise.
-3. Share the new four-page vision PDF with friends.
+3. Share the new vision PDF with friends (`pitch/out/Flicksy-vision-posters.pdf` on the Mac, rebuild with `node scripts/make-pitch.mjs --posters --stories`).
 
 ## Single-screen pilot (19 Dec 2026, `feat/movie-battle`, D-024)
 
@@ -249,7 +262,7 @@ Films: only real, famous Hindi and English titles. Each was typed by hand and ch
 **Poster edition** (Rigved's call, DECISIONS.md "Poster edition"): `node scripts/make-pitch.mjs --posters --stories` writes `pitch/out/Flicksy-vision-posters.pdf` and Story images with every title card replaced by the film's real poster. The phone screens are recaptured with posters first:
 
 1. `node scripts/pitch-showcase-posters.mjs` writes `pitch/.cache/showcase-posters.json`.
-2. Run the server with `FLICKSY_CATALOG=pitch/.cache/showcase-posters.json`.
+2. Run the server with `FLICKSY_CATALOG=pitch/.cache/showcase-posters.json`, `FLICKSY_QUICK_PICK=on` and `FLICKSY_BATTLE=on`.
 3. Run `PITCH_SCREENS_OUT=pitch/.cache/screens node scripts/pitch-screens.mjs`.
 
 All output is git-ignored. Claude never opens it (D-014). Evidence that it worked, from 19 Dec 2026:
