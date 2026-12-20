@@ -32,14 +32,26 @@ const noSideScroll = (page: Page) =>
 const settled = (page: Page) =>
   page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
 
+/**
+ * Whether the element sits fully inside the viewport once it has come to rest. On a slow machine a
+ * Battle corner can start its slide-in after `settled` returns, so this looks again for up to 3 s
+ * before deciding. CI caught the right corner at the start of its 32 px slide (`corner-r`).
+ */
 async function inView(page: Page, locator: ReturnType<Page["locator"]>) {
-  await settled(page);
-  const box = await locator.boundingBox();
   const vp = page.viewportSize()!;
-  const ok =
-    !!box && box.y >= 0 && box.y + box.height <= vp.height && box.x >= 0 && box.x + box.width <= vp.width;
-  if (!ok) console.log("out of view", vp, box, await locator.getAttribute("aria-label"));
-  return ok;
+  const deadline = Date.now() + 3000;
+  for (;;) {
+    await settled(page);
+    const box = await locator.boundingBox();
+    const ok =
+      !!box && box.y >= 0 && box.y + box.height <= vp.height && box.x >= 0 && box.x + box.width <= vp.width;
+    if (ok) return true;
+    if (Date.now() > deadline) {
+      console.log("out of view", vp, box, await locator.getAttribute("aria-label"));
+      return false;
+    }
+    await page.waitForTimeout(150);
+  }
 }
 
 /* ------------------------------------------------------------------------------------------------ */
@@ -454,6 +466,8 @@ test("Movie Battle: long titles and missing art stay readable at every size", as
       }
       const fav = titles.findIndex((t) => favourites.includes(t));
       await win(page, (fav < 0 ? 0 : fav) as 0 | 1);
+      // Read the next match only once it is on screen (CI once read the old pair).
+      await expect.poll(() => page.locator(".bout .corner h2").allTextContents()).not.toEqual(titles);
     }
     await expect(page.getByText("Tonight's champion")).toBeVisible();
     await page.waitForTimeout(2200);
